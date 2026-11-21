@@ -217,8 +217,6 @@ Liste des variables globales du coeur d'Emacs Revolution et de ses fonctionnalit
 
   (setq warning-minimum-level :error)
 
-  (straight-use-package '(term-keys :type git :host github :repo "CyberShadow/term-keys"))
-  (term-keys-mode t)
 #+END_SRC
 
 ** Headers
@@ -360,36 +358,39 @@ Liste des variables globales du coeur d'Emacs Revolution et de ses fonctionnalit
 
 ** Minor Settings
  Some minors settings
-#+NAME: Minor Settings
+#+NAME: Org Mode + Modern + indent
 #+BEGIN_SRC emacs-lisp :lexical t
-  (setq select-enable-primary t) ;; Cut and Paste with Other Window Applications
-  (setq select-enable-clipboard t) ;; Clipboard witch C-w &  M-w
+      (setq select-enable-primary t) ;; Cut and Paste with Other Window Applications
+      (setq select-enable-clipboard t) ;; Clipboard witch C-w &  M-w
 
-  (setq install-revolution-steps 2)
+      (setq install-revolution-steps 2)
 
-  (use-package org-modern
-    :ensure t
-    :custom
-    (org-modern-hide-stars nil)		; adds extra indentation
-    (org-modern-table nil)
-    (org-modern-list 
-     '(;; (?- . "-")
-       (?* . "•")
-       (?+ . "‣")))
-    :hook
-    (org-mode . org-modern-mode)
-    (org-agenda-finalize . org-modern-agenda))
+      (use-package org-modern
+        :ensure t
+        :custom
+        (org-modern-hide-stars nil) ;; adds extra indentation
+        (org-modern-table nil)
+        (org-modern-list 
+         '(;; (?- . "-")
+           (?* . "•")
+           (?+ . "‣")))
+        :hook
+        (org-mode . org-modern-mode)
+        (org-agenda-finalize . org-modern-agenda))
 
-  (use-package org-bullets-mode
-    :ensure org-bullets
-    :config
-    :hook org-mode)
+      (use-package org-bullets-mode
+        :ensure org-bullets
+        :config
+        :hook org-mode)
 
   (use-package org-modern-indent
-    :load-path "~/.emacs.d/github/org-modern-indent/"
-    :config
-    (setq org-startup-indented t)
-    (add-hook 'org-mode-hook #'org-modern-indent-mode 90))
+    :straight (org-modern-indent :type git :host github :repo "jdtsmith/org-modern-indent"))
+    
+    ;;  (use-package org-modern-indent
+    ;;    :load-path "~/.emacs.d/github/org-modern-indent/"
+    ;;   :config
+  (setq org-startup-indented t)
+  (add-hook 'org-mode-hook #'org-modern-indent-mode 90)
 
 #+END_SRC
 
