@@ -1,5 +1,13 @@
 #!/bin/bash
 
+DEVMODE=false
+
+for arg in "$@"; do
+  case "$arg" in
+    --devmode) DEVMODE=true ;;
+  esac
+done
+
 echo "🚀 Démarrage de l'installation Emacs-Revolution..."
 
 echo "[1/4] Création du dossier ~/.emacs.d/..."
@@ -9,12 +17,16 @@ echo "[2/4] Copie des extensions..."
 mkdir -p $HOME/.emacs.d/revolution
 cp -r $PWD/.emacs.d/revolution $HOME/.emacs.d/
 
-echo "[3/4] Copie des dépendances..."
-mkdir -p $HOME/.emacs.d/github
-cp -r $PWD/.emacs.d/github $HOME/.emacs.d/
-
-echo "[4/4] Copie du fichier de configuration..."
+echo "[3/4] Copie du fichier de configuration..."
 cp $PWD/.emacs $HOME/
+
+if $DEVMODE; then
+  echo "[4/4] Mode développeur activé..."
+  sed -i 's/defcustom er-dev-mode "off"/defcustom er-dev-mode "on"/' \
+    $HOME/.emacs.d/revolution/emacs-revolution.org
+else
+  echo "[4/4] Mode classique."
+fi
 
 echo "✅ Installation terminée avec succès !"
 echo "N'oubliez pas de lancer Emacs pour initialiser la configuration."
