@@ -38,7 +38,7 @@
 ;; =====================================================================
 
 (defconst er-core-packages
-  '(use-package auto-package-update quelpa quelpa-use-package
+  '(use-package auto-package-update
     el-patch org org-modern org-bullets dash f s)
   "Packages Emacs Revolution requires at bootstrap.")
 
