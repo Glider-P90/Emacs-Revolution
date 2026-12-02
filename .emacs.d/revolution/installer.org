@@ -24,6 +24,11 @@
 * Emacs Revolution
 
 ** Header
+
+Ce bloc déclare les dépendances nécessaires à l'installateur (`widget`, `wid-edit`,
+`url`, `org`, `elfeed`/`elfeed-org`) ainsi que les variables globales de l'interface
+(marqueur d'étape `e-r-install-step-marker`, nom du buffer de bienvenue) et le format
+d'en-tête du fichier généré.
 #+NAME: Installer
 #+BEGIN_SRC emacs-lisp :lexical t
 
@@ -75,11 +80,15 @@
 #+END_SRC
 
 ** Utilities
+
+Ce bloc définit l'utilitaire `get-domain`, qui extrait le nom de domaine d'une URL de
+flux RSS (via `url-generic-parse-url` et `url-host`) afin de générer automatiquement un
+nom d'entrée lorsque l'utilisateur n'en a pas fourni.
 #+NAME: Installer
 #+BEGIN_SRC emacs-lisp :lexical t
 
   (defun get-domain (feed-url-string &rest ignore)
-    "Extract name from FEED-URL-STRING."
+    "Extract the domain name from FEED-URL-STRING, replacing dots with hyphens."
     (when-let* ((feed-name (url-host (url-generic-parse-url (url-unhex-string feed-url-string)))))
       (progn (replace-regexp-in-string "\\." "-" feed-name)
   	   feed-name)))
@@ -87,6 +96,10 @@
 #+END_SRC
 
 ** Append Feed to Feeds List
+
+Ce bloc contient une fonction placeholder (stub) : la fonction `append-to-Feeds`
+affiche un message et doit encore être implémentée pour ajouter réellement une entrée
+de flux à la liste depuis l'interface widget.
 #+NAME: Installer
 #+BEGIN_SRC emacs-lisp :lexical t
 
@@ -98,6 +111,10 @@
 #+END_SRC
 
 ** Validate url
+
+Ce bloc définit `validate-url`, qui contrôle une chaîne d'URL : elle n'est renvoyée
+que si elle est non vide et qu'elle démarre par `http://` ou `https://`, sinon la
+fonction renvoie `nil`. Sert de filtre avant l'ajout d'un flux.
 #+NAME: Installer
 #+BEGIN_SRC emacs-lisp :lexical t
 
@@ -110,6 +127,9 @@
 #+END_SRC
 
 ** Delete useless Entry
+
+Cette section est réservée pour une implémentation future : elle contiendra la
+suppression des entrées de flux inutiles dans la liste éditable.
 #+NAME: Installer
 #+BEGIN_SRC emacs-lisp :lexical t
 
@@ -117,6 +137,10 @@
 #+END_SRC
 
 ** Widgets
+
+Ce bloc construit la structure widget de la ligne de saisie d'un flux RSS : un groupe
+`rss-editable-line` composé de deux champs éditables, « Nom » et « URL », utilisé comme
+entrée de la liste éditable des flux du formulaire.
 #+NAME: Installer
 #+BEGIN_SRC emacs-lisp :lexical t
 
@@ -142,11 +166,17 @@
 #+END_SRC
 
 ** RSS Form Filter
+
+Ce bloc définit `rss-form-filter`, le callback déclenché lorsqu'une nouvelle entrée de
+flux est soumise depuis la liste éditable : il valide l'URL, déduit le nom du flux à
+partir du domaine si le champ nom est vide, consigne l'entrée dans `er-feeds-list`,
+puis réaffiche la liste des flux avec un bouton « Retirer » et un lien cliquable. Une
+URL invalide est signalée par un message d'avertissement et retirée du formulaire.
 #+NAME: Installer
 #+BEGIN_SRC emacs-lisp :lexical t
 
     (defun rss-form-filter (rss-form &rest ignore)
-      "Add Feed in Emacs-Revolution from WIDGET."
+      "Validate and add a new RSS feed entry submitted from the editable-list widget."
       (let* ((entries (widget-get rss-form :children))
     	 (new-entry (car (reverse entries)))
     	 (last-entry (car (cdr (reverse entries))))
@@ -190,11 +220,16 @@
 #+END_SRC
 
 ** Form Installer
+
+Ce bloc définit `form-installer`, qui construit le formulaire interactif
+d'installation : des boutons radio pour choisir la mise à jour automatique des paquets
+(« Oui » / « Non ») et une liste éditable permettant d'ajouter les flux RSS à suivre.
+Le formulaire est inséré à l'emplacement marqué par `er-customize-marker`.
 #+NAME: Installer
 #+BEGIN_SRC emacs-lisp :lexical t
 
   (defun form-installer ()
-    "Display form's install."
+    "Display the interactive installation configuration form."
     (save-excursion
     (goto-char er-customize-marker)
     (widget-create 'radio-button-choice
@@ -216,6 +251,10 @@
 #+END_SRC
 
 ** Install Emacs revolution
+
+Ce bloc définit `install-emacs-revolution`, le point d'entrée du processus
+d'installation automatique : il se contente pour l'instant d'afficher un message
+d'étape, l'installation réelle restant à câbler.
 #+NAME: Installer
 #+BEGIN_SRC emacs-lisp :lexical t
 
@@ -225,11 +264,17 @@
 #+END_SRC
 
 ** Welcome Widget
+
+Ce bloc définit `welcome-widget`, l'écran d'accueil de l'installateur : il insère le
+logo ASCII d'Emacs Revolution, propose le choix du mode d'installation (Automatic ou
+Customize, ce dernier ouvrant le formulaire), place le marqueur d'insertion du
+formulaire puis le bouton « Installer », et affiche la liste des flux configurés. La
+fonction est enregistrée sur `after-init-hook`.
 #+NAME: Installer
 #+BEGIN_SRC emacs-lisp :lexical t
 
   (defun welcome-widget ()
-    "Welcome to install."
+    "Display the Emacs Revolution welcome screen with installation options."
       (erase-buffer)
       (setq inhibit-startup-screen t)
       (setq inhibit-read-only nil)

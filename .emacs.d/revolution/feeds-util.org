@@ -49,11 +49,11 @@ Each entry :
 + :verified (boolean) — whether the feed has been verified.
 + :level    (integer) — priority level to read
 
-#+BEGIN_EXMPLE
+#+BEGIN_EXAMPLE
 
 (setq my_list '((:name "Lilo" :url "https://lilo.org/feed" :verified t)))
 
-#+END_EXMPLE
+#+END_EXAMPLE
 
 #+NAME: Feeds
 #+BEGIN_SRC emacs-lisp :lexical t
