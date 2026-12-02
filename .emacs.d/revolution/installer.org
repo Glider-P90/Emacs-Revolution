@@ -196,9 +196,7 @@
   (defun form-installer ()
     "Display form's install."
     (save-excursion
-    (goto-char (search-backward "# Step 1" 1 nil))
-    (next-line 4)
-    (beginning-of-line)
+    (goto-char er-customize-marker)
     (widget-create 'radio-button-choice
   		 :format "\nPlannification des mise a jour automatique?\n%[%v%]\n\t************************\n"
   		 :validate (lambda (widget &rest ignore)
@@ -251,6 +249,8 @@
   			       (message "Choice install [%s] mode" (widget-value widget))))
   		   '(item "Automatic") '(item "Customize"))
       (widget-insert "\n\t\t")
+      (setq er-customize-marker (make-marker))
+      (set-marker er-customize-marker (point))
       (widget-create 'push-button
   		   :value "Installer"
   		   :button-face '(:foreground "brightwhite" :background "black")
