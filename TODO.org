@@ -40,7 +40,7 @@
   Switch vers entre les mode majeur suiant les langages qui permette la containerisation,
   + Exemple HTML + CSS + JavaScript
     
-    Ce bloc illustre un fichier HTML autonome intégrant du CSS personnalisé (défini dans <style>)
+    Illustration d'un fichier HTML autonome intégrant du CSS personnalisé (défini dans <style>)
     et du JavaScript (défini dans <script>). Le CSS gère l'apparence visuelle via des variables CSS (:root)
     et des sélecteurs de classes, tandis que le JavaScript gère l'interactivité côté client.
     
@@ -72,7 +72,7 @@
     #+END_src    
   + Exemple PHP + HTML + CSS + JavaScript
 
-    Ce bloc illustre un fichier .php où le PHP génère du HTML dynamique côté serveur,
+    Illustration d'un fichier .php où le PHP génère du HTML dynamique côté serveur,
     le CSS (inline) définit le style, et le JavaScript gère l'interactivité côté client.
     Le PHP insère des données dynamiques (variables, boucles) directement dans le HTML avant l'envoi au navigateur.
     
@@ -110,7 +110,7 @@
     #+END_src
   + Exemple Org + HTML + CSS
 
-    Ce bloc illustre un fichier .org où le markup Org (titres, listes, blocs de code, liens)
+    Illustration d'un fichier .org où le markup Org (titres, listes, blocs de code, liens)
     est rendu côté client via un export HTML. Le CSS personnalisé (via un bloc #+BEGIN_HTML <style>)
     s'applique au rendu final. Les liens Org [[url][text]] sont convertis en balises <a href> lors de l'export.
 

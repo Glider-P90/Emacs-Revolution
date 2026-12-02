@@ -24,6 +24,9 @@
 * Emacs Revolution
 
 ** Header
+
+Déclare les en-têtes du fichier utilitaire de gestion des flux.
+
 #+NAME: Feeds
 #+BEGIN_SRC emacs-lisp :lexical t
 
@@ -42,12 +45,13 @@
 
 ** Globals
 
-List of RSS feeds for Emacs Revolution.
-Each entry :
-+ :name     (string)  — feed display name
-+ :url      (string)  — feed URL
-+ :verified (boolean) — whether the feed has been verified.
-+ :level    (integer) — priority level to read
+Définit `er-feeds-list` (`defcustom`, groupe `emacs-revolution`) : liste des flux RSS
+d'Emacs Revolution.
+Chaque entrée est un plist :
++ `:name`     (string)  — nom d'affichage du flux.
++ `:url`      (string)  — URL du flux.
++ `:verified` (boolean) — flux vérifié.
++ `:level`    (integer) — niveau de priorité de lecture.
 
 #+BEGIN_EXAMPLE
 
@@ -70,6 +74,9 @@ Each entry :
 #+END_SRC
 
 ** End Of File
+
+Fournit la feature `emacs-revolution-feeds-util` et marque la fin du fichier.
+
 #+NAME: Feeds
 #+BEGIN_SRC emacs-lisp :lexical t
   (provide 'emacs-revolution-feeds-util)

@@ -24,8 +24,8 @@
 * Emacs Revolution
 
 ** Header
-Ce bloc initialise l'environnement Emacs Revolution : il active l'indentation
-automatique (`indent-enabled`) et remet à zéro le compteur d'étapes d'installation
+Initialise l'environnement Emacs Revolution : active l'indentation automatique
+(`indent-enabled`) et remet à zéro le compteur d'étapes d'installation
 (`install-revolution-steps`), utilisé par l'installateur pour suivre la progression.
 #+NAME: init
 #+BEGIN_SRC emacs-lisp :lexical t
@@ -47,14 +47,19 @@ automatique (`indent-enabled`) et remet à zéro le compteur d'étapes d'install
 
 ** Emacs Revolution Setup
 
-Liste des variables globales du coeur d'Emacs Revolution et de ses fonctionnalités.
-
-Ce bloc déclare, via `defcustom`, les variables personnalisables du projet : les
-chemins d'installation (racine `.emacs.d`, dossier `revolution/`, dossier des
-configurations par major-mode), la version d'Emacs Revolution, le nom du buffer
-d'installation, l'activation et le rythme de la mise à jour automatique des paquets,
-ainsi que les réglages LSP (répertoire composer pour PHP). Elles sont toutes
-rattachées au groupe `emacs-revolution` et éditables avec `M-x customize-group`.
+Déclare, via `defcustom`, les variables personnalisables du projet, rattachées au
+groupe `emacs-revolution` et éditables avec `M-x customize-group` :
+- `er-version` : version du projet.
+- `er-buffer-name` : nom du buffer d'installation.
+- `er-init-dir` : racine du projet (`~/.emacs.d/`).
+- `er-main-dir` : dossier `revolution/`.
+- `er-lang-settings-dir` : configurations par major-mode.
+- `er-update-is-enable` : activation des mises à jour automatiques.
+- `er-auto-package-update-interval` : intervalle (jours) entre mises à jour.
+- `er-auto-package-update-prompt-before-update` : confirmation avant mise à jour.
+- `er-auto-package-update-hide-results` : masquage des résultats de mise à jour.
+- `er-auto-package-update-at-time` : horaire quotidien de mise à jour.
+- `er-lsp-php-composer-dir` : répertoire composer pour le LSP PHP.
 
 #+NAME: Emacs Revolution Setup
 #+BEGIN_SRC emacs-lisp : lexical t
@@ -126,11 +131,14 @@ rattachées au groupe `emacs-revolution` et éditables avec `M-x customize-group
 
 ** Managing Major Modes
 
-Ce bloc définit les variables qui mémorisent le major-mode d'origine du fichier ouvert
-(`er-major-mode-origin`, `er-mode-src`) et le drapeau signalant un changement de mode
-(`er-mode-found`). Il crée aussi le hook `emacs-revolution-major-mode-hook`, qui
-appelle la fonction d'enregistrement du mode d'origine : Emacs Revolution peut ainsi
-détecter et gérer les transitions entre modes.
+Définit les variables de suivi des major-modes, toutes en `defcustom` dans le groupe
+`emacs-revolution` :
+- `er-mode-found` : drapeau signalant un changement de mode.
+- `er-mode-src` : nom du mode source d'origine.
+- `er-major-mode-origin` : major-mode d'origine du fichier ouvert.
+- `set-er-major-mode-origin` : fonction qui enregistre le mode courant.
+- `emacs-revolution-major-mode-hook` : hook appelant `set-er-major-mode-origin`
+pour détecter les transitions entre modes.
 #+NAME: Managing Major Modes
 #+BEGIN_SRC emacs-lisp :lexical t
 
@@ -171,10 +179,10 @@ détecter et gérer les transitions entre modes.
 
 ** Packages source and update
 
-Ce bloc initialise le système de gestion des paquets : `package.el`, puis `straight.el`
-(avec son bootstrap et le paquet `el-patch`) et `use-package`. Il configure également
-`auto-package-update` pour rafraîchir et mettre à jour les paquets automatiquement,
-selon l'intervalle et l'horaire définis par les variables `er-auto-package-update-*`.
+Initialise le système de gestion des paquets : `package.el`, `straight.el` (bootstrap
++ `el-patch`) et `use-package`. Configure `auto-package-update` pour rafraîchir et
+mettre à jour les paquets selon l'intervalle et l'horaire définis par les variables
+`er-auto-package-update-*`.
 #+NAME: Packages source and update
 #+BEGIN_SRC emacs-lisp :lexical t
   (package-initialize)
@@ -216,8 +224,8 @@ selon l'intervalle et l'horaire définis par les variables `er-auto-package-upda
 
 ** Sécurité & debug
 
-Ce bloc configure Emacs pour le débogage : il interrompt l'exécution dès qu'une erreur
-est levée (`debug-on-error`) et limite l'affichage des avertissements au seul niveau
+Configure Emacs pour le débogage : interrompt l'exécution dès qu'une erreur est
+levée (`debug-on-error`) et limite l'affichage des avertissements au seul niveau
 `error` (`warning-minimum-level`), afin de ne pas encombrer le buffer *Warnings*.
 #+NAME: SÉCURITÉ & DEBUG
 #+BEGIN_SRC emacs-lisp :lexical t
@@ -235,9 +243,9 @@ est levée (`debug-on-error`) et limite l'affichage des avertissements au seul n
 
 ** Headers
 
-Ce bloc définit `std-modes-alist`, une alist personnalisable qui associe chaque
-major-mode à sa syntaxe de commentaire standard : début (`begin`), milieu (`mid`) et
-fin (`end`). Emacs Revolution s'en sert pour insérer les en-têtes de fichiers commentés
+Définit `std-modes-alist` (`defcustom`, groupe `emacs-revolution`) : alist associant
+chaque major-mode à sa syntaxe de commentaire standard — début (`begin`), milieu
+(`mid`) et fin (`end`). Utilisée pour insérer les en-têtes de fichiers commentés
 dans le format adapté au langage (C, PHP, HTML, Emacs Lisp, etc.).
 #+NAME: List of syntax headers
 #+BEGIN_SRC emacs-lisp :lexical t
@@ -303,10 +311,9 @@ dans le format adapté au langage (C, PHP, HTML, Emacs Lisp, etc.).
 
 ** File extension
 
-Ce bloc associe, dans `mode-associations`, des expressions régulières d'extensions de
-fichiers (`\.php`, `\.jsx?`, `\.el`…) aux major-modes correspondants. Emacs Revolution
-s'en sert pour détecter et activer automatiquement le bon mode à l'ouverture d'un
-fichier.
+Associe, dans `mode-associations` (`defcustom`, groupe `emacs-revolution`), des
+expressions régulières d'extensions de fichiers (`\.php`, `\.jsx?`, `\.el`…) aux
+major-modes correspondants, pour activer automatiquement le bon mode à l'ouverture.
 #+NAME: Associate mode with extension file
 #+BEGIN_SRC emacs-lisp :lexical t
   (defcustom mode-associations
@@ -352,11 +359,11 @@ fichier.
 
 ** Core
 
-Ce bloc regroupe le coeur du projet : la fonction `revolution-load-org-config` charge
-l'ensemble des fichiers de configuration Org Babel (interface, major-modes, en-têtes,
-système, elfeed, raccourcis), applique les réglages d'indentation des blocs sources,
-finalise la configuration des modes et enregistre le hook de démarrage qui affiche la
-version d'Emacs Revolution ainsi que son temps de chargement.
+Regroupe le cœur du projet. `revolution-load-org-config` (defun) charge l'ensemble
+des fichiers de configuration Org Babel (interface, major-modes, en-têtes, système,
+elfeed, raccourcis), applique les réglages d'indentation des blocs sources, finalise
+la configuration des modes et enregistre le hook de démarrage qui affiche la version
+d'Emacs Revolution ainsi que son temps de chargement.
 #+NAME: Core
 #+BEGIN_SRC emacs-lisp :lexical t
   (defun revolution-load-org-config()
@@ -388,11 +395,10 @@ version d'Emacs Revolution ainsi que son temps de chargement.
 
 ** Minor Settings
 
-Ce bloc règle le comportement du presse-papiers (partage du clipboard avec les
-applications externes grâce à `select-enable-primary` et `select-enable-clipboard`) et
-améliore l'affichage de l'Org-mode avec `org-modern`, `org-bullets` et
-`org-modern-indent` : masquage des étoiles, puces de listes stylisées et indentation
-visible des sections.
+Règle le presse-papiers (partage avec les applications externes via
+`select-enable-primary` et `select-enable-clipboard`) et améliore l'affichage
+Org-mode avec `org-modern`, `org-bullets` et `org-modern-indent` : masquage des
+étoiles, puces de listes stylisées et indentation visible des sections.
 #+NAME: Org Mode + Modern + indent
 #+BEGIN_SRC emacs-lisp :lexical t
       (setq select-enable-primary t) ;; Cut and Paste with Other Window Applications
@@ -430,6 +436,9 @@ visible des sections.
 #+END_SRC
 
 ** End Of File
+
+Fournit la feature `emacs-revolution` et marque la fin du fichier.
+
 #+NAME: EOF_emacs-revolution
 #+BEGIN_SRC emacs-lisp :lexical t
   (provide 'emacs-revolution)
