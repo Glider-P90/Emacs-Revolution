@@ -1,25 +1,24 @@
-### emacs-revolution.el --- -*- lexical-binding: t; -*-
-### package --- Summary
-### Commentary:
-## ======================================================================
-## @license Copyright 2016-2026 Pierre Schebath
-## ---------------------
-## 
-## @brief This file has been written by Pierre Etienne Charles Schebath Cazoulat.
-## 
-## This source code, its related data and algorithms are Pierre Schebath
-## Proprietary Information and shall be protected in strict confidence by
-## the party who receives it.  It shall not be disclosed nor copied nor
-## duplicated in whole or in part to any third party without Pierre Schebath
-## written prior permission.
-## ======================================================================
-## emacs-revolution.el for Emacs Revolution in /home/glider/.emacs.d/revolution/
-## @description: Emacs Dev-tools.
-## 
-## Started on  Mon Jan 26 02:49:53 2026 @author Glider
-## Last update Thu Apr 23 09:49:11 2026 @author Glider
-## ======================================================================
-### Code:
+#+TITLE: emacs-revolution.el
+#+AUTHOR: Glider
+#+DESCRIPTION: Emacs Dev-tools.
+#+CREATED: <Mon Jan 26 02:49:53 2026>
+#+UPDATED: <Thu Apr 23 09:49:11 2026>
+
+* Commentary:
+:PROPERTIES:
+:LICENSE: Copyright 2016-2026 Pierre Schebath
+:BRIEF: This file has been written by Pierre Etienne Charles Schebath Cazoulat.
+:END:
+
+This source code, its related data and algorithms are Pierre Schebath
+Proprietary Information and shall be protected in strict confidence by
+the party who receives it.  It shall not be disclosed nor copied nor
+duplicated in whole or in part to any third party without Pierre Schebath
+written prior permission.
+emacs-revolution.el for Emacs Revolution in /home/glider/.emacs.d/revolution/
+
+* Code:
+
 
 * Emacs Revolution
 
