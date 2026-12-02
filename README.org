@@ -15,27 +15,27 @@
 ** Description
 
 Emacs-Revolution est une distribution modernisée d'Emacs 31.1.
-L'objectif, empiler les paquets lisp officiel et tiers,
+L'objectif, empiler les paquets Lisp officiels et tiers,
 les plus performants et adaptés pour s'approcher d'un environnement
 de développement intégré par terminal et/ou GUI le plus complet et optimisé.
 
-Afin de permettre à ce projet d'évoluer, il y a faut une communauté entreprenante,
+Afin de permettre à ce projet d'évoluer, il faut une communauté entreprenante,
 c'est pourquoi Emacs R. est partitionné en blocs de code source via org mode,
-accompagnés de descriptions plus détaillés que le protoypage classique du code,
-ayant pour attrait une plus grande accessibilté au développement du projet.
+accompagnés de descriptions plus détaillées que le prototypage classique du code,
+ayant pour attrait une plus grande accessibilité au développement du projet.
 
-Pour le fonctionnement du projet, l'arbre des repertoires est la suivante:
+Pour le fonctionnement du projet, l'arbre des repertoires est le suivant:
 + ~/.emacs.d
   + /revolution contient tous les fichiers du projet
     + /modes contient les fichiers de configurations de chaque mode majeur lui étant associé.
   + /github contient tous les fichiers projet tiers.
 
-Il est inutile de modifier les fichiers .el du projet lui même se trouvant
+Il est inutile de modifier les fichiers .el du projet eux-mêmes se trouvant
 par défaut dans le répertoire ~/.emacs.d/revolution/ , ceux-ci sont générés
-par [[https://orgmode.org/worg/org-contrib/babel/intro.html][Babel]] à chaque modification du code et seront écrasé par la nouvelle verions
+par [[https://orgmode.org/worg/org-contrib/babel/intro.html][Babel]] à chaque modification du code et seront écrasés par la nouvelle version
 à chaque ouverture d'emacs.
 
-Pour plus d'information à propos du fonctionnement de [[https://orgmode.org/worg/org-contrib/babel/intro.html][Babel]],
+Pour plus d'informations à propos du fonctionnement de [[https://orgmode.org/worg/org-contrib/babel/intro.html][Babel]],
 https://orgmode.org/worg/org-contrib/babel/intro.html
 
 
@@ -46,7 +46,7 @@ https://orgmode.org/worg/org-contrib/babel/intro.html
 |------------------------------------------------------------------------------+---------------+---------+------------+------------|
 | Langage                                                                      | Documentation | Syntaxe | Complétion | LSP Server |
 | Bash                                                                         |               |         |            | X          |
-| c                                                                            |               | X       |            | N/A        |
+| C                                                                            |               | X       |            | N/A        |
 | C++                                                                          |               |         |            | X          |
 | C#                                                                           |               |         |            |            |
 | CSS/LessCSS/SASS/SCSS                                                        |               |         |            | X          |
@@ -54,7 +54,7 @@ https://orgmode.org/worg/org-contrib/babel/intro.html
 | TypeScript                                                                   |               |         |            | N/A        |
 | GitHub Copilot                                                               |               |         |            |            |
 | HTML                                                                         | X             | X       | X          | X          |
-| Javascript/typescript                                                        | X             | X       | X          | X          |
+| JavaScript/TypeScript                                                        | X             | X       | X          | X          |
 | Json                                                                         | N/A           |         | X          | X          |
 | Lisp/elisp                                                                   | X             | X       | X          | X          |
 | Makefile-gmake                                                               |               |         |            | N/A        |
