@@ -4,7 +4,7 @@
 #+CREATED: <Mon Jan 26 02:49:53 2026>
 #+UPDATED: <Thu Apr 23 09:49:11 2026>
 
-* Commentary:
+* Commentaire
 :PROPERTIES:
 :LICENSE: Copyright 2016-2026 Pierre Schebath
 :BRIEF: This file has been written by Pierre Etienne Charles Schebath Cazoulat.
@@ -17,12 +17,12 @@ duplicated in whole or in part to any third party without Pierre Schebath
 written prior permission.
 emacs-revolution.el for Emacs Revolution in /home/glider/.emacs.d/revolution/
 
-* Code:
+* Code
 
 
 * Emacs Revolution
 
-** Header
+** En-tête
 Initialise l'environnement Emacs Revolution : active l'indentation automatique
 (`indent-enabled`) et remet à zéro le compteur d'étapes d'installation
 (`install-revolution-steps`), utilisé par l'installateur pour suivre la progression.
@@ -44,7 +44,7 @@ Initialise l'environnement Emacs Revolution : active l'indentation automatique
   (setq install-revolution-steps 0)
 #+END_SRC
 
-** Emacs Revolution Setup
+** Configuration d'Emacs Revolution
 
 Déclare, via `defcustom`, les variables personnalisables du projet, rattachées au
 groupe `emacs-revolution` et éditables avec `M-x customize-group` :
@@ -128,7 +128,7 @@ groupe `emacs-revolution` et éditables avec `M-x customize-group` :
 
 #+END_SRC
 
-** Managing Major Modes
+** Gestion des modes majeurs
 
 Définit les variables de suivi des major-modes, toutes en `defcustom` dans le groupe
 `emacs-revolution` :
@@ -176,7 +176,7 @@ pour détecter les transitions entre modes.
 
 #+END_SRC
 
-** Packages source and update
+** Source et mise à jour des paquets
 
 Initialise le système de gestion des paquets : `package.el`, `straight.el` (bootstrap
 + `el-patch`) et `use-package`. Configure `auto-package-update` pour rafraîchir et
@@ -221,7 +221,7 @@ mettre à jour les paquets selon l'intervalle et l'horaire définis par les vari
   (straight-use-package 'el-patch)
 #+END_SRC
 
-** Sécurité & debug
+** Sécurité et débogage
 
 Configure Emacs pour le débogage : interrompt l'exécution dès qu'une erreur est
 levée (`debug-on-error`) et limite l'affichage des avertissements au seul niveau
@@ -240,7 +240,7 @@ levée (`debug-on-error`) et limite l'affichage des avertissements au seul nivea
 
 #+END_SRC
 
-** Headers
+** En-têtes
 
 Définit `std-modes-alist` (`defcustom`, groupe `emacs-revolution`) : alist associant
 chaque major-mode à sa syntaxe de commentaire standard — début (`begin`), milieu
@@ -308,7 +308,7 @@ dans le format adapté au langage (C, PHP, HTML, Emacs Lisp, etc.).
 
 #+END_SRC
 
-** File extension
+** Extensions de fichiers
 
 Associe, dans `mode-associations` (`defcustom`, groupe `emacs-revolution`), des
 expressions régulières d'extensions de fichiers (`\.php`, `\.jsx?`, `\.el`…) aux
@@ -356,7 +356,7 @@ major-modes correspondants, pour activer automatiquement le bon mode à l'ouvert
     :group 'emacs-revolution)
 #+END_SRC
 
-** Core
+** Noyau
 
 Regroupe le cœur du projet. `revolution-load-org-config` (defun) charge l'ensemble
 des fichiers de configuration Org Babel (interface, major-modes, en-têtes, système,
@@ -366,7 +366,7 @@ d'Emacs Revolution ainsi que son temps de chargement.
 #+NAME: Core
 #+BEGIN_SRC emacs-lisp :lexical t
   (defun revolution-load-org-config()
-    "Load all Emacs Revolution configuration files via Org Babel and register the startup hook."
+    "Charger les fichiers de configuration d'Emacs Revolution via Org Babel puis enregistrer le hook de démarrage."
     (setq org-edit-src-content-indentation 0
   	org-src-tab-acts-natively t
   	org-src-preserve-indentation nil)
@@ -392,7 +392,7 @@ d'Emacs Revolution ainsi que son temps de chargement.
 
 #+END_SRC
 
-** Minor Settings
+** Réglages mineurs
 
 Règle le presse-papiers (partage avec les applications externes via
 `select-enable-primary` et `select-enable-clipboard`) et améliore l'affichage
@@ -434,7 +434,7 @@ Org-mode avec `org-modern`, `org-bullets` et `org-modern-indent` : masquage des
 
 #+END_SRC
 
-** End Of File
+** Fin du fichier
 
 Fournit la feature `emacs-revolution` et marque la fin du fichier.
 

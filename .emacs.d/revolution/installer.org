@@ -4,7 +4,7 @@
 #+CREATED: <Mon Jan 26 02:49:53 2026>
 #+UPDATED: <Thu Apr 23 09:49:11 2026>
 
-* Commentary:
+* Commentaire
 :PROPERTIES:
 :LICENSE: Copyright 2016-2026 Pierre Schebath
 :BRIEF: This file has been written by Pierre Etienne Charles Schebath Cazoulat.
@@ -17,12 +17,12 @@ duplicated in whole or in part to any third party without Pierre Schebath
 written prior permission.
 emacs-revolution-installer.el for Emacs Revolution in /home/glider/.emacs.d/revolution/
 
-* Code:
+* Code
 
 
 * Emacs Revolution
 
-** Header
+** En-tête
 
 Déclare les dépendances de l'installateur (`widget`, `wid-edit`, `url`, `org`,
 `elfeed`/`elfeed-org`) et les variables globales de l'interface :
@@ -78,7 +78,7 @@ Déclare les dépendances de l'installateur (`widget`, `wid-edit`, `url`, `org`,
   (setf url-queue-timeout 30)
 #+END_SRC
 
-** Utilities
+** Utilitaires
 
 Définit `get-domain` (defun) : extrait le nom de domaine d'une URL de flux RSS
 (via `url-generic-parse-url` et `url-host`) pour générer automatiquement un nom
@@ -87,14 +87,14 @@ d'entrée lorsque l'utilisateur n'en a pas fourni.
 #+BEGIN_SRC emacs-lisp :lexical t
 
   (defun get-domain (feed-url-string &rest ignore)
-    "Extract the domain name from FEED-URL-STRING, replacing dots with hyphens."
+    "Extraire le nom de domaine de FEED-URL-STRING, points remplacés par des tirets."
     (when-let* ((feed-name (url-host (url-generic-parse-url (url-unhex-string feed-url-string)))))
       (progn (replace-regexp-in-string "\\." "-" feed-name)
   	   feed-name)))
 
 #+END_SRC
 
-** Append Feed to Feeds List
+** Ajouter un flux à la liste des flux
 
 Contient `append-to-Feeds` (defun) : stub affichant un message, à implémenter pour
 ajouter réellement une entrée de flux à la liste depuis l'interface widget.
@@ -103,12 +103,12 @@ ajouter réellement une entrée de flux à la liste depuis l'interface widget.
 
   ;;; a coder plus tard
   (defun append-to-Feeds ()
-    "Append Feed to Feeds List from WIDGET."
+    "Ajouter un flux à la liste des flux depuis le widget."
     (progn (message "Ajout d'un feed!")
   	 (t)))
 #+END_SRC
 
-** Validate url
+** Valider une URL
 
 Définit `validate-url` (defun) : contrôle une chaîne d'URL, renvoyée uniquement si
 non vide et démarrant par `http://` ou `https://`, sinon `nil`. Sert de filtre avant
@@ -117,14 +117,14 @@ l'ajout d'un flux.
 #+BEGIN_SRC emacs-lisp :lexical t
 
   (defun validate-url (url-er &rest ignore)
-    "Validate url. Return URL only if http(s)://, else nil."
+    "Valider une URL : la renvoyer seulement si elle commence par http(s)://, sinon nil."
     (if (and (stringp url-er) (> (length url-er) 0)
   	   (string-match-p "https?://" url-er))
         url-er
       nil))
 #+END_SRC
 
-** Delete useless Entry
+** Supprimer une entrée inutile
 
 Réservée pour une implémentation future : suppression des entrées de flux inutiles
 dans la liste éditable.
@@ -164,7 +164,7 @@ Construit la structure widget de saisie d'un flux RSS :
   		 ))
 #+END_SRC
 
-** RSS Form Filter
+** Formulaire de filtrage RSS
 
 Définit `rss-form-filter` (defun) : callback déclenché à la soumission d'une entrée
 de flux depuis la liste éditable. Valide l'URL, déduit le nom depuis le domaine si
@@ -174,7 +174,7 @@ vide, consigne l'entrée dans `er-feeds-list`, réaffiche la liste avec un bouto
 #+BEGIN_SRC emacs-lisp :lexical t
 
     (defun rss-form-filter (rss-form &rest ignore)
-      "Validate and add a new RSS feed entry submitted from the editable-list widget."
+      "Valider puis ajouter une entrée de flux RSS soumise depuis la liste éditable."
       (let* ((entries (widget-get rss-form :children))
     	 (new-entry (car (reverse entries)))
     	 (last-entry (car (cdr (reverse entries))))
@@ -217,7 +217,7 @@ vide, consigne l'entrée dans `er-feeds-list`, réaffiche la liste avec un bouto
       )
 #+END_SRC
 
-** Form Installer
+** Formulaire d'installation
 
 Définit `form-installer` (defun) : construit le formulaire interactif d'installation
 — boutons radio pour la mise à jour automatique (« Oui » / « Non ») et liste éditable
@@ -226,7 +226,7 @@ pour les flux RSS. Inséré à l'emplacement marqué par `er-customize-marker`.
 #+BEGIN_SRC emacs-lisp :lexical t
 
   (defun form-installer ()
-    "Display the interactive installation configuration form."
+    "Afficher le formulaire interactif de configuration de l'installation."
     (save-excursion
     (goto-char er-customize-marker)
     (widget-create 'radio-button-choice
@@ -247,7 +247,7 @@ pour les flux RSS. Inséré à l'emplacement marqué par `er-customize-marker`.
   		 )))
 #+END_SRC
 
-** Install Emacs revolution
+** Installer Emacs Revolution
 
 Définit `install-emacs-revolution` (defun) : point d'entrée du processus
 d'installation automatique, affiche un message d'étape ; l'installation réelle
@@ -256,11 +256,11 @@ restant à câbler.
 #+BEGIN_SRC emacs-lisp :lexical t
 
   (defun install-emacs-revolution ()
-    "Install Emacs Revolution."
+    "Lancer l'installation de Emacs Revolution."
     (message "Installing, please wait until message \"Done, you can exit safely\"."))
 #+END_SRC
 
-** Welcome Widget
+** Widget de bienvenue
 
 Définit `welcome-widget` (defun) : écran d'accueil de l'installateur. Insère le logo
 ASCII, propose le choix Automatic / Customize (ouvrant le formulaire), place le
@@ -270,7 +270,7 @@ configurés. Enregistrée sur `after-init-hook`.
 #+BEGIN_SRC emacs-lisp :lexical t
 
   (defun welcome-widget ()
-    "Display the Emacs Revolution welcome screen with installation options."
+    "Afficher l'écran d'accueil d'Emacs Revolution avec ses options d'installation."
       (erase-buffer)
       (setq inhibit-startup-screen t)
       (setq inhibit-read-only nil)
@@ -315,7 +315,7 @@ configurés. Enregistrée sur `after-init-hook`.
    (add-hook 'after-init-hook #'welcome-widget)
 #+END_SRC
 
-** End Of File
+** Fin du fichier
 
 Fournit la feature `emacs-revolution-installer` et marque la fin du fichier.
 

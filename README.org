@@ -69,6 +69,8 @@ https://orgmode.org/worg/org-contrib/babel/intro.html
 ** Installation
 
 /Bash:/
+
+Copier les fichiers du projet dans le répertoire personnel d'Emacs pour préparer le lancement de l'installation.
 #+BEGIN_SRC bash
 
   mkdir -p $HOME/.emacs.d/
@@ -82,8 +84,8 @@ https://orgmode.org/worg/org-contrib/babel/intro.html
 Ensuite, il suffit de lancer l'éditeur, suivre les instructions.                                                     
 Une fois l'installation terminée, vous pouvez utiliser Emacs normalement.
 
-** Org to Markdown
-Convert this file to README.md, only when emacs-revolution is installed.
+** Conversion Org vers Markdown
+Convertir ce fichier en README.md, une fois Emacs Revolution installé.
 #+NAME: convert-org-to-md
 #+BEGIN_SRC emacs-lisp :lexical t
 

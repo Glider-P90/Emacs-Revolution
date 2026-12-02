@@ -4,7 +4,7 @@
 #+CREATED: <Thu Nov 19 10:23:48 2026>
 #+UPDATED: <Thu Nov 19 10:23:48 2026>
 
-* Commentary:
+* Commentaire
 :PROPERTIES:
 :LICENSE: Copyright 2016-2026 Pierre Schebath
 :BRIEF: This file has been written by Pierre Etienne Charles Schebath Cazoulat.
@@ -17,12 +17,12 @@ duplicated in whole or in part to any third party without Pierre Schebath
 written prior permission.
 emacs-revolution-feeds-util.el for Emacs Revolution in /home/glider/.emacs.d/revolution/
 
-* Code:
+* Code
 
 
 * Emacs Revolution
 
-** Header
+** En-tête
 
 Déclare les en-têtes du fichier utilitaire de gestion des flux.
 
@@ -42,7 +42,7 @@ Déclare les en-têtes du fichier utilitaire de gestion des flux.
 
 #+END_SRC
 
-** Globals
+** Variables globales
 
 Définit `er-feeds-list` (`defcustom`, groupe `emacs-revolution`) : liste des flux RSS
 d'Emacs Revolution.
@@ -72,7 +72,7 @@ Chaque entrée est un plist :
     :group 'emacs-revolution)
 #+END_SRC
 
-** End Of File
+** Fin du fichier
 
 Fournit la feature `emacs-revolution-feeds-util` et marque la fin du fichier.
 
