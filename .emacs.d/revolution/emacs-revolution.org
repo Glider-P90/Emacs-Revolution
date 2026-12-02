@@ -176,15 +176,6 @@ Liste des variables globales du coeur d'Emacs Revolution et de ses fonctionnalit
     (auto-package-update-maybe)
     (auto-package-update-at-time er-auto-package-update-at-time))
 
-  (use-package quelpa
-    :ensure t)
-
-  (use-package quelpa-use-package
-    :ensure t
-    :after quelpa
-    :config
-    (quelpa-use-package-activate-advice))
-
   (defvar bootstrap-version)
   (setq package-enable-at-startup nil)
   (let ((bootstrap-file
