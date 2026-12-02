@@ -226,7 +226,7 @@
 ;; Entry point
 ;; =====================================================================
 
-(when non-interactive
+(when noninteractive
   (ert-run-tests-batch-and-exit))
 
 ;;; test-package.el ends here
