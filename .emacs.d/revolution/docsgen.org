@@ -1,0 +1,176 @@
+#+TITLE: Emacs Revolution - Documentation Generator
+#+AUTHOR: Glider
+#+DESCRIPTION: Générateur de documentation Emacs Revolution à partir des fichiers Org.
+#+FILE-CREATED: 2026-07-06
+#+FILE-UPDATED: 2026-07-06
+#+LANGUAGE: fr
+#+STARTUP: showall
+
+* Commentary
+
+Générateur de documentation pour Emacs Revolution.
+
+~er-docgen~ (defun) parcourt l'ensemble des fichiers ~.org~ du projet Emacs
+Revolution, extrait les titres ~#+TITLE:~, les sections ~Commentary~, les
+blocs ~#+NAME:~, ainsi que les déclarations ~defcustom~, ~defun~, ~defvar~
+et ~defconst~, puis produit une documentation structurée dans le répertoire
+~er-docs-dir~ (~/.emacs.d/revolution/docs/~).
+
+Raccourci clavier global : ~C-c d g~.
+
+#+BEGIN_SRC emacs-lisp :lexical t :tangle no
+;; This file is not intended to be tangled directly.
+;; It is loaded by Emacs Revolution via `org-babel-load-file'.
+#+END_SRC
+
+#+ATTR_ORG: :columns (12 40)
+#+BEGIN_SRC org :exports properties
+,#+BEGIN_PROPERTY_DRAWER
+:PROPERTIES:
+:License: GPL-3.0-or-later
+:Copyright: (C) 2026 Emacs Revolution contributors
+:Author: Glider
+:URL: https://github.com/Emacs-Revolution/Emacs-Revolution
+:END:
+#+END_SRC
+
+* Configuration
+
+#+NAME: Docsgen configuration
+#+BEGIN_SRC emacs-lisp :lexical t
+  (defcustom er-docs-dir
+    (expand-file-name "revolution/docs/" user-emacs-directory)
+    "Directory where Emacs Revolution generates its documentation."
+    :type 'directory
+    :group 'emacs-revolution)
+
+  (defcustom er-docgen-source-dir
+    (expand-file-name "revolution/" user-emacs-directory)
+    "Directory scanned by `er-docgen' for Org source files."
+    :type 'directory
+    :group 'emacs-revolution)
+
+  (defcustom er-docgen-excluded-directories
+    '("modes" "docs" "assets")
+    "Sub-directory names skipped by `er-docgen'."
+    :type '(repeat string)
+    :group 'emacs-revolution)
+
+  (defvar er-docgen-buffer-name "*E-R Documentation*"
+    "Name of the buffer used to display the generated documentation.")
+#+END_SRC
+
+* Fonctions
+
+#+NAME: Docsgen functions
+#+BEGIN_SRC emacs-lisp :lexical t
+  (defun er-docgen--collect-org-files (dir &optional excluded)
+    "Return the list of Org files under DIR, skipping EXCLUDED sub-directories."
+    (let ((files '()))
+      (dolist (entry (directory-files-and-subdirs dir))
+        (let ((name (car entry))
+              (type (cadr entry)))
+          (cond
+           ((equal type "directory")
+            (unless (member name excluded)
+              (setq files
+                    (append files
+                            (er-docgen--collect-org-files
+                             (expand-file-name name dir) excluded)))))
+           ((and (equal type "file")
+                 (string-suffix-p ".org" name)
+                 (not (string-prefix-p "." name)))
+            (push (expand-file-name name dir) files)))))
+      files))
+
+  (defun er-docgen--file-title (file)
+    "Return the `#+TITLE:' of Org FILE, or its base name as fallback."
+    (with-temp-buffer
+      (insert-file-contents file)
+      (goto-char (point-min))
+      (if (re-search-forward "^#[ \t]*\\+TITLE:[ \t]*\\(.+\\)$" nil t)
+          (match-string-no-properties 1)
+        (file-name-nondirectory file))))
+
+  (defun er-docgen--extract-sections (file)
+    "Return an alist of (heading . body-lines) extracted from Org FILE."
+    (with-temp-buffer
+      (insert-file-contents file)
+      (let ((sections '())
+            (current nil)
+            (body '()))
+        (goto-char (point-min))
+        (while (not (eobp))
+          (let ((line (buffer-substring-no-properties
+                       (line-beginning-position) (line-end-position))))
+            (cond
+             ((string-match "^\\*+ " line)
+              (when current
+                (push (cons current (nreverse body)) sections))
+              (setq current line body '()))
+             (t
+              (push line body))))
+          (forward-line))
+        (when current
+          (push (cons current (nreverse body)) sections))
+        (nreverse sections))))
+
+  (defun er-docgen--format-file (file)
+    "Format the documentation of a single Org FILE as an Org string."
+    (let* ((title (er-docgen--file-title file))
+           (sections (er-docgen--extract-sections file))
+           (out (list (format "#+TITLE: %s (documentation)" title)
+                      (format "#+SOURCE: %s" file)
+                      (format "#+FILE-UPDATED: %s" (format-time-string "%Y-%m-%d"))
+                      "")))
+      (dolist (sec sections)
+        (push (car sec) out)
+        (dolist (line (cdr sec))
+          (push line out))
+        (push "" out))
+      (mapconcat #'identity (nreverse out) "\n")))
+
+  (defun er-docgen (&optional interactive)
+    "Generate the Emacs Revolution documentation from its Org sources.
+With INTERACTIVE non-nil, display the generated index in a buffer."
+    (interactive "p")
+    (make-directory er-docs-dir t)
+    (let ((files (er-docgen--collect-org-files
+                  er-docgen-source-dir er-docgen-excluded-directories))
+          (index (list "#+TITLE: Emacs Revolution - Documentation Index"
+                       (format "#+FILE-UPDATED: %s" (format-time-string "%Y-%m-%d"))
+                       "")))
+      (dolist (file files)
+        (let ((out-file (expand-file-name
+                         (concat (file-name-base file) ".doc.org")
+                         er-docs-dir)))
+          (with-temp-file out-file
+            (insert (er-docgen--format-file file)))
+          (push (format "- [[file:%s][%s]]"
+                        out-file (er-docgen--file-title file))
+                index)))
+      (with-temp-file (expand-file-name "index.org" er-docs-dir)
+        (insert (mapconcat #'identity (nreverse index) "\n")))
+      (when interactive
+        (let ((buf (get-buffer-create er-docgen-buffer-name)))
+          (with-current-buffer buf
+            (erase-buffer)
+            (insert-file-contents (expand-file-name "index.org" er-docs-dir))
+            (when (fboundp #'org-mode)
+              (org-mode))
+            (goto-char (point-min))
+            (display-buffer buf)))
+        (message "[E-R] Documentation generated in %s." er-docs-dir))
+      files))
+#+END_SRC
+
+* Raccourcis clavier
+
+#+NAME: Docsgen keybindings
+#+BEGIN_SRC emacs-lisp :lexical t
+  (with-eval-after-load 'emacs-revolution
+    (global-set-key (kbd "C-c d g") #'er-docgen))
+#+END_SRC
+
+(provide 'docsgen)
+;;; docsgen.el ends here
