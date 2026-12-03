@@ -482,6 +482,8 @@ d'Emacs Revolution ainsi que son temps de chargement.
     (org-babel-load-file "~/.emacs.d/revolution/system.org")
     (org-babel-load-file "~/.emacs.d/revolution/elfeed-init.org")
     (org-babel-load-file "~/.emacs.d/revolution/docsgen.org")
+    (org-babel-load-file "~/.emacs.d/revolution/web-docs.org")
+    (org-babel-load-file "~/.emacs.d/revolution/tips.org")
     (org-babel-load-file "~/.emacs.d/revolution/shortcuts.org")
     (er-finalize-configuration-mode)
     (add-hook 'emacs-startup-hook

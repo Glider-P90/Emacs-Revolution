@@ -173,13 +173,13 @@ Liste des langages dont le mode majeur doit être fonctionnel [0/17]:
      dans le répertoire racine, avec l’extension .org,
      à l’intérieur d’un dossier dédié à la documentation:
      /.emacs.d/revolution/docs/
-***** TODO Utiliser one.el ou emacs-ssg pour emuler un serveur web  ER-1.0-005
+***** DONE Utiliser one.el ou emacs-ssg pour emuler un serveur web :DONE:	 ER-1.0-005
   diffusant la documentation org en page web,
   accessible depuis un raccourci(+interactive) clavier.
-***** TODO Flux RSS [0/3]                                 	 ER-1.0-006
-  1. [ ] elfeed	 ER-1.0-006
-  2. [ ] barre d'affichage en haut de la fenêtre.	 ER-1.0-006
-  3. [ ] shortkey pour afficher un formulaire pour ajouter un flux RSS.	 ER-1.0-006
+***** DONE Flux RSS [3/3]                                :DONE:	 ER-1.0-006
+  1. [X] elfeed	 ER-1.0-006
+  2. [X] barre d'affichage en haut de la fenêtre.	 ER-1.0-006
+  3. [X] shortkey pour afficher un formulaire pour ajouter un flux RSS.	 ER-1.0-006
 ***** TODO Bar de Message qui déroule une liste de tips, raccourcis clavier, fonctionnement d'Emacs Revolution, :DONE:	 ER-1.0-007
   Faire un don, etc...
 
