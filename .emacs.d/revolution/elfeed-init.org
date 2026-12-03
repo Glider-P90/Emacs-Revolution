@@ -112,6 +112,65 @@ de mise à jour ~er-feeds-update-unread-count~, ainsi que les commandes
       (elfeed-add-feed url))
     (message "[E-R] Feed added: %s" url))
 
+  (defun er-feeds-add-feed-form ()
+    "Display a widget form to add an RSS feed with Title and URL fields."
+    (interactive)
+    (require 'feeds-util)
+    (let ((buf (get-buffer-create "*E-R Add Feed*")))
+      (switch-to-buffer buf)
+      (let ((inhibit-read-only t))
+        (erase-buffer))
+      (widget-insert " Emacs Revolution - Ajouter un flux RSS\n\n")
+      (widget-insert "Title:\n")
+      (widget-create 'editable-field
+                     :tag "feed-title"
+                     :format "  %v\n"
+                     :size 17
+                     "")
+      (widget-insert "URL:\n")
+      (widget-create 'editable-field
+                     :tag "feed-url"
+                     :format "  %v\n"
+                     :size 40
+                     "")
+      (widget-insert "\n")
+      (widget-create 'push-button
+                     :tag "Add"
+                     :format "  %[%t%]\n"
+                     :notify (lambda (widget &rest ignore)
+                               (let* ((buf (widget-get widget :parent))
+                                      (children (widget-get buf :children))
+                                      (title-widget (seq-find (lambda (w) (eq (widget-get w :tag) 'feed-title)) children))
+                                      (url-widget (seq-find (lambda (w) (eq (widget-get w :tag) 'feed-url)) children))
+                                      (title (if title-widget (string-trim (widget-value title-widget)) ""))
+                                      (url (if url-widget (string-trim (widget-value url-widget)) "")))
+                                 (cond
+                                  ((and (> (length url) 0) (string-match-p "https?://" url))
+                                   (let ((name (if (> (length title) 0) title
+                                                 (progn
+                                                   (require 'url)
+                                                   (require 'url-util)
+                                                   (when-let (host (url-host (url-generic-parse-url url)))
+                                                     (replace-regexp-in-string "\\." "-" host))))))
+                                     (push (list :name name :url url :verified t :level 0) er-feeds-list)
+                                     (when (fboundp #'elfeed-add-feed)
+                                       (elfeed-add-feed url))
+                                     (message "[E-R] Feed ajout\xe9 : %s (%s)" name url)
+                                     (kill-buffer buf)))
+                                  ((= (length url) 0)
+                                   (message "[E-R] Warning: URL est vide, veuillez la renseigner."))
+                                  (t
+                                   (message "[E-R] Warning: %s url is not valid, please correct it." url))))))
+      (widget-create 'push-button
+                     :tag "Cancel"
+                     :format "  %[%t%]\n"
+                     :notify (lambda (widget &rest ignore)
+                               (kill-buffer (current-buffer))
+                               (message "[E-R] Ajout de flux annul\xe9.")))
+      (widget-setup)
+      (goto-char (point-min))))
+
+
   (defun er-feeds-mark-all-read ()
     "Mark every entry in the `elfeed' database as read."
     (interactive)
@@ -140,7 +199,7 @@ Associer après le chargement d'~emacs-revolution~ les raccourcis ~C-c f a~
 #+NAME: Elfeed keybindings
 #+BEGIN_SRC emacs-lisp :lexical t
   (with-eval-after-load 'emacs-revolution
-    (global-set-key (kbd "C-c f a") #'er-feeds-add-feed)
+    (global-set-key (kbd "C-c f a") #'er-feeds-add-feed-form)
     (global-set-key (kbd "C-c f f") #'elfeed)
     (global-set-key (kbd "C-c f u") #'er-feeds-mark-all-read))
 #+END_SRC
