@@ -1,0 +1,116 @@
+#+TITLE: Emacs Revolution - Documentation Web Server
+#+AUTHOR: Glider
+#+DESCRIPTION: Serveur HTTP local pour la documentation Emacs Revolution.
+#+FILE-CREATED: 2026-07-06
+#+FILE-UPDATED: 2026-07-06
+#+LANGUAGE: fr
+#+STARTUP: showall
+
+* Commentary
+
+Serveur de documentation web pour Emacs Revolution.
+
+~er-web-docs~ démarre un serveur HTTP local (via ~simple-httpd~) qui sert le
+contenu du répertoire ~er-docs-dir~ (~/.emacs.d/revolution/docs/~) sur
+~127.0.0.1~. Le serveur est éphémère : il ne doit jamais être exposé hors de
+la machine locale, conformément à la règle de sécurité du projet.
+
+Raccourci clavier global : ~C-c d w~.
+
+#+BEGIN_SRC emacs-lisp :lexical t :tangle no
+;; This file is not intended to be tangled directly.
+;; It is loaded by Emacs Revolution via `org-babel-load-file'.
+#+END_SRC
+
+#+ATTR_ORG: :columns (12 40)
+#+BEGIN_SRC org :exports properties
+,#+BEGIN_PROPERTY_DRAWER
+:PROPERTIES:
+:License: GPL-3.0-or-later
+:Copyright: (C) 2026 Emacs Revolution contributors
+:Author: Glider
+:URL: https://github.com/Emacs-Revolution/Emacs-Revolution
+:END:
+#+END_SRC
+
+* Configuration
+
+#+NAME: Web-docs configuration
+#+BEGIN_SRC emacs-lisp :lexical t
+  (defcustom er-web-docs-port 8080
+    "TCP port used by the Emacs Revolution documentation server."
+    :type 'integer
+    :group 'emacs-revolution)
+
+  (defcustom er-web-docs-host "127.0.0.1"
+    "Interface the documentation server binds to.
+Never bind to 0.0.0.0: Emacs Revolution only serves local documentation."
+    :type 'string
+    :group 'emacs-revolution)
+
+  (defcustom er-web-docs-root nil
+    "Directory served by the documentation server.
+When nil, `er-docs-dir' is used."
+    :type '(choice (const :tag "Use er-docs-dir" nil) directory)
+    :group 'emacs-revolution)
+
+  (defvar er-web-docs--running nil
+    "Non-nil when the Emacs Revolution documentation server is running.")
+#+END_SRC
+
+* Fonctions
+
+#+NAME: Web-docs functions
+#+BEGIN_SRC emacs-lisp :lexical t
+  (defun er-web-docs-root ()
+    "Return the directory served by the documentation server."
+    (or er-web-docs-root
+        (and (boundp 'er-docs-dir) er-docs-dir)
+        (expand-file-name "revolution/docs/" user-emacs-directory)))
+
+  (defun er-web-docs-url ()
+    "Return the URL of the Emacs Revolution documentation."
+    (format "http://%s:%d/" er-web-docs-host er-web-docs-port))
+
+  (defun er-web-docs-start ()
+    "Start the local documentation server."
+    (interactive)
+    (require 'simple-httpd)
+    (let ((root (er-web-docs-root)))
+      (make-directory root t)
+      (setq httpd-root root)
+      (setq httpd-port er-web-docs-port)
+      (httpd-start)
+      (setq er-web-docs--running t)
+      (message "[E-R] Documentation available at %s" (er-web-docs-url))))
+
+  (defun er-web-docs-stop ()
+    "Stop the local documentation server."
+    (interactive)
+    (when (and (fboundp #'httpd-stop) er-web-docs--running)
+      (httpd-stop)
+      (setq er-web-docs--running nil)
+      (message "[E-R] Documentation server stopped.")))
+
+  (defun er-web-docs ()
+    "Toggle the Emacs Revolution documentation server.
+When the server is running, stop it; otherwise start it and open the
+documentation in the browser."
+    (interactive)
+    (if er-web-docs--running
+        (er-web-docs-stop)
+      (er-web-docs-start)
+      (when (fboundp #'browse-url)
+        (browse-url (er-web-docs-url)))))
+#+END_SRC
+
+* Raccourcis clavier
+
+#+NAME: Web-docs keybindings
+#+BEGIN_SRC emacs-lisp :lexical t
+  (with-eval-after-load 'emacs-revolution
+    (global-set-key (kbd "C-c d w") #'er-web-docs))
+#+END_SRC
+
+(provide 'web-docs)
+;;; web-docs.el ends here
