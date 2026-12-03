@@ -1,0 +1,63 @@
+#+TITLE: UI.el
+#+AUTHOR: Glider
+#+DESCRIPTION: Emacs User Interface Utilities.
+#+FILE-CREATED: <2026-12-03 Thu 00:26>
+#+FILE-UPDATED: <2026-12-03 Thu 00:26>
+
+* Commentary:
+:PROPERTIES:
+:LICENSE: Copyright 2016-2026 Pierre Schebath
+:BRIEF: This file has been written by Pierre Etienne Charles Schebath Cazoulat.
+:END:
+
+This source code, its related data and algorithms are Pierre Schebath
+Proprietary Information and shall be protected in strict confidence by
+the party who receives it.  It shall not be disclosed nor copied nor
+duplicated in whole or in part to any third party without Pierre Schebath
+written prior permission.
+emacs-revolution.el for Emacs Revolution in /home/glider/.emacs.d/revolution/
+
+* Header
+Initialise l'environnement Emacs Revolution : active l'indentation automatique
+(`indent-enabled`) et remet à zéro le compteur d'étapes d'installation
+(`install-revolution-steps`), utilisé par l'installateur pour suivre la progression.
+#+NAME: init
+#+BEGIN_SRC emacs-lisp :lexical t
+
+      ;;; UI.el --- -*- lexical-binding: t; -*-
+      ;;; Commentary:
+      ;;; 
+      ;;; Code:
+
+      ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+      ;;;;;;;;;                            ;;;;;;;;;
+      ;;;;;;;;;       User Interface       ;;;;;;;;;
+      ;;;;;;;;;                            ;;;;;;;;;
+      ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+
+#+END_SRC
+
+* Requires
+Packages requis pour le bon fonctionnement d'emacs-revolution
+#+BEGIN_SRC emacs-lisp :lexical t
+  (require 'widget)
+
+  (eval-when-compile
+    (require 'wid-edit))
+
+  (straight-use-package 'textui)
+
+  (require 'url)
+  (require 'url-util)
+  (setq-default indent-enabled t)
+  (setf url-queue-timeout 30)
+#+END_SRC
+
+* End Of File
+
+#+NAME: EOF_UI.org
+#+BEGIN_SRC emacs-lisp :lexical t
+  (provide 'UI)
+  ;;; UI.el ends here
+
+#+END_SRC

@@ -17,12 +17,7 @@ duplicated in whole or in part to any third party without Pierre Schebath
 written prior permission.
 emacs-revolution-installer.el for Emacs Revolution in /home/glider/.emacs.d/revolution/
 
-* Code:
-
-
-* Emacs Revolution
-
-** Header
+* Header
 
 Déclare les dépendances de l'installateur (`widget`, `wid-edit`, `url`, `org`,
 `elfeed`/`elfeed-org`) et les variables globales de l'interface :
@@ -45,40 +40,9 @@ Déclare les dépendances de l'installateur (`widget`, `wid-edit`, `url`, `org`,
   (defvar e-r-install-step-marker "# Step %d)")
   (defvar e-r-welcome "*Bienvenue sur Emacs Revolution*")
 
-  (require 'widget)
-
-  (eval-when-compile
-    (require 'wid-edit))
-
-  (straight-use-package 'textui)
-
-  (require 'url)
-  (require 'url-util)
-
-  (setq-default indent-enabled t)
-
-  (use-package org
-    :ensure t
-    :hook (org-mode-hook . org-indent-mode))
-
-  (use-package elfeed :ensure t)
-
-  (use-package elfeed-org
-    :ensure t
-    :init
-    (elfeed-org)
-    (setq rmh-elfeed-org-files (list "~/.config/elfeed.org")))
-
-  ;;;(use-package elfeed-summarize
-  ;;;	(make-llm-llamacpp :chat-model "Minerve"))
-
-  ;;(use-package elfeed-ai
-  ;;    :ensure t
-  ;;    :hook (elfeed-search-mode . elfeed-ai-mode))
-  (setf url-queue-timeout 30)
 #+END_SRC
 
-** Utilities
+* Utilities
 
 Définit `get-domain` (defun) : extrait le nom de domaine d'une URL de flux RSS
 (via `url-generic-parse-url` et `url-host`) pour générer automatiquement un nom
@@ -94,7 +58,7 @@ d'entrée lorsque l'utilisateur n'en a pas fourni.
 
 #+END_SRC
 
-** Append Feed to Feeds List
+* Append Feed to Feeds List
 
 Contient `append-to-Feeds` (defun) : stub affichant un message, à implémenter pour
 ajouter réellement une entrée de flux à la liste depuis l'interface widget.
@@ -108,7 +72,7 @@ ajouter réellement une entrée de flux à la liste depuis l'interface widget.
   	 (t)))
 #+END_SRC
 
-** Validate url
+* Validate url
 
 Définit `validate-url` (defun) : contrôle une chaîne d'URL, renvoyée uniquement si
 non vide et démarrant par `http://` ou `https://`, sinon `nil`. Sert de filtre avant
@@ -124,7 +88,7 @@ l'ajout d'un flux.
       nil))
 #+END_SRC
 
-** Delete useless Entry
+* Delete useless Entry
 
 Réservée pour une implémentation future : suppression des entrées de flux inutiles
 dans la liste éditable.
@@ -134,7 +98,7 @@ dans la liste éditable.
 
 #+END_SRC
 
-** Widgets
+* Widgets
 
 Construit la structure widget de saisie d'un flux RSS :
 - `rss-feeds` (`defvar`) : liste éditable vide servant de conteneur.
@@ -164,7 +128,7 @@ Construit la structure widget de saisie d'un flux RSS :
   		 ))
 #+END_SRC
 
-** RSS Form Filter
+* RSS Form Filter
 
 Définit `rss-form-filter` (defun) : callback déclenché à la soumission d'une entrée
 de flux depuis la liste éditable. Valide l'URL, déduit le nom depuis le domaine si
@@ -217,7 +181,7 @@ vide, consigne l'entrée dans `er-feeds-list`, réaffiche la liste avec un bouto
       )
 #+END_SRC
 
-** Form Installer
+* Form Installer
 
 Définit `form-installer` (defun) : construit le formulaire interactif d'installation
 — boutons radio pour la mise à jour automatique (« Oui » / « Non ») et liste éditable
@@ -247,7 +211,7 @@ pour les flux RSS. Inséré à l'emplacement marqué par `er-customize-marker`.
   		 )))
 #+END_SRC
 
-** Install Emacs revolution
+* Install Emacs revolution
 
 Définit `install-emacs-revolution` (defun) : point d'entrée du processus
 d'installation automatique, affiche un message d'étape ; l'installation réelle
@@ -260,7 +224,7 @@ restant à câbler.
     (message "Installing, please wait until message \"Done, you can exit safely\"."))
 #+END_SRC
 
-** Welcome Widget
+* Welcome Widget
 
 Définit `welcome-widget` (defun) : écran d'accueil de l'installateur. Insère le logo
 ASCII, propose le choix Automatic / Customize (ouvrant le formulaire), place le
@@ -315,7 +279,7 @@ configurés. Enregistrée sur `after-init-hook`.
    (add-hook 'after-init-hook #'welcome-widget)
 #+END_SRC
 
-** End Of File
+* End Of File
 
 Fournit la feature `emacs-revolution-installer` et marque la fin du fichier.
 

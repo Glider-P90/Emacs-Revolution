@@ -4,170 +4,201 @@
 :project-version: 0.7b
 :END:
 
-#+TAGS: N/A(n) INSTALLÉ(i) 
+#+TAGS: N/A(u) OPEN(o) DONE(d) IN-PROGRESS(p) FAILED(f) CONCEPT(c)
 
-* Langages supportés
-
-      |-----------------------+---------------+---------+------------+------------|
-      | Langage               | Documentation | Syntaxe | Complétion | LSP Server |
-      |-----------------------+---------------+---------+------------+------------|
-      | Bash                  |               |         |            |            |
-      | c                     |               |         |            |            |
-      | C++                   |               |         |            |            |
-      | C#                    |               |         |            |            |
-      | CSS/LessCSS/SASS/SCSS |               |         |            |            |
-      | Texte                 |               |         |            |            |
-      | TypeScript            |               |         |            |            |
-      | GitHub Copilot        |               |         |            |            |
-      | HTML                  |               |         |            |            |
-      | Javascript/typescript |               |         |            |            |
-      | Json                  |               |         |            |            |
-      | Lisp/elisp            |               |         |            |            |
-      | Makefile-gmake        |               |         |            |            |
-      | Python                |               |         |            |            |
-      | PHP                   |               |         |            |            |
-      | Glsl                  |               |         |            |            |
-      | Org                   |               |         |            |            |
-      | Xml                   |               |         |            |            |
-      | Yaml                  |               |         |            |            |
-      |-----------------------+---------------+---------+------------+------------|
-
-* Objectif
        
-** Versions Disponibles
-*** VERSION 1.0 [3/7]
-+ [X] Chargement du mode majeur adéquat suivant l'extension ou le header du fichier, mais aussi on-fly.
-  Bascule entre les modes majeurs suivant les langages qui permettent la conteneurisation,
-  + Exemple HTML + CSS + JavaScript
-    
-    Illustration d'un fichier HTML autonome intégrant du CSS personnalisé (défini dans <style>)
-    et du JavaScript (défini dans <script>). Le CSS gère l'apparence visuelle via des variables CSS (:root)
-    et des sélecteurs de classes, tandis que le JavaScript gère l'interactivité côté client.
-    
-    #+BEGIN_src html
+* Bonne pratiques de programmations:
+/* Tous les fichiers elisp doivent être généré depuis org à partir de init-revolution-mode.el . */
 
-      <html lang="fr">
-           <head>
-        <meta charset="UTF-8">
-          <style>
-          :root { --bg: #0a0a0f; --accent: #ff00ff; }
-          .header { background: var(--bg); padding: 2rem; text-align: center; }
-          .logo { font-size: 2.5rem; color: var(--accent); font-family: monospace; }
-        </style>
-        <script>
-          document.addEventListener('DOMContentLoaded', () => {
-            document.querySelector('.logo').addEventListener('click', () => {
-              alert('Emacs Revolution !');
+* Versions:
+*** VERSION 1.0:
+
+**** TODO Créer un fichier installer.org pour installer le projet lui-même. [0/2] :OPEN:
+  Contenant une suites de widget simplifiant l'installation par étapes.
+  - [ ] Radio: choisir le mode d'installation (Automatic|Customize) + newline: [0/1]
+    + [ ] Customize, affiche les étapes suivante: [0/3]
+      * [ ] Step #1: configuration environement:
+        1. [ ] Label: "Langage: " + champ éditable: Langage utilisé, par défaut celle dy systeme + newline.
+        2. [ ] Label: "Region: " + champ éditable: Langage utilisé, par défaut celle dy systeme + newline.
+        3. [ ] Label: "Encodage: " + champ éditable: Langage utilisé, par défaut celle dy systeme + newline.
+        4. [ ] Permettre le choix de la durée avant mise à jour:  [0/4]
+           - [ ] label: "Plannification des mise a jour automatique?"
+           - [ ] radio (Yes| No)
+           - [ ] (*) yes: affiche label: "Choice time before update:" + label: "Every " +
+             editable field (only integer, default 1, min 1 max 30) + radio (hourly|Daily|Weekly|Monthly)
+           - [ ] newline.
+        5. [ ] label: "Workspace: " + editable-field (default: "~/Documents") + newline + button [Add]:
+           - [ ] on click [Add] insérer avant ce dernier (le dernier champ ne doit pas être vide): label: "Workspace: " +
+             editable-field (default: "~/Documents") + newline
+      * [ ] Step #2: Feeds RSS: [0/2]
+        1. [ ] label: "Souhaitez vous ajouter des flux RSS a suivre?"
+        2. [ ] button: [Insert RSS]: new line +
+           1) [ ] button: [Delete] + Label: "Title: " + editable field (max:17) +
+              " " + label: "URL: " +  editable field (max:40)
+           2) [ ] Si click [Insert RSS] gestion d'erreur des champs editables lors d'un nouvel ajout:
+              - title si vide vaux le nom de domaine de l'url.
+              - url is vide renvoie message "Warning: %s url is not valid, please correct it."
+                et empêche l'ajout de nouveau feed.
+      * [ ] Step #4: Gestion de package proposé: [0/1]
+        1. [ ] Lister les packages qui vont être installé:
+           + [ ] UI:
+             - [[https://github.com/kcyarn/pretty-speedbar][Pretty-Speedbar]] dépends de [[https://github.com/FortAwesome/Font-Awesome/tree/master/otfs][Font-Awesome]]
+           + [ ] fonts:
+             - [[https://github.com/FortAwesome/Font-Awesome/tree/master/otfs][Font-Awesome]] or [[https://github.com/emacsmirror/nerd-icons][Nerd-Icons]]
+           + [ ] Project Mangager:
+             - [[https://github.com/bbatsov/projectile][Projectile]]
+           + [ ] Terminal:
+             - [[https://github.com/dakra/ghostel][Ghostel]]
+  - [ ]  Button [Install], onclick:
+    - [ ] newline + progression bar (length=60;start=0%;end=100%) progressse suivant le nombre de package insstallé..
+**** TODO Ouverture d'emacs si la variable er-install-is-correct vaut nil, :OPEN:
+lancer l'installation d'Emacs-Revolution [0/1].
+  + [ ] Créer une fonction nommé emacs-revolution-installer qui vérifie la valeur er-install-is-correct
+    et lance la fonction welcome-widget si nil sinon continue l'execution.
+**** TODO Charger le mode majeur adéquat suivant l'extension ou le header du fichier, mais aussi on-fly, :OPEN:
+suivant les langages qui permettent la conteneurisation.
+Liste des langages dont le mode majeur doit être fonctionnel [0/17]:
+    + [ ] Texte
+    + [ ] Org
+    + [ ] Elisp
+    + [ ] Bash
+    + [ ] C
+    + [ ] C++
+    + [ ] C#
+    + [ ] Css/LessCss/Sass/Scss
+    + [ ] Php
+    + [ ] Html
+    + [ ] Javascript
+    + [ ] Typescript
+    + [ ] Json
+    + [ ] Xml
+    + [ ] Yaml
+    + [ ] Glsl
+    
+    + Exemple:
+      * HTML + CSS + JavaScript
+        Illustration d'un fichier HTML autonome intégrant du CSS personnalisé (défini dans <style>)
+        et du JavaScript (défini dans <script>). Le CSS gère l'apparence visuelle via des variables CSS (:root)
+        et des sélecteurs de classes, tandis que le JavaScript gère l'interactivité côté client.
+    
+          #+BEGIN_src php
+
+          <html lang="fr">
+             <head>
+          <meta charset="UTF-8">
+            <style>
+            :root { --bg: #0a0a0f; --accent: #ff00ff; }
+            .header { background: var(--bg); padding: 2rem; text-align: center; }
+            .logo { font-size: 2.5rem; color: var(--accent); font-family: monospace; }
+          </style>
+          <script>
+            document.addEventListener('DOMContentLoaded', () => {
+              document.querySelector('.logo').addEventListener('click', () => {
+                alert('Emacs Revolution !');
+              });
             });
-          });
-        </script>
-      </head>
-      <body>
-        <div class="header">
-          <h1 class="logo">Emacs Revolution</h1>
-        </div>
-      </body>
-      </html>
+          </script>
+          </head>
+          <body>
+          <div class="header">
+            <h1 class="logo">Emacs Revolution</h1>
+          </div>
+          </body>
+          </html>
 
-    #+END_src    
-  + Exemple PHP + HTML + CSS + JavaScript
-
-    Illustration d'un fichier .php où le PHP génère du HTML dynamique côté serveur,
-    le CSS (inline) définit le style, et le JavaScript gère l'interactivité côté client.
-    Le PHP insère des données dynamiques (variables, boucles) directement dans le HTML avant l'envoi au navigateur.
+          #+END_src
+      * PHP + HTML + CSS + JavaScript
+      
+        Illustration d'un fichier .php où le PHP génère du HTML dynamique côté serveur,
+        le CSS (inline) définit le style, et le JavaScript gère l'interactivité côté client.
+        Le PHP insère des données dynamiques (variables, boucles) directement dans le HTML avant l'envoi au navigateur.
     
-    #+BEGIN_src php
+          #+BEGIN_src php
 
-      <?php
-        $title = "Dashboard";
-        $items = ['Alpha', 'Beta', 'Gamma'];
-      ?>
-      <!DOCTYPE html>
-      <html lang="fr">
-      <head>
-        <style>
-          :root { --bg: #0f0f1a; --text: #e0e0e0; }
-          body { background: var(--bg); color: var(--text); font-family: monospace; }
-          .item { border-left: 3px solid #ff00ff; padding-left: 1rem; margin: 0.5rem 0; }
-        </style>
-        <script>
-          function refresh() {
-            fetch('/api/items')
-              .then(r => r.json())
-              .then(data => console.log(data));
-          }
-        </script>
-      </head>
-      <body>
-        <h1><?= htmlspecialchars($title) ?></h1>
-        <?php foreach ($items as $item): ?>
-          <div class="item"><?= htmlspecialchars($item) ?></div>
-        <?php endforeach; ?>
-        <button onclick="refresh()">Rafraîchir</button>
-      </body>
-      </html>
+          <?php
+            $title = "Dashboard";
+            $items = ['Alpha', 'Beta', 'Gamma'];
+          ?>
+          <!DOCTYPE html>
+          <html lang="fr">
+          <head>
+            <style>
+              :root { --bg: #0f0f1a; --text: #e0e0e0; }
+              body { background: var(--bg); color: var(--text); font-family: monospace; }
+              .item { border-left: 3px solid #ff00ff; padding-left: 1rem; margin: 0.5rem 0; }
+            </style>
+            <script>
+              function refresh() {
+                fetch('/api/items')
+                  .then(r => r.json())
+                  .then(data => console.log(data));
+              }
+            </script>
+          </head>
+          <body>
+            <h1><?= htmlspecialchars($title) ?></h1>
+            <?php foreach ($items as $item): ?>
+              <div class="item"><?= htmlspecialchars($item) ?></div>
+            <?php endforeach; ?>
+            <button onclick="refresh()">Rafraîchir</button>
+          </body>
+          </html>
 
-    #+END_src
-  + Exemple Org + HTML + CSS
+          #+END_src
+      * Org + HTML + CSS
 
-    Illustration d'un fichier .org où le markup Org (titres, listes, blocs de code, liens)
-    est rendu côté client via un export HTML. Le CSS personnalisé (via un bloc #+BEGIN_HTML <style>)
-    s'applique au rendu final. Les liens Org [[url][text]] sont convertis en balises <a href> lors de l'export.
+        Illustration d'un fichier .org où le markup Org (titres, listes, blocs de code, liens)
+        est rendu côté client via un export HTML. Le CSS personnalisé (via un bloc #+BEGIN_HTML <style>)
+        s'applique au rendu final. Les liens Org [[url][text]] sont convertis en balises <a href> lors de l'export.
 
-    #+BEGIN_src org
+          #+BEGIN_src org
 
-      #+TITLE: Tutoriel
-      #+OPTIONS: H:3 num:t toc:nil
-      #+BEGIN_SRC org:
-        <style>
-          :root { --bg: #0a0a0f; --code-bg: #1a1a2e; }
-          body { background: var(--bg); color: #d0d0d0; max-width: 800px; margin: 0 auto; padding: 2rem; }
-          .org-code { background: var(--code-bg); padding: 1rem; border-radius: 4px; overflow-x: auto; }
-          a { color: #ff00ff; text-decoration: none; }
-          a:hover { text-decoration: underline; }
-        </style>
-      #+BEGIN_SRC
+          #+TITLE: Tutoriel
+          #+OPTIONS: H:3 num:t toc:nil
+          #+BEGIN_SRC org:
+            <style>
+              :root { --bg: #0a0a0f; --code-bg: #1a1a2e; }
+              body { background: var(--bg); color: #d0d0d0; max-width: 800px; margin: 0 auto; padding: 2rem; }
+              .org-code { background: var(--code-bg); padding: 1rem; border-radius: 4px; overflow-x: auto; }
+              a { color: #ff00ff; text-decoration: none; }
+              a:hover { text-decoration: underline; }
+            </style>
+          #+BEGIN_SRC
 
-    #+END_src
-+ [X] Installer, suites de widget simplifiant l'installation.
-+ [X] Tous les fichiers elisp doivent être généré depuis org à partir de init-revolution-mode.el.    
-  * [ ] Fichier de Configuration [0/2]
-    - [ ] function qui verifie si le fichier de configuration nommé XXXXX existe.
-    - [ ] S'il n'existe pas, affiche un buffer de présentation d'Emacs-Revolution avec des paramètres configurables. [0/6]
-      * [ ] Chemin d'installation par défaut, modifiable.
-      * [ ] Formulaire pour personnaliser les raccourcis.
-      * [ ] Confirmer l'installation du package en mode radio on/off: npm install -g @emacs-eask/cli
-      * [ ] Lier cette fonction au fichier de configuration emacs-revolution-check-org
-      * [ ] Autoriser/Valider l'installation
-      * [ ] Permettre le choix de la durée avant mise à jour.
-  * [ ] *Docsgen*, /Documentation de votre code/ : [0/2]
-    - [ ] La documentation est générée de manière interactive ou
-      à l’aide d’un raccourci clavier. Une fois créée,
-      elle est automatiquement enregistrée sous le nom du projet,
-      dans le répertoire racine, avec l’extension .org,
-      à l’intérieur d’un dossier dédié à la documentation:
-      /.emacs.d/revolution/docs/
-    - [ ] Utiliser one.el ou emacs-ssg pour emuler un serveur web
-      diffusant la documentation org en page web,
-      accessible depuis un raccourci(+interactive) clavier.
-  * [ ] Flux RSS [0/4]
-    - [ ] elfeed
-    - [ ] barre d'affichage en haut de la fenêtre.
-    - [ ] shortkey pour switcher afficher/cacher
-    - [ ] shortkey pour afficher un formulaire pour ajouter un flux RSS.
-  * [ ] Message qui roule sur une liste de tips, raccourcis clavier, fonctionnement d'Emacs Revolution,
-    Faire un don, etc...
+          #+END_src         
+***** TODO *Docsgen*, /Documentation de votre code/ : [0/1] :OPEN:
+  1. [ ] La documentation est générée de manière interactive ou
+     à l’aide d’un raccourci clavier. Une fois créée,
+     elle est automatiquement enregistrée sous le nom du projet,
+     dans le répertoire racine, avec l’extension .org,
+     à l’intérieur d’un dossier dédié à la documentation:
+     /.emacs.d/revolution/docs/
+***** TODO Utiliser one.el ou emacs-ssg pour emuler un serveur web :OPEN:
+  diffusant la documentation org en page web,
+  accessible depuis un raccourci(+interactive) clavier.
+***** TODO Flux RSS [0/3]                                 :OPEN:
+  1. [ ] elfeed
+  2. [ ] barre d'affichage en haut de la fenêtre.
+  3. [ ] shortkey pour afficher un formulaire pour ajouter un flux RSS.
+***** TODO Bar de Message qui déroule une liste de tips, raccourcis clavier, fonctionnement d'Emacs Revolution, :OPEN:
+  Faire un don, etc...
 
-*** VERSION 1.1 [1/3]
+*** VERSION 1.1 [1/6]
 
++ [ ] Dans installer.org [0/1].
+  * [ ] proposer l'utilisation entre différent packages via un arbre hierarchique des packages listé affichant
+    au fur et à mesure les packages qui vont avec ou sont compatibles [0/1]:
+    1. [ ] Confirmer l'installation du package via un widget radio on/off.
 + [ ] IHM: Simplifier la création de nouveaux headers, injecter l'URL de l'organisme
       pour lequel le fichier est créé.
 + [ ] elisp-demos
++ [ ] Ajouter une fonction nommé update-org-header appelé par un hook lors de la sauvegarde du fichier,
+  placer cette fonction et son hook dans le fichier revolution/modes/org-mode.el
 + [X] bug-hunter
   * [X] which-key
-    - [X] Affiche les complétions des shortcuts disponibles.
-    - [X] Affiche les shortcuts dans une frame en mode colonne a droite de la fenêtre.
-    - [X] Affiche les shortcuts du mode seulement en continue dans une frame en mode colonne a droite de la fenêtre.
+    1. [X] Affiche les complétions des shortcuts disponibles.
+    2. [X] Affiche les shortcuts dans une frame en mode colonne a droite de la fenêtre.
+    3. [X] Affiche les shortcuts du mode seulement en continue dans une frame en mode colonne a droite de la fenêtre.
 + [ ] calfw-org
   * [ ] multiple-cursors
   * [ ] flycheck-package
@@ -178,7 +209,7 @@
   * [ ] org-project-capture
   * [ ] org-sidebar
   * [ ] all-the-icons
-
+    
 
 *** VERSIONS 1.x [0/3]
 

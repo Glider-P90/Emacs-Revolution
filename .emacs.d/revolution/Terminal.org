@@ -1,0 +1,90 @@
+#+TITLE: Terminal.el
+#+AUTHOR: Glider
+#+DESCRIPTION: Emacs Dev-tools.
+#+FILE-CREATED: <2026-12-07 Mon 02:49>
+#+FILE-UPDATED: <2026-12-03 Thu 09:49>
+
+* Commentary:
+:PROPERTIES:
+:LICENSE: Copyright 2016-2026 Pierre Schebath
+:BRIEF: This file has been written by Pierre Etienne Charles Schebath Cazoulat.
+:END:
+
+This source code, its related data and algorithms are Pierre Schebath
+Proprietary Information and shall be protected in strict confidence by
+the party who receives it.  It shall not be disclosed nor copied nor
+duplicated in whole or in part to any third party without Pierre Schebath
+written prior permission.
+emacs-revolution.el for Emacs Revolution in /home/glider/.emacs.d/revolution/
+
+* Header
+Initialise l'environnement Emacs Revolution : active l'indentation automatique
+(`indent-enabled`) et remet à zéro le compteur d'étapes d'installation
+(`install-revolution-steps`), utilisé par l'installateur pour suivre la progression.
+#+NAME: init
+#+BEGIN_SRC emacs-lisp :lexical t
+
+      ;;; emacs-revolution.el --- -*- lexical-binding: t; -*-
+      ;;; Commentary:
+      ;;; 
+      ;;; Code:
+
+      ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+      ;;;;;;;;;                            ;;;;;;;;;
+      ;;;;;;;;;      EMACS SETUP           ;;;;;;;;;
+      ;;;;;;;;;                            ;;;;;;;;;
+      ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
+
+  (setq-default indent-enabled t)
+  (setq install-revolution-steps 0)
+#+END_SRC
+* Terminal
+
+#+NAME: Ghostel Terminal in Emacs
+#+BEGIN_SRC emacs-lisp :lexical t
+
+  (use-package ghostel
+    :hook (after-init . ghostel-status-indicator-mode)
+    :bind (("C-x m" . ghostel)
+  	 :map ghostel-semi-char-mode-map
+  	 ("C-s"  . consult-line)
+  	 ("C-k"  . my/ghostel-send-C-k-and-kill)
+  	 ;; I'm used to go up/down the shell history with M-n/p from eshell
+  	 ;; Simulate this behavior in ghostel by sending C-p and C-n
+  	 ("M-p" . (lambda () (interactive) (ghostel-send-key "p" "ctrl")))
+  	 ("M-n" . (lambda () (interactive) (ghostel-send-key "n" "ctrl"))))
+    :config
+    (add-to-list 'ghostel-eval-cmds '("magit-status-setup-buffer" magit-status-setup-buffer))
+    (defun my/ghostel-send-C-k-and-kill ()
+      "Send `C-k' to ghostel.
+  Like normal Emacs `C-k'.  Kill to end of line and put content in kill-ring."
+      (interactive)
+      (kill-ring-save (point) (line-end-position))
+      (ghostel-send-key "k" "ctrl"))
+    )
+
+  (require 'ghostel-project)
+  (require 'ghostel-eshell)
+  (add-hook 'eshell-load-hook 'ghostel-eshell-visual-command-mode)
+
+  (require 'ghostel-compile)
+  (add-hook 'after-init-hook 'ghostel-compile-global-mode)
+
+  (require 'ghostel-shell-command)
+  (add-hook 'after-init-hook 'ghostel-shell-command-global-mode)
+
+  (require 'ghostel-comint)
+  (add-hook 'after-init-hook 'ghostel-comint-global-mode)
+
+  (require 'ghostel-org)
+
+#+END_SRC
+
+* End Of File
+
+#+NAME: EOF_emacs-revolution
+#+BEGIN_SRC emacs-lisp :lexical t
+  (provide 'emacs-revolution)
+  ;;; emacs-revolution.el ends here
+
+#+END_SRC
