@@ -195,13 +195,13 @@ Construit la structure widget de saisie d'un flux RSS :
   		    :tag "feed-name"
   		    :entry-format "%v"
   		    :format "Nom: %v"
-  		    :size 10
+  		    :size 17
   		    "")
   		   '(editable-field
   		    :tag "feed-url"
   		    :entry-format "%v"
   		    :format "URL: %v"
-  		    :size 30
+  		    :size 40
   		    "")
   		   ))
 #+END_SRC

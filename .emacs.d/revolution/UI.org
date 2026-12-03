@@ -38,7 +38,7 @@ Initialise l'environnement Emacs Revolution : active l'indentation automatique
 #+END_SRC
 
 * Requires
-Packages requis pour le bon fonctionnement d'emacs-revolution
+Charger les packages requis pour le bon fonctionnement d'Emacs Revolution.
 #+BEGIN_SRC emacs-lisp :lexical t
   (require 'widget)
 
