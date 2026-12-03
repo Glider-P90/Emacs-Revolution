@@ -166,8 +166,8 @@ Liste des langages dont le mode majeur doit être fonctionnel [0/17]:
           #+BEGIN_SRC
 
           #+END_src         
-***** TODO *Docsgen*, /Documentation de votre code/ : [0/1]  ER-1.0-004
-  1. [ ] La documentation est générée de manière interactive ou	 ER-1.0-004
+***** DONE *Docsgen*, /Documentation de votre code/ :DONE: [1/1]  ER-1.0-004
+  1. [X] La documentation est générée de manière interactive ou	 ER-1.0-004
      à l’aide d’un raccourci clavier. Une fois créée,
      elle est automatiquement enregistrée sous le nom du projet,
      dans le répertoire racine, avec l’extension .org,
