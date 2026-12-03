@@ -37,8 +37,86 @@ Déclare les dépendances de l'installateur (`widget`, `wid-edit`, `url`, `org`,
   ;;;;;;;;;                            ;;;;;;;;;
   ;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;
 
+  (require 'widget)
+  (require 'wid-edit)
+  (require 'url)
+  (require 'url-util)
+
+  (eval-when-compile
+    (require 'cl-lib))
+
+  (require 'emacs-revolution-feeds-util)
+
   (defvar e-r-install-step-marker "# Step %d)")
   (defvar e-r-welcome "*Bienvenue sur Emacs Revolution*")
+
+#+END_SRC
+
+* Installer Settings
+
+Définit les paramètres collectés par le formulaire d'installation :
+langue, région, encodage, planification des mises à jour automatiques,
+espaces de travail et paquets retenus.  Tous ces réglages sont exposés
+dans le groupe `emacs-revolution` afin d'être éditables avec
+`customize-group`.
+#+NAME: Installer
+#+BEGIN_SRC emacs-lisp :lexical t
+
+  (defcustom er-installer-language "Francais"
+    "Language chosen during the Emacs Revolution installation."
+    :type 'string
+    :group 'emacs-revolution)
+
+  (defcustom er-installer-region "France"
+    "Region chosen during the Emacs Revolution installation."
+    :type 'string
+    :group 'emacs-revolution)
+
+  (defcustom er-installer-encoding "utf-8-unix"
+    "Preferred coding system chosen during the Emacs Revolution installation."
+    :type 'string
+    :group 'emacs-revolution)
+
+  (defcustom er-update-delay 1
+    "Delay (in the unit given by `er-update-period') before an automatic update.
+Accepted range is 1 to 30."
+    :type '(integer :tag "Delay (1-30)")
+    :group 'emacs-revolution)
+
+  (defcustom er-update-period "Quotidienne"
+    "Periodicity of the automatic package update.
+One of \"Horaire\", \"Quotidienne\", \"Hebdomadaire\" or \"Mensuelle\"."
+    :type '(choice (const :tag "Hourly" "Horaire")
+                   (const :tag "Daily" "Quotidienne")
+                   (const :tag "Weekly" "Hebdomadaire")
+                   (const :tag "Monthly" "Mensuelle"))
+    :group 'emacs-revolution)
+
+  (defcustom er-installer-workspaces nil
+    "Workspaces (directories) declared by the user during the installation."
+    :type '(repeat (directory :tag "Workspace"))
+    :group 'emacs-revolution)
+
+  (defcustom er-installer-packages '("Pretty-Speedbar" "Font-Awesome" "Projectile" "Ghostel")
+    "Packages selected by the user during the installation."
+    :type '(repeat (string :tag "Package"))
+    :group 'emacs-revolution)
+
+#+END_SRC
+
+* Packages Offered by the Installer
+
+Déclare la liste des paquets proposés à l'étape #4 du formulaire ainsi que
+leur correspondance avec les paquets ELPA installables.
+#+NAME: Installer
+#+BEGIN_SRC emacs-lisp :lexical t
+
+  (defvar er-packages-list
+    '(("Pretty-Speedbar" . pretty-mode)
+      ("Font-Awesome" . all-the-icons)
+      ("Projectile" . projectile)
+      ("Ghostel" . ghostel))
+    "Alist (DISPLAY-NAME . PACKAGE-SYMBOL) proposed at Step #4 of the installer.")
 
 #+END_SRC
 
@@ -69,7 +147,7 @@ ajouter réellement une entrée de flux à la liste depuis l'interface widget.
   (defun append-to-Feeds ()
     "Append Feed to Feeds List from WIDGET."
     (progn (message "Ajout d'un feed!")
-  	 (t)))
+  	   (t)))
 #+END_SRC
 
 * Validate url
@@ -111,21 +189,21 @@ Construit la structure widget de saisie d'un flux RSS :
     (widget-create 'list))
   (defvar rss-editable-line
     (widget-create 'group
-  		 :tag "rss"
-  		 :format "%v "
-  		 '(editable-field
-  		  :tag "feed-name"
-  		  :entry-format "%v"
-  		  :format "Nom: %v"
-  		  :size 10
-  		  "")
-  		 '(editable-field
-  		  :tag "feed-url"
-  		  :entry-format "%v"
-  		  :format "URL: %v"
-  		  :size 30
-  		  "")
-  		 ))
+  		   :tag "rss"
+  		   :format "%v "
+  		   '(editable-field
+  		    :tag "feed-name"
+  		    :entry-format "%v"
+  		    :format "Nom: %v"
+  		    :size 10
+  		    "")
+  		   '(editable-field
+  		    :tag "feed-url"
+  		    :entry-format "%v"
+  		    :format "URL: %v"
+  		    :size 30
+  		    "")
+  		   ))
 #+END_SRC
 
 * RSS Form Filter
@@ -146,90 +224,328 @@ vide, consigne l'entrée dans `er-feeds-list`, réaffiche la liste avec un bouto
     	 (total (length entries)))
         (when (length> entries 1)
           (if-let* ((feed-url (validate-url (string-trim (car (cdr (widget-value feed))))))
-    		(feed-name (if (and (stringp feed-url) (stringp (car (widget-value feed)))
+    		    (feed-name (if (and (stringp feed-url) (stringp (car (widget-value feed)))
     				    (= (length (string-trim (car (widget-value feed)))) 0))
     			       (get-domain feed-url)
     			     (string-trim (car (widget-value feed))))))
-    	  (progn (message "Adding feed %s: %s" feed-name feed-url)
-    		 (widget-editable-list-delete-at rss-form last-entry)
-    		 (beginning-of-line)
-    		 (next-line 1)
-    		 (push (list :name feed-name :url feed-url :verified t :level 0)
+    	(progn (message "Adding feed %s: %s" feed-name feed-url)
+    		   (widget-editable-list-delete-at rss-form last-entry)
+    		   (beginning-of-line)
+    		   (next-line 1)
+    		   (push (list :name feed-name :url feed-url :verified t :level 0)
   		       er-feeds-list)
-  		 (dolist (feed er-feeds-list)
-  		   (let* ((f-name (plist-get feed :name))
-  			  (f-url  (plist-get feed :url)))
-  		     (widget-insert
-  		      (widget-create 'group
-  				     :tag f-name
-  				     :format "%v \n"
-  				     '(push-button
-  				       :tag "Retirer"
-  				       :action (lambda (widget &rest ignore)
-  						 (widget-default-delete
-  						  (widget-get widget :parent))))
-  				     `(url-link
-  				       :button-prefix "[ "
-  				       :button-suffix " ]"
-  				       :tag ,f-name
-  				       :value ,f-url))))))
-  	  (progn (message "Warning: %s url is not valid, please correct it." feed-url)
-    	       (widget-editable-list-delete-at rss-form new-entry))
+  		   (dolist (feed er-feeds-list)
+  		     (let* ((f-name (plist-get feed :name))
+  			    (f-url  (plist-get feed :url)))
+  		       (widget-insert
+  		        (widget-create 'group
+  				       :tag f-name
+  				       :format "%v \n"
+  				       '(push-button
+  				         :tag "Retirer"
+  				         :action (lambda (widget &rest ignore)
+  					        (widget-default-delete
+  				         (widget-get widget :parent))))
+  				       `(url-link
+  				         :button-prefix "[ "
+  				         :button-suffix " ]"
+  				         :tag ,f-name
+  				         :value ,f-url))))))
+    	(progn (message "Warning: %s url is not valid, please correct it." feed-url)
+    		   (widget-editable-list-delete-at rss-form new-entry))
     	)
           )
         )
       )
 #+END_SRC
 
+* Progress Bar
+
+Définit la barre de progression de l'installation :
+- `er-progress-bar-length` (`defcustom`) : longueur de la barre, 60 caractères.
+- `er-progress-marker` (`defvar`) : marqueur de la ligne de progression.
+- `er-progress-bar-string` (defun) : fabrique la chaîne `[####...  ]  42%`.
+- `er-progress-bar-update` (defun) : réécrit la ligne de progression dans le
+  buffer d'accueil, de 0% à 100%.
+#+NAME: Installer
+#+BEGIN_SRC emacs-lisp :lexical t
+
+  (defcustom er-progress-bar-length 60
+    "Length, in characters, of the installation progress bar."
+    :type 'integer
+    :group 'emacs-revolution)
+
+  (defvar er-progress-marker nil
+    "Marker pointing at the installation progress bar line.")
+
+  (defun er-progress-bar-string (percent &optional length)
+    "Return a progress bar string filled to PERCENT over LENGTH characters.
+LENGTH defaults to `er-progress-bar-length'."
+    (let* ((len (or length er-progress-bar-length))
+           (pct (max 0 (min 100 percent)))
+           (filled (round (/ (* pct len) 100.0))))
+      (format "[%s%s] %3d%%"
+              (make-string filled ?#)
+              (make-string (- len filled) ?\s)
+              pct)))
+
+  (defun er-progress-bar-insert ()
+    "Insert the installation progress bar at the end of the welcome buffer."
+    (save-excursion
+      (let ((inhibit-read-only t))
+        (goto-char (point-max))
+        (widget-insert "\nInstallation : ")
+        (setq er-progress-marker (make-marker))
+        (set-marker er-progress-marker (point))
+        (widget-insert (er-progress-bar-string 0))
+        (widget-insert "\n")
+        (widget-setup))))
+
+  (defun er-progress-bar-update (percent)
+    "Redraw the installation progress bar at PERCENT (0 to 100)."
+    (when (and er-progress-marker
+               (markerp er-progress-marker)
+               (buffer-live-p (marker-buffer er-progress-marker)))
+      (with-current-buffer (marker-buffer er-progress-marker)
+        (save-excursion
+          (let ((inhibit-read-only t))
+            (goto-char er-progress-marker)
+            (delete-region (point) (line-end-position))
+            (insert (er-progress-bar-string percent)))))
+      (sit-for 0.05)))
+
+#+END_SRC
+
+* Workspace Widget
+
+Définit `er-add-workspace` (defun) : ouvre un dialogue `read-directory-name`
+pour ajouter un espace de travail à `er-installer-workspaces` et affiche la
+liste courante dans le buffer d'accueil.
+#+NAME: Installer
+#+BEGIN_SRC emacs-lisp :lexical t
+
+  (defun er-add-workspace ()
+    "Prompt for a workspace directory and add it to `er-installer-workspaces'."
+    (interactive)
+    (let ((dir (read-directory-name "Nouvel espace de travail : ")))
+      (when (and dir (file-directory-p dir))
+        (setq er-installer-workspaces
+              (append er-installer-workspaces (list (directory-file-name dir))))
+        (when (and er-customize-marker
+                   (buffer-live-p (marker-buffer er-customize-marker)))
+          (with-current-buffer (marker-buffer er-customize-marker)
+            (let ((inhibit-read-only t))
+              (save-excursion
+                (goto-char (point-max))
+                (widget-insert (format "\t+ Espace de travail ajoute : %s\n" dir))
+                (widget-setup))))
+        (message "Espace de travail ajoute : %s" dir))
+      dir))
+
+#+END_SRC
+
+* Packages Widget
+
+Définit `er-packages-widget` (defun) : crée pour chaque paquet de
+`er-packages-list` une case à cocher alimentant `er-installer-packages`.
+#+NAME: Installer
+#+BEGIN_SRC emacs-lisp :lexical t
+
+  (defun er-packages-widget ()
+    "Create one checkbox per package proposed by the installer."
+    (dolist (pkg er-packages-list)
+      (let ((display (car pkg))
+            (selected (member (car pkg) er-installer-packages)))
+        (widget-create 'checkbox
+                       :tag display
+                       :format "\t%[%v%] %t\n"
+                       :value (and selected t)
+                       :notify (lambda (widget &rest ignore)
+                                 (let ((name (widget-get widget :tag)))
+                                   (if (widget-value widget)
+                                       (unless (member name er-installer-packages)
+                                         (setq er-installer-packages
+                                               (append er-installer-packages (list name))))
+                                     (setq er-installer-packages
+                                           (delete name er-installer-packages)))))))))
+
+#+END_SRC
+
 * Form Installer
 
-Définit `form-installer` (defun) : construit le formulaire interactif d'installation
-— boutons radio pour la mise à jour automatique (« Oui » / « Non ») et liste éditable
-pour les flux RSS. Inséré à l'emplacement marqué par `er-customize-marker`.
+Définit `form-installer` (defun) : construit le formulaire interactif d'installation.
+- Étape #1 : champs « Langue », « Région », « Encodage », planification des mises
+  à jour automatiques (radio Oui/Non, délai 1 à 30, périodicité horaire /
+  quotidienne / hebdomadaire / mensuelle) et espaces de travail avec bouton Ajouter.
+- Étape #2 : liste éditable des flux RSS.
+- Étape #4 : liste des paquets à installer (Pretty-Speedbar, Font-Awesome,
+  Projectile, Ghostel).
+Inséré à l'emplacement marqué par `er-customize-marker`.
 #+NAME: Installer
 #+BEGIN_SRC emacs-lisp :lexical t
 
   (defun form-installer ()
     "Display the interactive installation configuration form."
     (save-excursion
-    (goto-char er-customize-marker)
-    (widget-create 'radio-button-choice
-  		 :format "\nPlannification des mise a jour automatique?\n%[%v%]\n\t************************\n"
-  		 :validate (lambda (widget &rest ignore)
-  			     (if (string= (widget-value widget) "Oui")
-  				 (er-update-is-enable t)
-  			       (er-update-is-enable nil)))
-  		 :value "Oui"
-  		 '(item "Oui") '(item "Non"))
-    (widget-create 'editable-list
-  		 :tag "rss"
-  		 :value '("titi")
-  		 :entry-format "\n%d %v"
-  		 :format "\nSouhaitez vous ajouter des flux RSS a suivre?\n%i%v\n\n\t************************\n"
-  		 :notify #'rss-form-filter
-  		 rss-editable-line
-  		 )))
+      (goto-char er-customize-marker)
+
+      ;; --------------------------------------------------------------
+      ;; Step #1 : Langue / Region / Encodage + mises a jour + workspace
+      ;; --------------------------------------------------------------
+      (widget-insert (format e-r-install-step-marker 1))
+      (widget-insert " Choisissez votre langue, votre region et votre encodage :\n\n")
+      (widget-create 'editable-field
+                     :tag "language"
+                     :format "Langue   : %v\n"
+                     :size 20
+                     er-installer-language)
+      (widget-create 'editable-field
+                     :tag "region"
+                     :format "Region   : %v\n"
+                     :size 20
+                     er-installer-region)
+      (widget-create 'editable-field
+                     :tag "encoding"
+                     :format "Encodage : %v\n"
+                     :size 20
+                     er-installer-encoding)
+      (widget-insert "\n")
+      (widget-create 'radio-button-choice
+                     :format "Plannification des mise a jour automatique?\n%[%v%]\n\t************************\n"
+                     :notify (lambda (widget &rest ignore)
+                               (setq er-update-is-enable
+                                     (string= (widget-value widget) "Oui")))
+                     :value (if er-update-is-enable "Oui" "Non")
+                     '(item "Oui") '(item "Non"))
+      (widget-create 'editable-field
+                     :tag "update-delay"
+                     :format "Delai avant mise a jour (1 a 30) : %v\n"
+                     :size 4
+                     (number-to-string er-update-delay))
+      (widget-create 'radio-button-choice
+                     :format "Périodicite des mises a jour : %[%v%]\n\t************************\n"
+                     :notify (lambda (widget &rest ignore)
+                               (setq er-update-period (widget-value widget)))
+                     :value er-update-period
+                     '(item "Horaire") '(item "Quotidienne")
+                     '(item "Hebdomadaire") '(item "Mensuelle"))
+      (widget-insert "\n")
+      (widget-create 'push-button
+                     :tag "Ajouter un espace de travail"
+                     :format "\t%[%t%]\n"
+                     :notify (lambda (widget &rest ignore)
+                               (er-add-workspace)))
+      (widget-create 'editable-list
+                     :tag "workspace"
+                     :entry-format "\t%d %v"
+                     :format "Espaces de travail :\n%i%v\n\t************************\n"
+                     '(editable-field
+                       :tag "workspace"
+                       :format "%v"
+                       :size 30
+                       ""))
+
+      ;; --------------------------------------------------------------
+      ;; Step #2 : Flux RSS
+      ;; --------------------------------------------------------------
+      (widget-insert (format e-r-install-step-marker 2))
+      (widget-insert " Souhaitez vous ajouter des flux RSS a suivre?\n")
+      (widget-create 'editable-list
+                     :tag "rss"
+                     :value '("titi")
+                     :entry-format "\n%d %v"
+                     :format "%i%v\n\n\t************************\n"
+                     :notify #'rss-form-filter
+                     rss-editable-line)
+
+      ;; --------------------------------------------------------------
+      ;; Step #4 : Paquets a installer
+      ;; --------------------------------------------------------------
+      (widget-insert (format e-r-install-step-marker 4))
+      (widget-insert " Choisissez les paquets a installer :\n")
+      (er-packages-widget)
+      (widget-insert "\n\t************************\n")
+      (widget-setup)))
+
 #+END_SRC
 
 * Install Emacs revolution
 
 Définit `install-emacs-revolution` (defun) : point d'entrée du processus
-d'installation automatique, affiche un message d'étape ; l'installation réelle
-restant à câbler.
+d'installation. Applique les réglages du formulaire (langue, région, encodage,
+planification des mises à jour), installe les paquets retenus à l'étape #4,
+fait avancer la barre de progression de 0% à 100% puis pose
+`er-install-is-correct` à `t` pour que le prochain lancement ouvre directement
+Emacs Revolution.
 #+NAME: Installer
 #+BEGIN_SRC emacs-lisp :lexical t
 
+  (defun er-install-apply-settings ()
+    "Apply the language, region and encoding settings collected by the form."
+    (when (and (stringp er-installer-encoding)
+               (> (length er-installer-encoding) 0))
+      (let ((coding (intern er-installer-encoding)))
+        (when (coding-system-p coding)
+          (set-language-environment "English")
+          (prefer-coding-system coding)))
+      (setq current-language-environment er-installer-language
+            default-input-method nil))
+    (when (and (integerp er-update-delay) (< er-update-delay 1))
+      (setq er-update-delay 1))
+    (when (and (integerp er-update-delay) (> er-update-delay 30))
+      (setq er-update-delay 30)))
+
+  (defun er-install-packages ()
+    "Install every package selected at Step #4 of the installer."
+    (dolist (entry er-packages-list)
+      (let ((display (car entry))
+            (package (cdr entry)))
+        (when (member display er-installer-packages)
+          (condition-case err
+              (straight-use-package package)
+            (error (message "Emacs Revolution: echec d'installation de %s (%s)"
+                            display (error-message-string err))))))))
+
   (defun install-emacs-revolution ()
-    "Install Emacs Revolution."
-    (message "Installing, please wait until message \"Done, you can exit safely\"."))
+    "Install Emacs Revolution, animating the progress bar from 0%% to 100%%."
+    (interactive)
+    (unless (and er-progress-marker (markerp er-progress-marker))
+      (er-progress-bar-insert))
+    (let* ((actions
+            (list
+             (cons "Configuration"     #'er-install-apply-settings)
+             (cons "Paquets"           #'er-install-packages)
+             (cons "Modes"             #'er-load-all-mode-config)
+             (cons "Flux RSS"          (lambda () (ignore er-feeds-list)))
+             (cons "Espaces de travail"
+                   (lambda ()
+                     (dolist (workspace er-installer-workspaces)
+                       (when (file-directory-p workspace)
+                         (add-to-list 'projectile-project-search-path workspace)))))
+             (cons "Enregistrement"    #'customize-save-customized)))
+           (total (length actions))
+           (index 0))
+      (er-progress-bar-update 0)
+      (dolist (action actions)
+        (message "Installation (%d/%d) : %s" (1+ index) total (car action))
+        (condition-case err
+            (funcall (cdr action))
+          (error (message "Emacs Revolution: etape %s ignoree (%s)"
+                          (car action) (error-message-string err))))
+        (setq index (1+ index))
+        (er-progress-bar-update (round (/ (* 100.0 index) total))))
+      (setq er-install-is-correct t)
+      (message "Done, you can exit safely")))
 #+END_SRC
 
 * Welcome Widget
 
 Définit `welcome-widget` (defun) : écran d'accueil de l'installateur. Insère le logo
 ASCII, propose le choix Automatic / Customize (ouvrant le formulaire), place le
-marqueur `er-customize-marker`, le bouton « Installer », et affiche les flux
-configurés. Enregistrée sur `after-init-hook`.
+marqueur `er-customize-marker`, le bouton « Installer », la barre de progression et
+affiche les flux configurés. N'est plus accrochée à `after-init-hook` : c'est
+`emacs-revolution-installer` qui décide, dans `emacs-revolution.el`, d'afficher cet
+écran ou de poursuivre directement la initialisation.
 #+NAME: Installer
 #+BEGIN_SRC emacs-lisp :lexical t
 
@@ -246,23 +562,23 @@ configurés. Enregistrée sur `after-init-hook`.
          (buffer-string)))
       (widget-insert "# Step 1)\n\n Please choose the installation method:\n")
     (widget-create 'radio-button-choice
-  		   :entry-format "\t\t\t\t\t%b %v"
-  		   :value "Automatic"
-  		   :notify (lambda (widget &rest ignore)
-  			     (if (string= (widget-value widget) "Customize")
-  				 (form-installer)
-  			       (message "Choice install [%s] mode" (widget-value widget))))
-  		   '(item "Automatic") '(item "Customize"))
+      	   :entry-format "\t\t\t\t\t%b %v"
+      	   :value "Automatic"
+      	   :notify (lambda (widget &rest ignore)
+      		     (if (string= (widget-value widget) "Customize")
+      		         (form-installer)
+      		         (message "Choice install [%s] mode" (widget-value widget))))
+      	   '(item "Automatic") '(item "Customize"))
       (widget-insert "\n\t\t")
       (setq er-customize-marker (make-marker))
       (set-marker er-customize-marker (point))
       (widget-create 'push-button
-  		   :value "Installer"
-  		   :button-face '(:foreground "brightwhite" :background "black")
-  		   :value-face '(:foreground "brightwhite" :background "black")
-  		   :notify (lambda (widget &rest ignore)
-  			     (if (string= (widget-value widget) "Installer")
-  				 (install-emacs-revolution))))
+      	   :value "Installer"
+      	   :button-face '(:foreground "brightwhite" :background "black")
+      	   :value-face '(:foreground "brightwhite" :background "black")
+      	   :notify (lambda (widget &rest ignore)
+      		     (if (string= (widget-value widget) "Installer")
+      		         (install-emacs-revolution))))
       (use-local-map widget-keymap)
      (when (get-buffer "*GNU Emacs*")
        (kill-buffer "*GNU Emacs*"))
@@ -276,7 +592,6 @@ configurés. Enregistrée sur `after-init-hook`.
      (goto-char (search-backward "# Step 1" 1 nil))
      )
 
-   (add-hook 'after-init-hook #'welcome-widget)
 #+END_SRC
 
 * End Of File

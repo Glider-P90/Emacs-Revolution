@@ -352,13 +352,111 @@ major-modes correspondants, pour activer automatiquement le bon mode à l'ouvert
       ("\\.scm\\'"        . scheme-mode)
       ("\\.css\\'"        . css-mode)
       ("\\.org\\'"        . org-mode)
-      ("\\.xml\\'"        . nxml-mode))
+      ("\\.xml\\'"        . nxml-mode)
+      ("\\.ts\\'"         . typescript-mode)
+      ("\\.s[ac]ss\\'"    . css-mode)
+      ("\\.less\\'"       . css-mode)
+      ("\\.ba?sh\\'"      . sh-mode)
+      ("\\.csharp\\'"     . csharp-mode)
+      ("\\.cs\\'"         . csharp-mode)
+      ("\\.te?xt\\'"      . text-mode))
     "Associations entre extensions de fichiers et major-modes."
     :type '(repeat
             (cons
              (regexp :tag "Filename regexp")
              (symbol :tag "Major mode")))
     :group 'emacs-revolution)
+#+END_SRC
+
+* Major Modes Configuration
+
+Charge, pour chaque major-mode, le fichier de configuration Org Babel correspondant
+situé dans `er-lang-settings-dir` (`~/.emacs.d/revolution/modes/`) :
+- `er-modes-list` : les 19 major-modes pris en charge.
+- `er-mode-config-file` : chemin du fichier `<mode>.org` d'un mode.
+- `er-load-mode-config` : charge et évalue la configuration d'un mode (une seule fois
+  par mode, suivi dans `er-modes-loaded`).
+- `er-load-all-mode-config` : charge les 19 configurations de mode.
+- `er-apply-mode-associations` : applique `mode-associations` à `auto-mode-alist`.
+- `er-finalize-configuration-mode` : applique les associations et enregistre
+  `er-load-mode-config` sur `find-file-hook`, pour charger la configuration du mode
+  de chaque fichier ouvert.
+
+#+NAME: Major Modes Configuration
+#+BEGIN_SRC emacs-lisp :lexical t
+  (defcustom er-modes-list
+    '(c-mode c++-mode emacs-lisp-mode python-mode php-mode js2-mode
+      typescript-mode web-mode html-mode css-mode org-mode markdown-mode
+      sh-mode yaml-mode json-mode nxml-mode csharp-mode glsl-mode text-mode)
+    "List of the major-modes supported by Emacs Revolution."
+    :type '(repeat (symbol :tag "Major mode"))
+    :group 'emacs-revolution)
+
+  (defvar er-modes-loaded '()
+    "List of the major-modes already loaded from `er-lang-settings-dir'.")
+
+  (defun er-mode-config-file (mode)
+    "Return the path of the Org configuration file of MODE."
+    (expand-file-name (format "%s.org" (symbol-name mode)) er-lang-settings-dir))
+
+  (defun er-load-mode-config (&optional mode)
+    "Load the Org Babel configuration file associated with MODE.
+    MODE defaults to the current `major-mode'.  Each mode is loaded only once."
+    (let ((mode (or mode major-mode))
+          (file (er-mode-config-file (or mode major-mode))))
+      (when (and (not (member mode er-modes-loaded))
+                 (file-exists-p file))
+        (org-babel-load-file file)
+        (push mode er-modes-loaded)
+        (message "[E-R] Loaded mode configuration: %s." mode))))
+
+  (defun er-load-all-mode-config ()
+    "Load every mode configuration file listed in `er-modes-list'."
+    (interactive)
+    (mapc #'er-load-mode-config er-modes-list))
+
+  (defun er-apply-mode-associations ()
+    "Apply `mode-associations' to `auto-mode-alist'."
+    (interactive)
+    (dolist (assoc mode-associations)
+      (add-to-list 'auto-mode-alist assoc)))
+
+  (defun er-finalize-configuration-mode ()
+    "Apply file extension associations and register per-mode configuration loading."
+    (er-apply-mode-associations)
+    (add-hook 'find-file-hook #'er-load-mode-config))
+#+END_SRC
+
+* Installer Gate
+
+Porte d'entrée de l'installation.  `emacs-revolution-installer` (defun) vérifie la
+valeur de `er-install-is-correct` : si elle est `nil`, elle charge la feature
+`emacs-revolution-installer` et affiche l'écran d'accueil `welcome-widget` ; sinon
+elle poursuit normalement la initialisation.  Le hook est enregistré sur
+`after-init-hook`, ce qui garantit que `installer.org` est déjà chargé par `.emacs`.
+#+NAME: Installer Gate
+#+BEGIN_SRC emacs-lisp :lexical t
+  ;; Load the installer when it is available (generated from installer.org).
+  (require 'emacs-revolution-installer nil t)
+
+  (defun emacs-revolution-installer ()
+    "Gate Emacs Revolution startup on the installation state.
+  When `er-install-is-correct' is nil, load the installer feature and display the
+  welcome screen; otherwise continue the normal startup."
+    (if er-install-is-correct
+        (progn
+          (require 'emacs-revolution-installer nil t)
+          (message "Emacs Revolution %s : installation deja effectuee." er-version))
+      (require 'emacs-revolution-installer nil t)
+      (if (fboundp #'welcome-widget)
+          (progn
+            (message "Emacs Revolution %s : installation incomplete, lancement de l'installateur." er-version)
+            (welcome-widget))
+        (message "Emacs Revolution: installateur indisponible, charger installer.org."))))
+
+  ;; Launch Emacs Revolution
+  ;;(add-hook 'emacs-startup-hook #'revolution-load-org-config)
+  (add-hook 'after-init-hook #'emacs-revolution-installer)
 #+END_SRC
 
 * Core
