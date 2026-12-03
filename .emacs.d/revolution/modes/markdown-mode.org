@@ -1,0 +1,68 @@
+#+TITLE: Emacs Revolution - Markdown Mode Configuration
+#+AUTHOR: Glider
+#+DESCRIPTION: Configuration Emacs Revolution pour le mode markdown-mode.
+#+FILE-CREATED: 2026-07-06
+#+FILE-UPDATED: 2026-07-06
+#+LANGUAGE: fr
+#+STARTUP: showall
+
+* Commentary
+
+Configuration du mode ~markdown-mode~ pour Emacs Revolution.
+
+Ce fichier est chargé par ~er-load-mode-config~ depuis ~er-lang-settings-dir~.
+Il applique les conventions Markdown (2 colonnes), active ~electric-pair~,
+et la prévisualisation dans un navigateur.
+
+#+BEGIN_SRC emacs-lisp :lexical t :tangle no
+;; This file is not intended to be tangled directly.
+;; It is loaded by Emacs Revolution via `org-babel-load-file'.
+#+END_SRC
+
+#+ATTR_ORG: :columns (12 40)
+#+BEGIN_SRC org :exports properties
+,#+BEGIN_PROPERTY_DRAWER
+:PROPERTIES:
+:License: GPL-3.0-or-later
+:Copyright: (C) 2026 Emacs Revolution contributors
+:Author: Glider
+:URL: https://github.com/Emacs-Revolution/Emacs-Revolution
+:END:
+#+END_SRC
+
+* Configuration
+
+Réglages du mode ~markdown-mode~ : indentation 2 colonnes, mode GFM,
+activation de la prévisualisation et du LSP Markdown.
+
+#+NAME: markdown-mode configuration
+#+BEGIN_SRC emacs-lisp :lexical t
+  (use-package markdown-mode
+    :ensure t
+    :mode ("\\.\\(markdown\\|md\\|mdown\\|mkd\\|mdwn\\)\\'" . markdown-mode)
+    :config
+    (defcustom er-markdown-indent-level 2
+      "Indentation level used by Emacs Revolution for `markdown-mode'."
+      :type 'integer
+      :group 'emacs-revolution)
+
+    (defcustom er-markdown-command "markdown"
+      "Command used to render a Markdown buffer to HTML."
+      :type 'string
+      :group 'emacs-revolution)
+
+    (defun er-markdown-mode-config ()
+      "Apply Emacs Revolution settings for `markdown-mode'."
+      (setq-local tab-width er-markdown-indent-level)
+      (setq-local indent-tabs-mode nil)
+      (setq-local markdown-command er-markdown-command)
+      (setq-local markdown-fontify-code-blocks-natively t)
+      (setq-local markdown-gfm-useVisualEditor t)
+      (electric-pair-local-mode 1)
+      (visual-line-mode 1))
+
+    (add-hook 'markdown-mode-hook #'er-markdown-mode-config))
+#+END_SRC
+
+(provide 'markdown-mode)
+;;; markdown-mode.el ends here

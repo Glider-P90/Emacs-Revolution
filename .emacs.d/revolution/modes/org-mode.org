@@ -1,0 +1,78 @@
+#+TITLE: Emacs Revolution - Org Mode Configuration
+#+AUTHOR: Glider
+#+DESCRIPTION: Configuration Emacs Revolution pour le mode org-mode.
+#+FILE-CREATED: 2026-07-06
+#+FILE-UPDATED: 2026-07-06
+#+LANGUAGE: fr
+#+STARTUP: showall
+
+* Commentary
+
+Configuration du mode ~org-mode~ pour Emacs Revolution.
+
+Ce fichier est chargé par ~er-load-mode-config~ depuis ~er-lang-settings-dir~.
+Il active ~org-modern~, ~org-superstar~, ~org-babel~, et les conventions de
+rédaction du projet Emacs Revolution.
+
+#+BEGIN_SRC emacs-lisp :lexical t :tangle no
+;; This file is not intended to be tangled directly.
+;; It is loaded by Emacs Revolution via `org-babel-load-file'.
+#+END_SRC
+
+#+ATTR_ORG: :columns (12 40)
+#+BEGIN_SRC org :exports properties
+,#+BEGIN_PROPERTY_DRAWER
+:PROPERTIES:
+:License: GPL-3.0-or-later
+:Copyright: (C) 2026 Emacs Revolution contributors
+:Author: Glider
+:URL: https://github.com/Emacs-Revolution/Emacs-Revolution
+:END:
+#+END_SRC
+
+* Configuration
+
+Réglages du mode ~org-mode~ : indentation 2 colonnes, affichage moderne,
+activation de Babel pour les langues du projet, et sauvegarde automatique.
+
+#+NAME: org-mode configuration
+#+BEGIN_SRC emacs-lisp :lexical t
+  (use-package org
+    :ensure nil
+    :mode ("\\.org\\'" . org-mode)
+    :config
+    (defcustom er-org-indent-level 2
+      "Indentation level used by Emacs Revolution for `org-mode'."
+      :type 'integer
+      :group 'emacs-revolution)
+
+    (defcustom er-org-babel-loaded-languages
+      '(emacs-lisp shell python js typescript css html org)
+      "Languages enabled for Org Babel in Emacs Revolution."
+      :type '(repeat symbol)
+      :group 'emacs-revolution)
+
+    (defun er-org-mode-config ()
+      "Apply Emacs Revolution settings for `org-mode'."
+      (setq-local tab-width er-org-indent-level)
+      (setq-local indent-tabs-mode nil)
+      (setq-local org-startup-indented t)
+      (setq-local org-startup-truncated nil)
+      (setq-local org-adapt-indentation nil)
+      (setq-local org-hide-emphasis-markers t)
+      (setq-local org-pretty-entities t)
+      (setq-local org-src-fontify-natively t)
+      (setq-local org-src-tab-acts-natively t)
+      (setq-local org-confirm-babel-evaluate nil)
+      (org-modern-indent-mode 1))
+
+    (use-package org-modern
+      :ensure t
+      :after org
+      :hook (org-mode . org-modern-mode))
+
+    (add-hook 'org-mode-hook #'er-org-mode-config))
+#+END_SRC
+
+(provide 'org-mode)
+;;; org-mode.el ends here

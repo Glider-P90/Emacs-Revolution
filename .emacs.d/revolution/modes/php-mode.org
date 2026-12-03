@@ -1,0 +1,65 @@
+#+TITLE: Emacs Revolution - PHP Mode Configuration
+#+AUTHOR: Glider
+#+DESCRIPTION: Configuration Emacs Revolution pour le mode php-mode.
+#+FILE-CREATED: 2026-07-06
+#+FILE-UPDATED: 2026-07-06
+#+LANGUAGE: fr
+#+STARTUP: showall
+
+* Commentary
+
+Configuration du mode ~php-mode~ pour Emacs Revolution.
+
+Ce fichier est chargé par ~er-load-mode-config~ depuis ~er-lang-settings-dir~.
+Il applique les conventions PSR, active ~flymake~, ~lsp-mode~ (si disponible)
+et configure le répertoire Composer via ~er-lsp-php-composer-dir~.
+
+#+BEGIN_SRC emacs-lisp :lexical t :tangle no
+;; This file is not intended to be tangled directly.
+;; It is loaded by Emacs Revolution via `org-babel-load-file'.
+#+END_SRC
+
+#+ATTR_ORG: :columns (12 40)
+#+BEGIN_SRC org :exports properties
+,#+BEGIN_PROPERTY_DRAWER
+:PROPERTIES:
+:License: GPL-3.0-or-later
+:Copyright: (C) 2026 Emacs Revolution contributors
+:Author: Glider
+:URL: https://github.com/Emacs-Revolution/Emacs-Revolution
+:END:
+#+END_SRC
+
+* Configuration
+
+Réglages du mode ~php-mode~ : indentation 4 colonnes, style PSR-12, ~flymake~,
+activation du LSP PHP si le composer est disponible.
+
+#+NAME: php-mode configuration
+#+BEGIN_SRC emacs-lisp :lexical t
+  (use-package php-mode
+    :ensure t
+    :mode ("\\.php\\'" . php-mode)
+    :config
+    (defcustom er-php-indent-level 4
+      "Indentation level used by Emacs Revolution for `php-mode'."
+      :type 'integer
+      :group 'emacs-revolution)
+
+    (defun er-php-mode-config ()
+      "Apply Emacs Revolution settings for `php-mode'."
+      (setq-local tab-width er-php-indent-level)
+      (setq-local indent-tabs-mode nil)
+      (setq-local c-basic-offset er-php-indent-level)
+      (setq-local comment-column 40)
+      (electric-pair-local-mode 1)
+      (flymake-mode 1)
+      (when (and (require 'lsp-mode nil t)
+                 (file-directory-p er-lsp-php-composer-dir))
+        (lsp-deferred)))
+
+    (add-hook 'php-mode-hook #'er-php-mode-config))
+#+END_SRC
+
+(provide 'php-mode)
+;;; php-mode.el ends here

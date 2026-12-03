@@ -1,0 +1,62 @@
+#+TITLE: Emacs Revolution - YAML Mode Configuration
+#+AUTHOR: Glider
+#+DESCRIPTION: Configuration Emacs Revolution pour le mode yaml-mode.
+#+FILE-CREATED: 2026-07-06
+#+FILE-UPDATED: 2026-07-06
+#+LANGUAGE: fr
+#+STARTUP: showall
+
+* Commentary
+
+Configuration du mode ~yaml-mode~ pour Emacs Revolution.
+
+Ce fichier est chargé par ~er-load-mode-config~ depuis ~er-lang-settings-dir~.
+Il applique les conventions YAML (2 colonnes, pas de tabulation), active
+~electric-pair~, ~flymake~, et la reconnaissance des fichiers ~.yaml~ et ~.yml~.
+
+#+BEGIN_SRC emacs-lisp :lexical t :tangle no
+;; This file is not intended to be tangled directly.
+;; It is loaded by Emacs Revolution via `org-babel-load-file'.
+#+END_SRC
+
+#+ATTR_ORG: :columns (12 40)
+#+BEGIN_SRC org :exports properties
+,#+BEGIN_PROPERTY_DRAWER
+:PROPERTIES:
+:License: GPL-3.0-or-later
+:Copyright: (C) 2026 Emacs Revolution contributors
+:Author: Glider
+:URL: https://github.com/Emacs-Revolution/Emacs-Revolution
+:END:
+#+END_SRC
+
+* Configuration
+
+Réglages du mode ~yaml-mode~ : indentation 2 colonnes, tabulation interdite
+(conforme à la spécification YAML), ~flymake~.
+
+#+NAME: yaml-mode configuration
+#+BEGIN_SRC emacs-lisp :lexical t
+  (use-package yaml-mode
+    :ensure t
+    :mode ("\\.ya?ml\\'" . yaml-mode)
+    :config
+    (defcustom er-yaml-indent-level 2
+      "Indentation level used by Emacs Revolution for `yaml-mode'."
+      :type 'integer
+      :group 'emacs-revolution)
+
+    (defun er-yaml-mode-config ()
+      "Apply Emacs Revolution settings for `yaml-mode'."
+      (setq-local tab-width er-yaml-indent-level)
+      (setq-local indent-tabs-mode nil)
+      (setq-local yaml-indentation er-yaml-indent-level)
+      (setq-local comment-column 40)
+      (electric-pair-local-mode 1)
+      (flymake-mode 1))
+
+    (add-hook 'yaml-mode-hook #'er-yaml-mode-config))
+#+END_SRC
+
+(provide 'yaml-mode)
+;;; yaml-mode.el ends here

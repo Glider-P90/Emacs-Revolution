@@ -1,0 +1,75 @@
+#+TITLE: Emacs Revolution - C# Mode Configuration
+#+AUTHOR: Glider
+#+DESCRIPTION: Configuration Emacs Revolution pour le mode csharp-mode.
+#+FILE-CREATED: 2026-07-06
+#+FILE-UPDATED: 2026-07-06
+#+LANGUAGE: fr
+#+STARTUP: showall
+
+* Commentary
+
+Configuration du mode ~csharp-mode~ pour Emacs Revolution.
+
+Ce fichier est chargé par ~er-load-mode-config~ depuis ~er-lang-settings-dir~.
+Il applique les réglages de style, d'indentation et d'outillage recommandés
+pour le développement en C#.
+
+#+BEGIN_SRC emacs-lisp :lexical t :tangle no
+;; This file is not intended to be tangled directly.
+;; It is loaded by Emacs Revolution via `org-babel-load-file'.
+#+END_SRC
+
+#+ATTR_ORG: :columns (12 40)
+#+BEGIN_SRC org :exports properties
+,#+BEGIN_PROPERTY_DRAWER
+:PROPERTIES:
+:License: GPL-3.0-or-later
+:Copyright: (C) 2026 Emacs Revolution contributors
+:Author: Glider
+:URL: https://github.com/Emacs-Revolution/Emacs-Revolution
+:END:
+#+END_SRC
+
+* Configuration
+
+Réglages du mode ~csharp-mode~ : indentation 4 colonnes, style C# (accolades
+sur la ligne suivante), alignement automatique des arguments, et activation
+de ~flymake~ pour la vérification à la volée.
+
+#+NAME: csharp-mode configuration
+#+BEGIN_SRC emacs-lisp :lexical t
+  (use-package csharp-mode
+    :ensure t
+    :mode ("\\\\.cs\\\\'" . csharp-mode)
+    :config
+    (defcustom er-csharp-indent-level 4
+      "Indentation level used by Emacs Revolution for `csharp-mode'."
+      :type 'integer
+      :group 'emacs-revolution)
+
+    (defcustom er-csharp-indent-tabs-mode nil
+      "Non-nil to indent C# code with tabs."
+      :type 'boolean
+      :group 'emacs-revolution)
+
+    (defun er-csharp-mode-config ()
+      "Apply Emacs Revolution settings for `csharp-mode'."
+      (setq-local tab-width er-csharp-indent-level)
+      (setq-local indent-tabs-mode er-csharp-indent-tabs-mode)
+      (setq-local c-basic-offset er-csharp-indent-level)
+      (setq-local c-indent-level er-csharp-indent-level)
+      (setq-local c-argdecl-indent 0)
+      (setq-local c-label-offset -4)
+      (setq-local c-brace-offset 0)
+      (setq-local c-comment-start-initial-line t)
+      (setq-local c-align-continued-arguments t)
+      (setq-local c-block-comment-prefix "* ")
+      (setq-local comment-column 40)
+      (electric-pair-local-mode 1)
+      (flymake-mode 1))
+
+    (add-hook 'csharp-mode-hook #'er-csharp-mode-config))
+#+END_SRC
+
+(provide 'csharp-mode)
+;;; csharp-mode.el ends here

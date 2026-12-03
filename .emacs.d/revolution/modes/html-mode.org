@@ -1,0 +1,66 @@
+#+TITLE: Emacs Revolution - HTML Mode Configuration
+#+AUTHOR: Glider
+#+DESCRIPTION: Configuration Emacs Revolution pour le mode html-mode.
+#+FILE-CREATED: 2026-07-06
+#+FILE-UPDATED: 2026-07-06
+#+LANGUAGE: fr
+#+STARTUP: showall
+
+* Commentary
+
+Configuration du mode ~html-mode~ pour Emacs Revolution.
+
+Ce fichier est chargé par ~er-load-mode-config~ depuis ~er-lang-settings-dir~.
+Il applique les conventions HTML (2 colonnes), active ~electric-pair~,
+~flymake~, et la completion des tags.
+
+#+BEGIN_SRC emacs-lisp :lexical t :tangle no
+;; This file is not intended to be tangled directly.
+;; It is loaded by Emacs Revolution via `org-babel-load-file'.
+#+END_SRC
+
+#+ATTR_ORG: :columns (12 40)
+#+BEGIN_SRC org :exports properties
+,#+BEGIN_PROPERTY_DRAWER
+:PROPERTIES:
+:License: GPL-3.0-or-later
+:Copyright: (C) 2026 Emacs Revolution contributors
+:Author: Glider
+:URL: https://github.com/Emacs-Revolution/Emacs-Revolution
+:END:
+#+END_SRC
+
+* Configuration
+
+Réglages du mode ~html-mode~ : indentation 2 colonnes, fermeture automatique
+des tags, ~flymake~, et activation du LSP HTML.
+
+#+NAME: html-mode configuration
+#+BEGIN_SRC emacs-lisp :lexical t
+  (use-package html-mode
+    :ensure nil
+    :mode ("\\.html?\\'" . html-mode)
+    :config
+    (defcustom er-html-indent-level 2
+      "Indentation level used by Emacs Revolution for `html-mode'."
+      :type 'integer
+      :group 'emacs-revolution)
+
+    (defun er-html-mode-config ()
+      "Apply Emacs Revolution settings for `html-mode'."
+      (setq-local tab-width er-html-indent-level)
+      (setq-local indent-tabs-mode nil)
+      (setq-local sgml-indent-step er-html-indent-level)
+      (setq-local sgml-indent-data t)
+      (setq-local sgml-parent-document nil)
+      (setq-local comment-column 40)
+      (electric-pair-local-mode 1)
+      (flymake-mode 1)
+      (when (require 'lsp-mode nil t)
+        (lsp-deferred)))
+
+    (add-hook 'html-mode-hook #'er-html-mode-config))
+#+END_SRC
+
+(provide 'html-mode)
+;;; html-mode.el ends here

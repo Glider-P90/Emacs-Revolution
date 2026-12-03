@@ -1,0 +1,70 @@
+#+TITLE: Emacs Revolution - Emacs Lisp Mode Configuration
+#+AUTHOR: Glider
+#+DESCRIPTION: Configuration Emacs Revolution pour le mode emacs-lisp-mode.
+#+FILE-CREATED: 2026-07-06
+#+FILE-UPDATED: 2026-07-06
+#+LANGUAGE: fr
+#+STARTUP: showall
+
+* Commentary
+
+Configuration du mode ~emacs-lisp-mode~ pour Emacs Revolution.
+
+Ce fichier est chargé par ~er-load-mode-config~ depuis ~er-lang-settings-dir~.
+Il active ~elisp-mode~, ~flymake~, ~eldoc~, et les conventions de style Emacs
+(2 colonnes d'indentation, ~lisp-indent-function~, ~check-parens~).
+
+#+BEGIN_SRC emacs-lisp :lexical t :tangle no
+;; This file is not intended to be tangled directly.
+;; It is loaded by Emacs Revolution via `org-babel-load-file'.
+#+END_SRC
+
+#+ATTR_ORG: :columns (12 40)
+#+BEGIN_SRC org :exports properties
+,#+BEGIN_PROPERTY_DRAWER
+:PROPERTIES:
+:License: GPL-3.0-or-later
+:Copyright: (C) 2026 Emacs Revolution contributors
+:Author: Glider
+:URL: https://github.com/Emacs-Revolution/Emacs-Revolution
+:END:
+#+END_SRC
+
+* Configuration
+
+Réglages du mode ~emacs-lisp-mode~ : indentation Lisp standard, activation de
+~flymake~ (byte-compile), ~eldoc~, et mise en forme automatique des parenthèses.
+
+#+NAME: emacs-lisp-mode configuration
+#+BEGIN_SRC emacs-lisp :lexical t
+  (use-package elisp-mode
+    :ensure nil
+    :mode ("\\.el\\'" . emacs-lisp-mode)
+    :config
+    (defcustom er-emacs-lisp-mode-indent-level 2
+      "Indentation level used by Emacs Revolution for `emacs-lisp-mode'."
+      :type 'integer
+      :group 'emacs-revolution)
+
+    (defcustom er-emacs-lisp-mode-check-parens t
+      "Non-nil to check paren balance when saving an Emacs Lisp file."
+      :type 'boolean
+      :group 'emacs-revolution)
+
+    (defun er-emacs-lisp-mode-config ()
+      "Apply Emacs Revolution settings for `emacs-lisp-mode'."
+      (setq-local tab-width er-emacs-lisp-mode-indent-level)
+      (setq-local indent-tabs-mode nil)
+      (setq-local lisp-indent-function 'lisp-indent-function)
+      (setq-local comment-column 40)
+      (electric-pair-local-mode 1)
+      (eldoc-mode 1)
+      (flymake-mode 1)
+      (when er-emacs-lisp-mode-check-parens
+        (add-hook 'before-save-hook #'check-parens nil t)))
+
+    (add-hook 'emacs-lisp-mode-hook #'er-emacs-lisp-mode-config))
+#+END_SRC
+
+(provide 'emacs-lisp-mode)
+;;; emacs-lisp-mode.el ends here

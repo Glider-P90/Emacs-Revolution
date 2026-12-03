@@ -1,0 +1,70 @@
+#+TITLE: Emacs Revolution - Python Mode Configuration
+#+AUTHOR: Glider
+#+DESCRIPTION: Configuration Emacs Revolution pour le mode python-mode.
+#+FILE-CREATED: 2026-07-06
+#+FILE-UPDATED: 2026-07-06
+#+LANGUAGE: fr
+#+STARTUP: showall
+
+* Commentary
+
+Configuration du mode ~python-mode~ pour Emacs Revolution.
+
+Ce fichier est chargé par ~er-load-mode-config~ depuis ~er-lang-settings-dir~.
+Il applique les conventions PEP 8 (4 colonnes, pas de tabulation), active
+~flymake~ et ~eldoc~, et configure l'environnement Virtuel Python.
+
+#+BEGIN_SRC emacs-lisp :lexical t :tangle no
+;; This file is not intended to be tangled directly.
+;; It is loaded by Emacs Revolution via `org-babel-load-file'.
+#+END_SRC
+
+#+ATTR_ORG: :columns (12 40)
+#+BEGIN_SRC org :exports properties
+,#+BEGIN_PROPERTY_DRAWER
+:PROPERTIES:
+:License: GPL-3.0-or-later
+:Copyright: (C) 2026 Emacs Revolution contributors
+:Author: Glider
+:URL: https://github.com/Emacs-Revolution/Emacs-Revolution
+:END:
+#+END_SRC
+
+* Configuration
+
+Réglages du mode ~python-mode~ : indentation 4 colonnes, PEP 8, ~flymake~,
+~eldoc~, et exécution interactive dans un shell Python.
+
+#+NAME: python-mode configuration
+#+BEGIN_SRC emacs-lisp :lexical t
+  (use-package python
+    :ensure nil
+    :mode ("\\.py\\'" . python-mode)
+    :interpreter ("python" . python-mode)
+    :config
+    (defcustom er-python-indent-level 4
+      "Indentation level used by Emacs Revolution for `python-mode'."
+      :type 'integer
+      :group 'emacs-revolution)
+
+    (defcustom er-python-shell-command "python3"
+      "Command used to run the interactive Python shell."
+      :type 'string
+      :group 'emacs-revolution)
+
+    (defun er-python-mode-config ()
+      "Apply Emacs Revolution settings for `python-mode'."
+      (setq-local tab-width er-python-indent-level)
+      (setq-local indent-tabs-mode nil)
+      (setq-local python-indent-guess-indent-offset t)
+      (setq-local python-indent-guess-indent-offset-verbose nil)
+      (setq-local comment-column 40)
+      (electric-pair-local-mode 1)
+      (eldoc-mode 1)
+      (flymake-mode 1))
+
+    (add-hook 'python-mode-hook #'er-python-mode-config))
+#+END_SRC
+
+(provide 'python-mode)
+;;; python-mode.el ends here

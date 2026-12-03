@@ -1,0 +1,71 @@
+#+TITLE: Emacs Revolution - Text Mode Configuration
+#+AUTHOR: Glider
+#+DESCRIPTION: Configuration Emacs Revolution pour le mode text-mode.
+#+FILE-CREATED: 2026-07-06
+#+FILE-UPDATED: 2026-07-06
+#+LANGUAGE: fr
+#+STARTUP: showall
+
+* Commentary
+
+Configuration du mode ~text-mode~ pour Emacs Revolution.
+
+Ce fichier est chargé par ~er-load-mode-config~ depuis ~er-lang-settings-dir~.
+Il applique les réglages de rédaction (fill-column, retour à la ligne
+automatique, césure des mots) pour les fichiers texte brut, et la
+reconnaissance des fichiers ~.txt~ et ~.text~.
+
+#+BEGIN_SRC emacs-lisp :lexical t :tangle no
+;; This file is not intended to be tangled directly.
+;; It is loaded by Emacs Revolution via `org-babel-load-file'.
+#+END_SRC
+
+#+ATTR_ORG: :columns (12 40)
+#+BEGIN_SRC org :exports properties
+,#+BEGIN_PROPERTY_DRAWER
+:PROPERTIES:
+:License: GPL-3.0-or-later
+:Copyright: (C) 2026 Emacs Revolution contributors
+:Author: Glider
+:URL: https://github.com/Emacs-Revolution/Emacs-Revolution
+:END:
+#+END_SRC
+
+* Configuration
+
+Réglages du mode ~text-mode~ : fill-column à 80 colonnes, ~auto-fill-mode~
+activé, césure à la fin du mot, indentation désactivée et tabulation à
+4 colonnes.
+
+#+NAME: text-mode configuration
+#+BEGIN_SRC emacs-lisp :lexical t
+  (use-package text-mode
+    :ensure nil
+    :mode ("\\\\.te?xt\\\\'" . text-mode)
+    :config
+    (defcustom er-text-fill-column 80
+      "Column at which Emacs Revolution fills text in `text-mode'."
+      :type 'integer
+      :group 'emacs-revolution)
+
+    (defcustom er-text-auto-fill t
+      "Non-nil to wrap `text-mode' lines automatically at `er-text-fill-column'."
+      :type 'boolean
+      :group 'emacs-revolution)
+
+    (defun er-text-mode-config ()
+      "Apply Emacs Revolution settings for `text-mode'."
+      (setq-local tab-width 4)
+      (setq-local indent-tabs-mode nil)
+      (setq-local fill-column er-text-fill-column)
+      (setq-local adaptive-fill-mode nil)
+      (setq-local sentence-end-double-space nil)
+      (setq-local truncate-lines nil)
+      (when er-text-auto-fill
+        (auto-fill-mode 1)))
+
+    (add-hook 'text-mode-hook #'er-text-mode-config))
+#+END_SRC
+
+(provide 'text-mode)
+;;; text-mode.el ends here

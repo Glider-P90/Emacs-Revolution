@@ -1,0 +1,65 @@
+#+TITLE: Emacs Revolution - TypeScript Mode Configuration
+#+AUTHOR: Glider
+#+DESCRIPTION: Configuration Emacs Revolution pour le mode typescript-mode.
+#+FILE-CREATED: 2026-07-06
+#+FILE-UPDATED: 2026-07-06
+#+LANGUAGE: fr
+#+STARTUP: showall
+
+* Commentary
+
+Configuration du mode ~typescript-mode~ pour Emacs Revolution.
+
+Ce fichier est chargé par ~er-load-mode-config~ depuis ~er-lang-settings-dir~.
+Il applique les conventions TypeScript (2 colonnes), active ~flymake~,
+~lsp-mode~ (tsserver), et la reconnaissance des fichiers ~.ts~ et ~.tsx~.
+
+#+BEGIN_SRC emacs-lisp :lexical t :tangle no
+;; This file is not intended to be tangled directly.
+;; It is loaded by Emacs Revolution via `org-babel-load-file'.
+#+END_SRC
+
+#+ATTR_ORG: :columns (12 40)
+#+BEGIN_SRC org :exports properties
+,#+BEGIN_PROPERTY_DRAWER
+:PROPERTIES:
+:License: GPL-3.0-or-later
+:Copyright: (C) 2026 Emacs Revolution contributors
+:Author: Glider
+:URL: https://github.com/Emacs-Revolution/Emacs-Revolution
+:END:
+#+END_SRC
+
+* Configuration
+
+Réglages du mode ~typescript-mode~ : indentation 2 colonnes, ~flymake~,
+activation du LSP TypeScript.
+
+#+NAME: typescript-mode configuration
+#+BEGIN_SRC emacs-lisp :lexical t
+  (use-package typescript-mode
+    :ensure t
+    :mode ("\\.tsx?\\'" . typescript-mode)
+    :config
+    (defcustom er-typescript-indent-level 2
+      "Indentation level used by Emacs Revolution for `typescript-mode'."
+      :type 'integer
+      :group 'emacs-revolution)
+
+    (defun er-typescript-mode-config ()
+      "Apply Emacs Revolution settings for `typescript-mode'."
+      (setq-local tab-width er-typescript-indent-level)
+      (setq-local indent-tabs-mode nil)
+      (setq-local typescript-indent-level er-typescript-indent-level)
+      (setq-local comment-column 40)
+      (electric-pair-local-mode 1)
+      (eldoc-mode 1)
+      (flymake-mode 1)
+      (when (require 'lsp-mode nil t)
+        (lsp-deferred)))
+
+    (add-hook 'typescript-mode-hook #'er-typescript-mode-config))
+#+END_SRC
+
+(provide 'typescript-mode)
+;;; typescript-mode.el ends here

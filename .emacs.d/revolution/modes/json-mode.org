@@ -1,0 +1,65 @@
+#+TITLE: Emacs Revolution - JSON Mode Configuration
+#+AUTHOR: Glider
+#+DESCRIPTION: Configuration Emacs Revolution pour le mode json-mode.
+#+FILE-CREATED: 2026-07-06
+#+FILE-UPDATED: 2026-07-06
+#+LANGUAGE: fr
+#+STARTUP: showall
+
+* Commentary
+
+Configuration du mode ~json-mode~ pour Emacs Revolution.
+
+Ce fichier est chargé par ~er-load-mode-config~ depuis ~er-lang-settings-dir~.
+Il applique les conventions JSON (2 colonnes), active ~electric-pair~,
+~flymake~, la reconnaissance des fichiers ~.json~, ~.jsonl~ et ~.jsonc~, et
+l'activation du LSP JSON.
+
+#+BEGIN_SRC emacs-lisp :lexical t :tangle no
+;; This file is not intended to be tangled directly.
+;; It is loaded by Emacs Revolution via `org-babel-load-file'.
+#+END_SRC
+
+#+ATTR_ORG: :columns (12 40)
+#+BEGIN_SRC org :exports properties
+,#+BEGIN_PROPERTY_DRAWER
+:PROPERTIES:
+:License: GPL-3.0-or-later
+:Copyright: (C) 2026 Emacs Revolution contributors
+:Author: Glider
+:URL: https://github.com/Emacs-Revolution/Emacs-Revolution
+:END:
+#+END_SRC
+
+* Configuration
+
+Réglages du mode ~json-mode~ : indentation 2 colonnes, ~flymake~, activation
+du LSP JSON.
+
+#+NAME: json-mode configuration
+#+BEGIN_SRC emacs-lisp :lexical t
+  (use-package json-mode
+    :ensure t
+    :mode ("\\.json[lc]?\\'" . json-mode)
+    :config
+    (defcustom er-json-indent-level 2
+      "Indentation level used by Emacs Revolution for `json-mode'."
+      :type 'integer
+      :group 'emacs-revolution)
+
+    (defun er-json-mode-config ()
+      "Apply Emacs Revolution settings for `json-mode'."
+      (setq-local tab-width er-json-indent-level)
+      (setq-local indent-tabs-mode nil)
+      (setq-local json-mode-indent-level er-json-indent-level)
+      (setq-local comment-column 40)
+      (electric-pair-local-mode 1)
+      (flymake-mode 1)
+      (when (require 'lsp-mode nil t)
+        (lsp-deferred)))
+
+    (add-hook 'json-mode-hook #'er-json-mode-config))
+#+END_SRC
+
+(provide 'json-mode)
+;;; json-mode.el ends here

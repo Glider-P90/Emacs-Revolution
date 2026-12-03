@@ -1,0 +1,73 @@
+#+TITLE: Emacs Revolution - Shell Mode Configuration
+#+AUTHOR: Glider
+#+DESCRIPTION: Configuration Emacs Revolution pour le mode sh-mode.
+#+FILE-CREATED: 2026-07-06
+#+FILE-UPDATED: 2026-07-06
+#+LANGUAGE: fr
+#+STARTUP: showall
+
+* Commentary
+
+Configuration du mode ~sh-mode~ pour Emacs Revolution.
+
+Ce fichier est chargé par ~er-load-mode-config~ depuis ~er-lang-settings-dir~.
+Il applique les conventions shell (2 colonnes), active ~flymake~ avec
+~shellcheck~, et la reconnaissance des fichiers ~.sh~, ~.bash~, ~.zsh~.
+
+#+BEGIN_SRC emacs-lisp :lexical t :tangle no
+;; This file is not intended to be tangled directly.
+;; It is loaded by Emacs Revolution via `org-babel-load-file'.
+#+END_SRC
+
+#+ATTR_ORG: :columns (12 40)
+#+BEGIN_SRC org :exports properties
+,#+BEGIN_PROPERTY_DRAWER
+:PROPERTIES:
+:License: GPL-3.0-or-later
+:Copyright: (C) 2026 Emacs Revolution contributors
+:Author: Glider
+:URL: https://github.com/Emacs-Revolution/Emacs-Revolution
+:END:
+#+END_SRC
+
+* Configuration
+
+Réglages du mode ~sh-mode~ : indentation 2 colonnes, style bash, ~flymake~
+avec ~shellcheck~ quand il est installé.
+
+#+NAME: sh-mode configuration
+#+BEGIN_SRC emacs-lisp :lexical t
+  (use-package sh-script
+    :ensure nil
+    :mode ("\\.\\(ba\\)?sh\\'" . sh-mode)
+    :config
+    (defcustom er-sh-indent-level 2
+      "Indentation level used by Emacs Revolution for `sh-mode'."
+      :type 'integer
+      :group 'emacs-revolution)
+
+    (defcustom er-sh-shellcheck-command
+      (executable-find "shellcheck")
+      "Path to the `shellcheck' executable, when available."
+      :type '(choice (string :tag "Executable") (const :tag "None" nil))
+      :group 'emacs-revolution)
+
+    (defun er-sh-mode-config ()
+      "Apply Emacs Revolution settings for `sh-mode'."
+      (setq-local tab-width er-sh-indent-level)
+      (setq-local indent-tabs-mode nil)
+      (setq-local sh-basic-offset er-sh-indent-level)
+      (setq-local sh-indentation er-sh-indent-level)
+      (setq-local sh-indent-after-pipeline-continuation t)
+      (setq-local comment-column 40)
+      (electric-pair-local-mode 1)
+      (when er-sh-shellcheck-command
+        (setq-local flymake-shellcheck-shellcheck-command
+                    er-sh-shellcheck-command)
+        (flymake-mode 1)))
+
+    (add-hook 'sh-mode-hook #'er-sh-mode-config))
+#+END_SRC
+
+(provide 'sh-mode)
+;;; sh-mode.el ends here

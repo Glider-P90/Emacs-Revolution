@@ -1,0 +1,66 @@
+#+TITLE: Emacs Revolution - JS2 Mode Configuration
+#+AUTHOR: Glider
+#+DESCRIPTION: Configuration Emacs Revolution pour le mode js2-mode.
+#+FILE-CREATED: 2026-07-06
+#+FILE-UPDATED: 2026-07-06
+#+LANGUAGE: fr
+#+STARTUP: showall
+
+* Commentary
+
+Configuration du mode ~js2-mode~ pour Emacs Revolution.
+
+Ce fichier est chargé par ~er-load-mode-config~ depuis ~er-lang-settings-dir~.
+Il applique les conventions JavaScript modernes (2 colonnes, pas de
+tabulation), active ~flymake~, ~tree-sitter~, et ~lsp-mode~ pour ESLint.
+
+#+BEGIN_SRC emacs-lisp :lexical t :tangle no
+;; This file is not intended to be tangled directly.
+;; It is loaded by Emacs Revolution via `org-babel-load-file'.
+#+END_SRC
+
+#+ATTR_ORG: :columns (12 40)
+#+BEGIN_SRC org :exports properties
+,#+BEGIN_PROPERTY_DRAWER
+:PROPERTIES:
+:License: GPL-3.0-or-later
+:Copyright: (C) 2026 Emacs Revolution contributors
+:Author: Glider
+:URL: https://github.com/Emacs-Revolution/Emacs-Revolution
+:END:
+#+END_SRC
+
+* Configuration
+
+Réglages du mode ~js2-mode~ : indentation 2 colonnes, mode strict, ~flymake~,
+activation du LSP JavaScript.
+
+#+NAME: js2-mode configuration
+#+BEGIN_SRC emacs-lisp :lexical t
+  (use-package js2-mode
+    :ensure t
+    :mode ("\\.js\\'" . js2-mode)
+    :config
+    (defcustom er-js2-indent-level 2
+      "Indentation level used by Emacs Revolution for `js2-mode'."
+      :type 'integer
+      :group 'emacs-revolution)
+
+    (defun er-js2-mode-config ()
+      "Apply Emacs Revolution settings for `js2-mode'."
+      (setq-local tab-width er-js2-indent-level)
+      (setq-local indent-tabs-mode nil)
+      (setq-local js2-basic-offset er-js2-indent-level)
+      (setq-local js2-bounce-indent-p t)
+      (setq-local comment-column 40)
+      (electric-pair-local-mode 1)
+      (eldoc-mode 1)
+      (flymake-mode 1)
+      (when (require 'lsp-mode nil t)
+        (lsp-deferred)))
+
+    (add-hook 'js2-mode-hook #'er-js2-mode-config))
+#+END_SRC
+
+(provide 'js2-mode)
+;;; js2-mode.el ends here

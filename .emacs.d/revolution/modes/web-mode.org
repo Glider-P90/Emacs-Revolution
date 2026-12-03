@@ -1,0 +1,69 @@
+#+TITLE: Emacs Revolution - Web Mode Configuration
+#+AUTHOR: Glider
+#+DESCRIPTION: Configuration Emacs Revolution pour le mode web-mode.
+#+FILE-CREATED: 2026-07-06
+#+FILE-UPDATED: 2026-07-06
+#+LANGUAGE: fr
+#+STARTUP: showall
+
+* Commentary
+
+Configuration du mode ~web-mode~ pour Emacs Revolution.
+
+Ce fichier est chargé par ~er-load-mode-config~ depuis ~er-lang-settings-dir~.
+Il applique les conventions web (2 colonnes), active ~flymake~, et
+reconnaît les fichiers ~.html~, ~.xhtml~, ~.php~, ~.tpl~, ~.twig~, ~.jinja~.
+
+#+BEGIN_SRC emacs-lisp :lexical t :tangle no
+;; This file is not intended to be tangled directly.
+;; It is loaded by Emacs Revolution via `org-babel-load-file'.
+#+END_SRC
+
+#+ATTR_ORG: :columns (12 40)
+#+BEGIN_SRC org :exports properties
+,#+BEGIN_PROPERTY_DRAWER
+:PROPERTIES:
+:License: GPL-3.0-or-later
+:Copyright: (C) 2026 Emacs Revolution contributors
+:Author: Glider
+:URL: https://github.com/Emacs-Revolution/Emacs-Revolution
+:END:
+#+END_SRC
+
+* Configuration
+
+Réglages du mode ~web-mode~ : indentation 2 colonnes, mode auto-détection,
+~flymake~, et activation du LSP HTML.
+
+#+NAME: web-mode configuration
+#+BEGIN_SRC emacs-lisp :lexical t
+  (use-package web-mode
+    :ensure t
+    :mode ("\\.html?\\'" . web-mode)
+    :config
+    (defcustom er-web-mode-indent-level 2
+      "Indentation level used by Emacs Revolution for `web-mode'."
+      :type 'integer
+      :group 'emacs-revolution)
+
+    (defun er-web-mode-config ()
+      "Apply Emacs Revolution settings for `web-mode'."
+      (setq-local tab-width er-web-mode-indent-level)
+      (setq-local indent-tabs-mode nil)
+      (setq-local web-mode-markup-indent-offset er-web-mode-indent-level)
+      (setq-local web-mode-css-indent-offset er-web-mode-indent-level)
+      (setq-local web-mode-code-indent-offset er-web-mode-indent-level)
+      (setq-local web-mode-style-padding 1)
+      (setq-local web-mode-script-padding 1)
+      (setq-local web-mode-block-padding 0)
+      (setq-local comment-column 40)
+      (electric-pair-local-mode 1)
+      (flymake-mode 1)
+      (when (require 'lsp-mode nil t)
+        (lsp-deferred)))
+
+    (add-hook 'web-mode-hook #'er-web-mode-config))
+#+END_SRC
+
+(provide 'web-mode)
+;;; web-mode.el ends here

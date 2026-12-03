@@ -1,0 +1,64 @@
+#+TITLE: Emacs Revolution - CSS Mode Configuration
+#+AUTHOR: Glider
+#+DESCRIPTION: Configuration Emacs Revolution pour le mode css-mode.
+#+FILE-CREATED: 2026-07-06
+#+FILE-UPDATED: 2026-07-06
+#+LANGUAGE: fr
+#+STARTUP: showall
+
+* Commentary
+
+Configuration du mode ~css-mode~ pour Emacs Revolution.
+
+Ce fichier est chargé par ~er-load-mode-config~ depuis ~er-lang-settings-dir~.
+Il applique les conventions CSS (2 colonnes), active ~electric-pair~,
+~flymake~, et la reconnaissance des fichiers ~.css~, ~.scss~, ~.sass~, ~.less~.
+
+#+BEGIN_SRC emacs-lisp :lexical t :tangle no
+;; This file is not intended to be tangled directly.
+;; It is loaded by Emacs Revolution via `org-babel-load-file'.
+#+END_SRC
+
+#+ATTR_ORG: :columns (12 40)
+#+BEGIN_SRC org :exports properties
+,#+BEGIN_PROPERTY_DRAWER
+:PROPERTIES:
+:License: GPL-3.0-or-later
+:Copyright: (C) 2026 Emacs Revolution contributors
+:Author: Glider
+:URL: https://github.com/Emacs-Revolution/Emacs-Revolution
+:END:
+#+END_SRC
+
+* Configuration
+
+Réglages du mode ~css-mode~ : indentation 2 colonnes, ~flymake~, et
+activation du LSP CSS.
+
+#+NAME: css-mode configuration
+#+BEGIN_SRC emacs-lisp :lexical t
+  (use-package css-mode
+    :ensure nil
+    :mode ("\\.css\\'" . css-mode)
+    :config
+    (defcustom er-css-indent-level 2
+      "Indentation level used by Emacs Revolution for `css-mode'."
+      :type 'integer
+      :group 'emacs-revolution)
+
+    (defun er-css-mode-config ()
+      "Apply Emacs Revolution settings for `css-mode'."
+      (setq-local tab-width er-css-indent-level)
+      (setq-local indent-tabs-mode nil)
+      (setq-local css-indent-offset er-css-indent-level)
+      (setq-local comment-column 40)
+      (electric-pair-local-mode 1)
+      (flymake-mode 1)
+      (when (require 'lsp-mode nil t)
+        (lsp-deferred)))
+
+    (add-hook 'css-mode-hook #'er-css-mode-config))
+#+END_SRC
+
+(provide 'css-mode)
+;;; css-mode.el ends here

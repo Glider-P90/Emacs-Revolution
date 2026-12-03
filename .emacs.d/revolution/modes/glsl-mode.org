@@ -1,0 +1,73 @@
+#+TITLE: Emacs Revolution - GLSL Mode Configuration
+#+AUTHOR: Glider
+#+DESCRIPTION: Configuration Emacs Revolution pour le mode glsl-mode.
+#+FILE-CREATED: 2026-07-06
+#+FILE-UPDATED: 2026-07-06
+#+LANGUAGE: fr
+#+STARTUP: showall
+
+* Commentary
+
+Configuration du mode ~glsl-mode~ pour Emacs Revolution.
+
+Ce fichier est chargé par ~er-load-mode-config~ depuis ~er-lang-settings-dir~.
+Il applique les réglages d'indentation et d'outillage recommandés pour
+l'écriture de shaders en GLSL, et la reconnaissance des fichiers ~.glsl~,
+~.vert~, ~.frag~, ~.geom~ et ~.comp~.
+
+#+BEGIN_SRC emacs-lisp :lexical t :tangle no
+;; This file is not intended to be tangled directly.
+;; It is loaded by Emacs Revolution via `org-babel-load-file'.
+#+END_SRC
+
+#+ATTR_ORG: :columns (12 40)
+#+BEGIN_SRC org :exports properties
+,#+BEGIN_PROPERTY_DRAWER
+:PROPERTIES:
+:License: GPL-3.0-or-later
+:Copyright: (C) 2026 Emacs Revolution contributors
+:Author: Glider
+:URL: https://github.com/Emacs-Revolution/Emacs-Revolution
+:END:
+#+END_SRC
+
+* Configuration
+
+Réglages du mode ~glsl-mode~ : indentation 4 colonnes, tabulation interdite,
+commentaires en ~//~, ~electric-pair~ et ~flymake~.
+
+#+NAME: glsl-mode configuration
+#+BEGIN_SRC emacs-lisp :lexical t
+  (use-package glsl-mode
+    :ensure t
+    :mode ("\\\\.glsl\\\\'" . glsl-mode)
+    :config
+    (defcustom er-glsl-indent-level 4
+      "Indentation level used by Emacs Revolution for `glsl-mode'."
+      :type 'integer
+      :group 'emacs-revolution)
+
+    (defun er-glsl-mode-config ()
+      "Apply Emacs Revolution settings for `glsl-mode'."
+      (setq-local tab-width er-glsl-indent-level)
+      (setq-local indent-tabs-mode nil)
+      (setq-local c-basic-offset er-glsl-indent-level)
+      (setq-local c-indent-level er-glsl-indent-level)
+      (setq-local c-argdecl-indent 0)
+      (setq-local c-label-offset -4)
+      (setq-local c-brace-offset 0)
+      (setq-local c-comment-start-initial-line t)
+      (setq-local c-align-continued-arguments t)
+      (setq-local comment-column 40)
+      (electric-pair-local-mode 1)
+      (flymake-mode 1))
+
+    (add-hook 'glsl-mode-hook #'er-glsl-mode-config))
+
+  ;; Shader stages share the GLSL grammar: bind their extensions to `glsl-mode'.
+  (dolist (ext '("\\\\.vert\\\\'" "\\\\.frag\\\\'" "\\\\.geom\\\\'" "\\\\.comp\\\\'"))
+    (add-to-list 'auto-mode-alist (cons ext 'glsl-mode)))
+#+END_SRC
+
+(provide 'glsl-mode)
+;;; glsl-mode.el ends here
