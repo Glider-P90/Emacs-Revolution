@@ -174,21 +174,24 @@ Liste des langages dont le mode majeur doit être fonctionnel [0/17]:
           #+BEGIN_SRC
 
           #+END_src         
-***** TODO *Docsgen*, /Documentation de votre code/ : [0/1] :OPEN:
+*** TODO *Docsgen*, /Documentation de votre code/ : [0/1] :OPEN:
   1. [ ] La documentation est générée de manière interactive ou
      à l’aide d’un raccourci clavier. Une fois créée,
      elle est automatiquement enregistrée sous le nom du projet,
      dans le répertoire racine, avec l’extension .org,
      à l’intérieur d’un dossier dédié à la documentation:
      /.emacs.d/revolution/docs/
-***** TODO Utiliser one.el ou emacs-ssg pour emuler un serveur web :OPEN:
-  diffusant la documentation org en page web,
-  accessible depuis un raccourci(+interactive) clavier.
-***** TODO Flux RSS [0/3]                                 :OPEN:
+*** TODO Utiliser one.el ou emacs-ssg pour emuler un serveur web :OPEN:
+diffusant la documentation org en page web,
+accessible depuis un raccourci(+interactive) clavier.
+*** TODO Créer une fonction pour le mode majeur org-mode: [0/1]
+- [ ] Qui récupere le name des block de code et cherche le marker #+RESULTS: associé a son name,
+  si l'association est trouvé, alors il évalue le code sinon il ne l'évalue pas et continue.
+*** TODO Flux RSS [0/3]                                 :OPEN:
   1. [ ] elfeed
   2. [ ] barre d'affichage en haut de la fenêtre.
   3. [ ] shortkey pour afficher un formulaire pour ajouter un flux RSS.
-***** TODO Bar de Message qui déroule une liste de tips, raccourcis clavier, fonctionnement d'Emacs Revolution, :OPEN:
+*** TODO Bar de Message qui déroule une liste de tips, raccourcis clavier, fonctionnement d'Emacs Revolution, :OPEN:
   Faire un don, etc...
 
 ** VERSION 1.1 [1/6]
@@ -230,6 +233,8 @@ Liste des langages dont le mode majeur doit être fonctionnel [0/17]:
   * [ ] le minibuffer doit afficher un titre lien remplaçant chaque code de bloc dans '#+BEGIN_SRC' '#+END_SRC',
     et lorsque le curseur est positionné sur le titre lien, un message s'affiche sous le curseur indiquant,
     le raccourci clavier pour sauter dans la première fenêtre à l'emplacement du début du bloc de code sélectionné.  
+
+
 * Org to Markdown
 Convert this file to README.md, only when emacs-revolution is installed.
 #+NAME: convert-org-to-md
