@@ -1,0 +1,135 @@
+#+TITLE: Emacs Revolution - Elfeed Init
+#+AUTHOR: Glider
+#+DESCRIPTION: Intégration d'elfeed dans Emacs Revolution.
+#+FILE-CREATED: 2026-07-06
+#+FILE-UPDATED: 2026-07-06
+#+LANGUAGE: fr
+#+STARTUP: showall
+
+* Commentary
+
+Intégration d'~elfeed~ dans Emacs Revolution.
+
+La liste des flux est définie dans ~feeds-util.org~ sous la variable
+~er-feeds-list~ ; ce fichier ne la redéfinit pas. Il configure ~elfeed~,
+ajoute une barre d'indication des flux non lus dans le mode-line, et fournit
+les raccourcis clavier du projet.
+
+Raccourcis clavier globaux :
+- ~C-c f a~ : ajouter un flux
+- ~C-c f f~ : ouvrir elfeed
+- ~C-c f u~ : marquer tous les flux comme lus
+
+#+BEGIN_SRC emacs-lisp :lexical t :tangle no
+;; This file is not intended to be tangled directly.
+;; It is loaded by Emacs Revolution via `org-babel-load-file'.
+#+END_SRC
+
+#+ATTR_ORG: :columns (12 40)
+#+BEGIN_SRC org :exports properties
+,#+BEGIN_PROPERTY_DRAWER
+:PROPERTIES:
+:License: GPL-3.0-or-later
+:Copyright: (C) 2026 Emacs Revolution contributors
+:Author: Glider
+:URL: https://github.com/Emacs-Revolution/Emacs-Revolution
+:END:
+#+END_SRC
+
+* Configuration
+
+#+NAME: Elfeed configuration
+#+BEGIN_SRC emacs-lisp :lexical t
+  (use-package elfeed
+    :ensure t
+    :commands (elfeed elfeed-add-feed elfeed-search)
+    :init
+    (require 'feeds-util)
+    :config
+    (defcustom er-feeds-db-dir
+      (expand-file-name "revolution/elfeed/" user-emacs-directory)
+      "Directory holding the `elfeed' database."
+      :type 'directory
+      :group 'emacs-revolution)
+
+    (defcustom er-feeds-unread-mode-line t
+      "When non-nil, display unread feed counts in the mode-line."
+      :type 'boolean
+      :group 'emacs-revolution)
+
+    (defcustom er-feeds-refresh-interval nil
+      "When non-nil, refresh feeds every number of seconds."
+      :type '(choice (const :tag "Manual only" nil) integer)
+      :group 'emacs-revolution))
+#+END_SRC
+
+* Barre de flux non lus
+
+#+NAME: Elfeed mode-line
+#+BEGIN_SRC emacs-lisp :lexical t
+  (defvar er-feeds-unread-count 0
+    "Number of unread entries known to the Emacs Revolution mode-line bar.")
+
+  (defun er-feeds-update-unread-count ()
+    "Refresh `er-feeds-unread-count' from the elfeed database."
+    (setq er-feeds-unread-count
+          (if (and (fboundp #'elfeed-db-get-all-tags)
+                   (boundp 'elfeed-db))
+              (condition-case nil
+                  (let ((n 0))
+                    (dolist (entry (elfeed-db-get-all-entries))
+                      (when (and (elfeed-entry-unread-p entry))
+                        (setq n (1+ n))))
+                    n)
+                (error 0))
+            0)))
+
+  (defvar er-feeds-mode-line-format
+    '(:eval
+      (when (and er-feeds-unread-mode-line (> er-feeds-unread-count 0))
+        (format " [E-R feeds: %d]" er-feeds-unread-count)))
+    "Mode-line fragment showing the number of unread Emacs Revolution feeds.")
+
+  (with-eval-after-load 'simple
+    (add-to-list 'mode-line-misc-info #'er-feeds-mode-line-format))
+
+  (defun er-feeds-add-feed (url)
+    "Add the feed URL to `er-feeds-list' and record it in `elfeed'."
+    (interactive "sFeed URL: ")
+    (require 'feeds-util)
+    (add-to-list 'er-feeds-list url)
+    (when (fboundp #'elfeed-add-feed)
+      (elfeed-add-feed url))
+    (message "[E-R] Feed added: %s" url))
+
+  (defun er-feeds-mark-all-read ()
+    "Mark every entry in the `elfeed' database as read."
+    (interactive)
+    (require 'elfeed)
+    (condition-case nil
+        (progn
+          (elfeed-db-add-tags 'read)
+          (setq er-feeds-unread-count 0)
+          (message "[E-R] All feeds marked as read."))
+      (error
+       (when-let ((entries (and (boundp 'elfeed-db)
+                                (fboundp #'elfeed-db-get-all-entries)))
+                  (all (funcall #'elfeed-db-get-all-entries)))
+         (dolist (entry all)
+           (elfeed-tag entry 'read)))
+       (setq er-feeds-unread-count 0)
+       (message "[E-R] All feeds marked as read."))))
+#+END_SRC
+
+* Raccourcis clavier
+
+#+NAME: Elfeed keybindings
+#+BEGIN_SRC emacs-lisp :lexical t
+  (with-eval-after-load 'emacs-revolution
+    (global-set-key (kbd "C-c f a") #'er-feeds-add-feed)
+    (global-set-key (kbd "C-c f f") #'elfeed)
+    (global-set-key (kbd "C-c f u") #'er-feeds-mark-all-read))
+#+END_SRC
+
+(provide 'elfeed-init)
+;;; elfeed-init.el ends here
