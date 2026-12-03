@@ -27,7 +27,7 @@ emacs-revolution-feeds-util.el for Emacs Revolution in /home/glider/.emacs.d/rev
 Déclare les en-têtes du fichier utilitaire de gestion des flux.
 
 #+NAME: Feeds
-#+BEGIN_SRC emacs-lisp :lexical t
+#+BEGIN_SRC emacs-lisp :lexical t :tangle yes
 
     ;;; emacs-revolution-feeds-util.el --- -*- lexical-binding: t; -*-
     ;;; Commentary:
@@ -59,7 +59,7 @@ Chaque entrée est un plist :
 #+END_EXAMPLE
 
 #+NAME: Feeds
-#+BEGIN_SRC emacs-lisp :lexical t
+#+BEGIN_SRC emacs-lisp :lexical t :tangle yes
 
   (defcustom er-feeds-list nil
     "List of RSS feeds for Emacs Revolution."
@@ -77,7 +77,8 @@ Chaque entrée est un plist :
 Fournit la feature `emacs-revolution-feeds-util` et marque la fin du fichier.
 
 #+NAME: Feeds
-#+BEGIN_SRC emacs-lisp :lexical t
+#+BEGIN_SRC emacs-lisp :lexical t :tangle yes
   (provide 'emacs-revolution-feeds-util)
+  (provide 'feeds-util)
   ;;; emacs-revolution-feeds-util.el ends here
 #+END_SRC
