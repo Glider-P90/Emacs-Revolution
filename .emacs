@@ -36,3 +36,8 @@
 (org-babel-load-file "~/.emacs.d/revolution/UI.org")
 (org-babel-load-file "~/.emacs.d/revolution/Terminal.org")
 (org-babel-load-file "~/.emacs.d/revolution/installer.org")
+(org-babel-load-file "~/.emacs.d/revolution/feeds-util.org")
+(org-babel-load-file "~/.emacs.d/revolution/elfeed-init.org")
+(org-babel-load-file "~/.emacs.d/revolution/tips.org")
+(org-babel-load-file "~/.emacs.d/revolution/docsgen.org")
+(org-babel-load-file "~/.emacs.d/revolution/web-docs.org")
