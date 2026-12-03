@@ -13,27 +13,27 @@
 * Versions:
 *** VERSION 1.0:
 
-**** DONE Créer un fichier installer.org pour installer le projet lui-même. [26/26] :DONE:	 ER-1.0-001
+**** DONE Créer un fichier installer.org pour installer le projet lui-même. [1/2] :DONE:	 ER-1.0-001
   Contenant une suites de widget simplifiant l'installation par étapes.
-  - [X] Radio: choisir le mode d'installation (Automatic|Customize) + newline: [1/1]	 ER-1.0-001
-    + [X] Customize, affiche les étapes suivante: [3/3]	 ER-1.0-001
-      * [X] Step #1: configuration environement:	 ER-1.0-001
-        1. [X] Label: "Langage: " + champ éditable: Langage utilisé, par défaut celle dy systeme + newline.	 ER-1.0-001
-        2. [X] Label: "Region: " + champ éditable: Langage utilisé, par défaut celle dy systeme + newline.	 ER-1.0-001
-        3. [X] Label: "Encodage: " + champ éditable: Langage utilisé, par défaut celle dy systeme + newline.	 ER-1.0-001
-        4. [X] Permettre le choix de la durée avant mise à jour:  [4/4]	 ER-1.0-001
-           - [X] label: "Plannification des mise a jour automatique?"	 ER-1.0-001
-           - [X] radio (Yes| No)	 ER-1.0-001
-           - [X] (*) yes: affiche label: "Choice time before update:" + label: "Every " +	 ER-1.0-001
+  - [-] Radio: choisir le mode d'installation (Automatic|Customize) + newline: [0/1]	 ER-1.0-001
+    + [-] Customize, affiche les étapes suivante: [1/3]	 ER-1.0-001
+      * [ ] Step #1: configuration environement:	 ER-1.0-001
+        1. [ ] Label: "Langage: " + champ éditable: Langage utilisé, par défaut celle dy systeme + newline.	 ER-1.0-001
+        2. [ ] Label: "Region: " + champ éditable: Langage utilisé, par défaut celle dy systeme + newline.	 ER-1.0-001
+        3. [ ] Label: "Encodage: " + champ éditable: Langage utilisé, par défaut celle dy systeme + newline.	 ER-1.0-001
+        4. [ ] Permettre le choix de la durée avant mise à jour:  [0/4]	 ER-1.0-001
+           - [ ] label: "Plannification des mise a jour automatique?"	 ER-1.0-001
+           - [ ] radio (Yes| No)	 ER-1.0-001
+           - [ ] (*) yes: affiche label: "Choice time before update:" + label: "Every " +	 ER-1.0-001
              editable field (only integer, default 1, min 1 max 30) + radio (hourly|Daily|Weekly|Monthly)
-           - [X] newline.	 ER-1.0-001
-        5. [X] label: "Workspace: " + editable-field (default: "~/Documents") + newline + button [Add]:	 ER-1.0-001
-           - [X] on click [Add] insérer avant ce dernier (le dernier champ ne doit pas être vide): label: "Workspace: " +	 ER-1.0-001
+           - [ ] newline.	 ER-1.0-001
+        5. [ ] label: "Workspace: " + editable-field (default: "~/Documents") + newline + button [Add]:	 ER-1.0-001
+           - [ ] on click [Add] insérer avant ce dernier (le dernier champ ne doit pas être vide): label: "Workspace: " +	 ER-1.0-001
              editable-field (default: "~/Documents") + newline
-      * [X] Step #2: Feeds RSS: [2/2]	 ER-1.0-001
+      * [-] Step #2: Feeds RSS: [1/2]	 ER-1.0-001
         1. [X] label: "Souhaitez vous ajouter des flux RSS a suivre?"	 ER-1.0-001
-        2. [X] button: [Insert RSS]: new line +	 ER-1.0-001
-           1) [X] button: [Delete] + Label: "Title: " + editable field (max:17) +	 ER-1.0-001
+        2. [-] button: [Insert RSS]: new line +	 ER-1.0-001
+           1) [ ] button: [Delete] + Label: "Title: " + editable field (max:17) +	 ER-1.0-001
               " " + label: "URL: " +  editable field (max:40)
            2) [X] Si click [Insert RSS] gestion d'erreur des champs editables lors d'un nouvel ajout:	 ER-1.0-001
               - title si vide vaux le nom de domaine de l'url.
@@ -166,21 +166,21 @@ Liste des langages dont le mode majeur doit être fonctionnel [0/17]:
           #+BEGIN_SRC
 
           #+END_src         
-***** DONE *Docsgen*, /Documentation de votre code/ : [1/1] :DONE:	 ER-1.0-004
-  1. [X] La documentation est générée de manière interactive ou	 ER-1.0-004
+***** TODO *Docsgen*, /Documentation de votre code/ : [0/1]  ER-1.0-004
+  1. [ ] La documentation est générée de manière interactive ou	 ER-1.0-004
      à l’aide d’un raccourci clavier. Une fois créée,
      elle est automatiquement enregistrée sous le nom du projet,
      dans le répertoire racine, avec l’extension .org,
      à l’intérieur d’un dossier dédié à la documentation:
      /.emacs.d/revolution/docs/
-***** DONE Utiliser one.el ou emacs-ssg pour emuler un serveur web :DONE:	 ER-1.0-005
+***** TODO Utiliser one.el ou emacs-ssg pour emuler un serveur web  ER-1.0-005
   diffusant la documentation org en page web,
   accessible depuis un raccourci(+interactive) clavier.
-***** DONE Flux RSS [3/3]                                 :DONE:	 ER-1.0-006
-  1. [X] elfeed	 ER-1.0-006
-  2. [X] barre d'affichage en haut de la fenêtre.	 ER-1.0-006
-  3. [X] shortkey pour afficher un formulaire pour ajouter un flux RSS.	 ER-1.0-006
-***** DONE Bar de Message qui déroule une liste de tips, raccourcis clavier, fonctionnement d'Emacs Revolution, :DONE:	 ER-1.0-007
+***** TODO Flux RSS [0/3]                                 	 ER-1.0-006
+  1. [ ] elfeed	 ER-1.0-006
+  2. [ ] barre d'affichage en haut de la fenêtre.	 ER-1.0-006
+  3. [ ] shortkey pour afficher un formulaire pour ajouter un flux RSS.	 ER-1.0-006
+***** TODO Bar de Message qui déroule une liste de tips, raccourcis clavier, fonctionnement d'Emacs Revolution, :DONE:	 ER-1.0-007
   Faire un don, etc...
 
 *** VERSION 1.1 [1/6]
