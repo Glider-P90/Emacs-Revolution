@@ -32,8 +32,9 @@ Il applique les conventions XML (2 colonnes), active ~electric-pair~,
 
 * Configuration
 
-Réglages du mode ~nxml-mode~ : indentation 2 colonnes, validation de la
-structure, ~flymake~, et activation du LSP XML.
+Configurer le mode ~nxml-mode~ : indentation réglée par ~er-nxml-indent-level~,
+validation de la structure, ~flymake~, et activation du LSP XML,
+le tout appliqué par ~er-nxml-mode-config~.
 
 #+NAME: nxml-mode configuration
 #+BEGIN_SRC emacs-lisp :lexical t

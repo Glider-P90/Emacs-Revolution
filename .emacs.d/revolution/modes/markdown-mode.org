@@ -32,8 +32,10 @@ et la prévisualisation dans un navigateur.
 
 * Configuration
 
-Réglages du mode ~markdown-mode~ : indentation 2 colonnes, mode GFM,
-activation de la prévisualisation et du LSP Markdown.
+Configurer le mode ~markdown-mode~ : indentation réglée par ~er-markdown-indent-level~,
+commande de prévisualisation définie par ~er-markdown-command~, mode GFM,
+activation de la prévisualisation et du LSP Markdown, le tout appliqué par
+~er-markdown-mode-config~.
 
 #+NAME: markdown-mode configuration
 #+BEGIN_SRC emacs-lisp :lexical t

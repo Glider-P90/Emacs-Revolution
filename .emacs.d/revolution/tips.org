@@ -34,6 +34,10 @@ Raccourci clavier global : ~C-c t~ (activation / désactivation).
 
 * Configuration
 
+Déclarer les variables de la barre d'astuces : l'intervalle entre deux astuces
+~er-tips-interval~, la liste des astuces ~er-tips-list~, ainsi que les
+variables d'état ~er-tips-bar-timer~ et ~er-tips-bar-index~.
+
 #+NAME: Tips configuration
 #+BEGIN_SRC emacs-lisp :lexical t
   (defcustom er-tips-interval 10
@@ -66,6 +70,10 @@ Raccourci clavier global : ~C-c t~ (activation / désactivation).
 #+END_SRC
 
 * Fonctions
+
+Définir les fonctions de la barre d'astuces : ~er-tips-bar-show~ affiche
+l'astuce suivante, ~er-tips-bar-start~ démarre le timer, ~er-tips-bar-stop~
+l'arrête, et ~er-tips-bar~ bascule entre les deux états.
 
 #+NAME: Tips functions
 #+BEGIN_SRC emacs-lisp :lexical t
@@ -102,6 +110,9 @@ Raccourci clavier global : ~C-c t~ (activation / désactivation).
 #+END_SRC
 
 * Raccourcis clavier
+
+Associer le raccourci global ~C-c t~ à la commande ~er-tips-bar~ après le
+chargement d'~emacs-revolution~.
 
 #+NAME: Tips keybindings
 #+BEGIN_SRC emacs-lisp :lexical t

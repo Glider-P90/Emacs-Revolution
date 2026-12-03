@@ -35,6 +35,10 @@ Raccourci clavier global : ~C-c d w~.
 
 * Configuration
 
+Déclarer les variables du serveur de documentation : le port TCP
+~er-web-docs-port~, l'interface d'écoute ~er-web-docs-host~, le répertoire
+servi ~er-web-docs-root~, et l'état du serveur ~er-web-docs--running~.
+
 #+NAME: Web-docs configuration
 #+BEGIN_SRC emacs-lisp :lexical t
   (defcustom er-web-docs-port 8080
@@ -59,6 +63,10 @@ When nil, `er-docs-dir' is used."
 #+END_SRC
 
 * Fonctions
+
+Définir les fonctions du serveur : ~er-web-docs-root~ et ~er-web-docs-url~
+pour localiser la documentation, ~er-web-docs-start~ et ~er-web-docs-stop~
+pour piloter ~simple-httpd~, et ~er-web-docs~ pour basculer entre les deux.
 
 #+NAME: Web-docs functions
 #+BEGIN_SRC emacs-lisp :lexical t
@@ -105,6 +113,9 @@ documentation in the browser."
 #+END_SRC
 
 * Raccourcis clavier
+
+Associer le raccourci global ~C-c d w~ à la commande ~er-web-docs~ après le
+chargement d'~emacs-revolution~.
 
 #+NAME: Web-docs keybindings
 #+BEGIN_SRC emacs-lisp :lexical t

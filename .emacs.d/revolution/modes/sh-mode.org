@@ -32,8 +32,10 @@ Il applique les conventions shell (2 colonnes), active ~flymake~ avec
 
 * Configuration
 
-Réglages du mode ~sh-mode~ : indentation 2 colonnes, style bash, ~flymake~
-avec ~shellcheck~ quand il est installé.
+Configurer le mode ~sh-mode~ : indentation réglée par ~er-sh-indent-level~,
+commande ~shellcheck~ définie par ~er-sh-shellcheck-command~, style bash,
+~flymake~ avec ~shellcheck~ quand il est installé, le tout appliqué par
+~er-sh-mode-config~.
 
 #+NAME: sh-mode configuration
 #+BEGIN_SRC emacs-lisp :lexical t

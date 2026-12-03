@@ -32,8 +32,10 @@ rédaction du projet Emacs Revolution.
 
 * Configuration
 
-Réglages du mode ~org-mode~ : indentation 2 colonnes, affichage moderne,
-activation de Babel pour les langues du projet, et sauvegarde automatique.
+Configurer le mode ~org-mode~ : indentation réglée par ~er-org-indent-level~,
+langues Babel activées via ~er-org-babel-loaded-languages~, affichage moderne,
+activation de Babel pour les langues du projet, et sauvegarde automatique,
+le tout appliqué par ~er-org-mode-config~.
 
 #+NAME: org-mode configuration
 #+BEGIN_SRC emacs-lisp :lexical t

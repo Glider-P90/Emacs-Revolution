@@ -33,9 +33,10 @@ reconnaissance des fichiers ~.txt~ et ~.text~.
 
 * Configuration
 
-Réglages du mode ~text-mode~ : fill-column à 80 colonnes, ~auto-fill-mode~
-activé, césure à la fin du mot, indentation désactivée et tabulation à
-4 colonnes.
+Configurer le mode ~text-mode~ : largeur de ligne réglée par ~er-text-fill-column~,
+~auto-fill-mode~ activé via ~er-text-auto-fill~, césure à la fin du mot,
+indentation désactivée et tabulation à 4 colonnes, le tout appliqué par
+~er-text-mode-config~.
 
 #+NAME: text-mode configuration
 #+BEGIN_SRC emacs-lisp :lexical t

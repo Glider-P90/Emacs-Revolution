@@ -32,9 +32,11 @@ pour le développement en C#.
 
 * Configuration
 
-Réglages du mode ~csharp-mode~ : indentation 4 colonnes, style C# (accolades
-sur la ligne suivante), alignement automatique des arguments, et activation
-de ~flymake~ pour la vérification à la volée.
+Configurer le mode ~csharp-mode~ : indentation réglée par ~er-csharp-indent-level~,
+indentation par tabulations ou espaces via ~er-csharp-indent-tabs-mode~, style C#
+(accolades sur la ligne suivante), alignement automatique des arguments,
+et activation de ~flymake~ pour la vérification à la volée, le tout appliqué
+par ~er-csharp-mode-config~.
 
 #+NAME: csharp-mode configuration
 #+BEGIN_SRC emacs-lisp :lexical t

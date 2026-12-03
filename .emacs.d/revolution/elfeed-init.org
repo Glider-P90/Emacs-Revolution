@@ -38,6 +38,11 @@ Raccourcis clavier globaux :
 
 * Configuration
 
+Charger et configurer le package ~elfeed~ : base de données localisée dans
+~er-feeds-db-dir~, affichage des flux non lus dans le mode-line contrôlé par
+~er-feeds-unread-mode-line~, et rafraîchissement périodique réglé par
+~er-feeds-refresh-interval~.
+
 #+NAME: Elfeed configuration
 #+BEGIN_SRC emacs-lisp :lexical t
   (use-package elfeed
@@ -64,6 +69,11 @@ Raccourcis clavier globaux :
 #+END_SRC
 
 * Barre de flux non lus
+
+Afficher le nombre de flux non lus dans le mode-line : le compteur
+~er-feeds-unread-count~, le fragment ~er-feeds-mode-line-format~, la fonction
+de mise à jour ~er-feeds-update-unread-count~, ainsi que les commandes
+~er-feeds-add-feed~ et ~er-feeds-mark-all-read~.
 
 #+NAME: Elfeed mode-line
 #+BEGIN_SRC emacs-lisp :lexical t
@@ -122,6 +132,10 @@ Raccourcis clavier globaux :
 #+END_SRC
 
 * Raccourcis clavier
+
+Associer après le chargement d'~emacs-revolution~ les raccourcis ~C-c f a~
+(~er-feeds-add-feed~), ~C-c f f~ (~elfeed~) et ~C-c f u~
+(~er-feeds-mark-all-read~).
 
 #+NAME: Elfeed keybindings
 #+BEGIN_SRC emacs-lisp :lexical t

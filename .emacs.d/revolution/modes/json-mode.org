@@ -33,8 +33,8 @@ l'activation du LSP JSON.
 
 * Configuration
 
-Réglages du mode ~json-mode~ : indentation 2 colonnes, ~flymake~, activation
-du LSP JSON.
+Configurer le mode ~json-mode~ : indentation réglée par ~er-json-indent-level~,
+~flymake~, activation du LSP JSON, le tout appliqué par ~er-json-mode-config~.
 
 #+NAME: json-mode configuration
 #+BEGIN_SRC emacs-lisp :lexical t

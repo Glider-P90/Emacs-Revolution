@@ -32,8 +32,9 @@ Il applique les conventions YAML (2 colonnes, pas de tabulation), active
 
 * Configuration
 
-Réglages du mode ~yaml-mode~ : indentation 2 colonnes, tabulation interdite
-(conforme à la spécification YAML), ~flymake~.
+Configurer le mode ~yaml-mode~ : indentation réglée par ~er-yaml-indent-level~,
+tabulation interdite (conforme à la spécification YAML), ~flymake~, le tout
+appliqué par ~er-yaml-mode-config~.
 
 #+NAME: yaml-mode configuration
 #+BEGIN_SRC emacs-lisp :lexical t

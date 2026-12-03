@@ -32,8 +32,9 @@ et configure le répertoire Composer via ~er-lsp-php-composer-dir~.
 
 * Configuration
 
-Réglages du mode ~php-mode~ : indentation 4 colonnes, style PSR-12, ~flymake~,
-activation du LSP PHP si le composer est disponible.
+Configurer le mode ~php-mode~ : indentation réglée par ~er-php-indent-level~,
+style PSR-12, ~flymake~, activation du LSP PHP si le composer est disponible,
+le tout appliqué par ~er-php-mode-config~.
 
 #+NAME: php-mode configuration
 #+BEGIN_SRC emacs-lisp :lexical t

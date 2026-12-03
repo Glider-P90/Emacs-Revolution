@@ -32,8 +32,9 @@ Il applique les conventions HTML (2 colonnes), active ~electric-pair~,
 
 * Configuration
 
-Réglages du mode ~html-mode~ : indentation 2 colonnes, fermeture automatique
-des tags, ~flymake~, et activation du LSP HTML.
+Configurer le mode ~html-mode~ : indentation réglée par ~er-html-indent-level~,
+fermeture automatique des tags, ~flymake~, et activation du LSP HTML,
+le tout appliqué par ~er-html-mode-config~.
 
 #+NAME: html-mode configuration
 #+BEGIN_SRC emacs-lisp :lexical t

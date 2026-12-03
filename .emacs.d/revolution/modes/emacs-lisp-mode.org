@@ -32,8 +32,11 @@ Il active ~elisp-mode~, ~flymake~, ~eldoc~, et les conventions de style Emacs
 
 * Configuration
 
-Réglages du mode ~emacs-lisp-mode~ : indentation Lisp standard, activation de
-~flymake~ (byte-compile), ~eldoc~, et mise en forme automatique des parenthèses.
+Configurer le mode ~emacs-lisp-mode~ : indentation Lisp réglée par
+~er-emacs-lisp-mode-indent-level~, vérification des parenthèses via
+~er-emacs-lisp-mode-check-parens~, activation de ~flymake~ (byte-compile),
+~eldoc~, et mise en forme automatique des parenthèses, le tout appliqué par
+~er-emacs-lisp-mode-config~.
 
 #+NAME: emacs-lisp-mode configuration
 #+BEGIN_SRC emacs-lisp :lexical t

@@ -32,8 +32,9 @@ tabulation), active ~flymake~, ~tree-sitter~, et ~lsp-mode~ pour ESLint.
 
 * Configuration
 
-Réglages du mode ~js2-mode~ : indentation 2 colonnes, mode strict, ~flymake~,
-activation du LSP JavaScript.
+Configurer le mode ~js2-mode~ : indentation réglée par ~er-js2-indent-level~,
+mode strict, ~flymake~, activation du LSP JavaScript, le tout appliqué par
+~er-js2-mode-config~.
 
 #+NAME: js2-mode configuration
 #+BEGIN_SRC emacs-lisp :lexical t

@@ -32,8 +32,10 @@ Il applique les conventions PEP 8 (4 colonnes, pas de tabulation), active
 
 * Configuration
 
-Réglages du mode ~python-mode~ : indentation 4 colonnes, PEP 8, ~flymake~,
-~eldoc~, et exécution interactive dans un shell Python.
+Configurer le mode ~python-mode~ : indentation réglée par ~er-python-indent-level~,
+commande shell définie par ~er-python-shell-command~, PEP 8, ~flymake~,
+~eldoc~, et exécution interactive dans un shell Python, le tout appliqué par
+~er-python-mode-config~.
 
 #+NAME: python-mode configuration
 #+BEGIN_SRC emacs-lisp :lexical t

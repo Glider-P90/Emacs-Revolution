@@ -32,8 +32,9 @@ Il applique les conventions TypeScript (2 colonnes), active ~flymake~,
 
 * Configuration
 
-Réglages du mode ~typescript-mode~ : indentation 2 colonnes, ~flymake~,
-activation du LSP TypeScript.
+Configurer le mode ~typescript-mode~ : indentation réglée par ~er-typescript-indent-level~,
+~flymake~, activation du LSP TypeScript, le tout appliqué par
+~er-typescript-mode-config~.
 
 #+NAME: typescript-mode configuration
 #+BEGIN_SRC emacs-lisp :lexical t

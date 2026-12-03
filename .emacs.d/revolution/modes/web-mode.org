@@ -32,8 +32,9 @@ reconnaît les fichiers ~.html~, ~.xhtml~, ~.php~, ~.tpl~, ~.twig~, ~.jinja~.
 
 * Configuration
 
-Réglages du mode ~web-mode~ : indentation 2 colonnes, mode auto-détection,
-~flymake~, et activation du LSP HTML.
+Configurer le mode ~web-mode~ : indentation réglée par ~er-web-mode-indent-level~,
+mode auto-détection, ~flymake~, et activation du LSP HTML, le tout appliqué
+par ~er-web-mode-config~.
 
 #+NAME: web-mode configuration
 #+BEGIN_SRC emacs-lisp :lexical t

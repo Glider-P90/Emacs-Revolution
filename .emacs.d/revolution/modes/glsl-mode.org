@@ -33,8 +33,9 @@ l'écriture de shaders en GLSL, et la reconnaissance des fichiers ~.glsl~,
 
 * Configuration
 
-Réglages du mode ~glsl-mode~ : indentation 4 colonnes, tabulation interdite,
-commentaires en ~//~, ~electric-pair~ et ~flymake~.
+Configurer le mode ~glsl-mode~ : indentation réglée par ~er-glsl-indent-level~,
+tabulation interdite, commentaires en ~//~, ~electric-pair~ et ~flymake~,
+le tout appliqué par ~er-glsl-mode-config~.
 
 #+NAME: glsl-mode configuration
 #+BEGIN_SRC emacs-lisp :lexical t

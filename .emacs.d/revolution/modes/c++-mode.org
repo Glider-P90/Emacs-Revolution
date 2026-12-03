@@ -32,9 +32,10 @@ pour le développement en C++.
 
 * Configuration
 
-Réglages du mode ~c++-mode~ : style GNU, indentation 4 colonnes, prise en
-compte des constructions C++ (classes, templates, namespaces), et activation
-de ~flymake~.
+Configurer le mode ~c++-mode~ : style GNU via ~er-c++-mode-style~, indentation
+par tabulations ou espaces via ~er-c++-mode-indent-tabs-mode~, prise en
+compte des constructions C++ (classes, templates, namespaces), activation de
+~flymake~, le tout appliqué par ~er-c++-mode-config~.
 
 #+NAME: c++-mode configuration
 #+BEGIN_SRC emacs-lisp :lexical t

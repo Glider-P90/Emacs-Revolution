@@ -36,6 +36,11 @@ Raccourci clavier global : ~C-c d g~.
 
 * Configuration
 
+Déclarer les variables de configuration du générateur : le répertoire de sortie
+~er-docs-dir~, le répertoire source ~er-docgen-source-dir~, la liste des
+répertoires ignorés ~er-docgen-excluded-directories~ et le nom du tampon
+d'affichage ~er-docgen-buffer-name~.
+
 #+NAME: Docsgen configuration
 #+BEGIN_SRC emacs-lisp :lexical t
   (defcustom er-docs-dir
@@ -61,6 +66,11 @@ Raccourci clavier global : ~C-c d g~.
 #+END_SRC
 
 * Fonctions
+
+Définir les fonctions internes ~er-docgen--collect-org-files~,
+~er-docgen--file-title~, ~er-docgen--extract-sections~ et
+~er-docgen--format-file~, ainsi que la commande interactive ~er-docgen~ qui
+parcourt les fichiers Org et produit l'index de documentation.
 
 #+NAME: Docsgen functions
 #+BEGIN_SRC emacs-lisp :lexical t
@@ -165,6 +175,9 @@ With INTERACTIVE non-nil, display the generated index in a buffer."
 #+END_SRC
 
 * Raccourcis clavier
+
+Associer le raccourci global ~C-c d g~ à la commande ~er-docgen~ après le
+chargement d'~emacs-revolution~.
 
 #+NAME: Docsgen keybindings
 #+BEGIN_SRC emacs-lisp :lexical t

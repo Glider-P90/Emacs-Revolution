@@ -32,8 +32,8 @@ Il applique les conventions CSS (2 colonnes), active ~electric-pair~,
 
 * Configuration
 
-Réglages du mode ~css-mode~ : indentation 2 colonnes, ~flymake~, et
-activation du LSP CSS.
+Configurer le mode ~css-mode~ : indentation réglée par ~er-css-indent-level~,
+~flymake~, et activation du LSP CSS, le tout appliqué par ~er-css-mode-config~.
 
 #+NAME: css-mode configuration
 #+BEGIN_SRC emacs-lisp :lexical t
