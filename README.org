@@ -6,13 +6,14 @@
 * Emacs Revolution 
 :PROPERTIES:
 :project-name: Emacs Revolution
+:project-version: 1.0a
 :github-project: [[https://github.com/Glider-P90/Emacs-Revolution][Retrouvez le projet sur GitHub]]
-:project-version: 0.7b
 :END:
 
 #+TAGS: N/A(n) INSTALLÉ(i) 
 
-** Description
+
+* Description
 
 Emacs-Revolution est une distribution modernisée d'Emacs 31.1.
 L'objectif, empiler les paquets Lisp officiels et tiers,
@@ -44,34 +45,34 @@ Pour plus d'informations à propos du fonctionnement de [[https://orgmode.org/wo
 https://orgmode.org/worg/org-contrib/babel/intro.html
 
 
-** Langages supportés
+* Langages supportés
 
-|------------------------------------------------------------------------------+---------------+---------+------------+------------|
-| %(org-entry-get nil "project-name")   %(org-entry-get nil "project-version") |               |         |            |            |
-|------------------------------------------------------------------------------+---------------+---------+------------+------------|
-| Langage                                                                      | Documentation | Syntaxe | Complétion | LSP Server |
-| Bash                                                                         |               |         |            | X          |
-| C                                                                            |               | X       |            | N/A        |
-| C++                                                                          |               |         |            | X          |
-| C#                                                                           |               |         |            |            |
-| CSS/LessCSS/SASS/SCSS                                                        |               |         |            | X          |
-| Texte                                                                        |               |         |            | N/A        |
-| TypeScript                                                                   |               |         |            | N/A        |
-| GitHub Copilot                                                               |               |         |            |            |
-| HTML                                                                         | X             | X       | X          | X          |
-| JavaScript/TypeScript                                                        | X             | X       | X          | X          |
-| Json                                                                         | N/A           |         | X          | X          |
-| Lisp/elisp                                                                   | X             | X       | X          | X          |
-| Makefile-gmake                                                               |               |         |            | N/A        |
-| Python                                                                       |               |         |            |            |
-| PHP                                                                          |               | X       | X          | X          |
-| Glsl                                                                         |               |         |            |            |
-| Org                                                                          | X             | X       | X          | N/A        |
-| Xml                                                                          |               |         |            |            |
-| Yaml                                                                         |               |         |            |            |
-|------------------------------------------------------------------------------+---------------+---------+------------+------------|
+|-----------------------+---------------+---------+------------+------------|
+| Langage               | Documentation | Syntaxe | Complétion | LSP Server |
+|-----------------------+---------------+---------+------------+------------|
+| Bash                  |               |         |            | X          |
+| C                     |               | X       |            | N/A        |
+| C++                   |               |         |            | X          |
+| C#                    |               |         |            |            |
+| CSS/LessCSS/SASS/SCSS |               |         |            | X          |
+| Texte                 |               |         |            | N/A        |
+| TypeScript            |               |         |            | N/A        |
+| GitHub Copilot        |               |         |            |            |
+| HTML                  | X             | X       | X          | X          |
+| JavaScript/TypeScript | X             | X       | X          | X          |
+| Json                  | N/A           |         | X          | X          |
+| Lisp/elisp            | X             | X       | X          | X          |
+| Makefile-gmake        |               |         |            | N/A        |
+| Python                |               |         |            |            |
+| PHP                   |               | X       | X          | X          |
+| Glsl                  |               |         |            |            |
+| Org                   | X             | X       | X          | N/A        |
+| Xml                   |               |         |            |            |
+| Yaml                  |               |         |            |            |
+|-----------------------+---------------+---------+------------+------------|
 
-** Installation
+
+* Installation
 
 /Bash:/
 #+BEGIN_SRC bash
@@ -87,21 +88,22 @@ https://orgmode.org/worg/org-contrib/babel/intro.html
 Ensuite, il suffit de lancer l'éditeur, suivre les instructions.                                                     
 Une fois l'installation terminée, vous pouvez utiliser Emacs normalement.
 
-** Org to Markdown
+
+* Org to Markdown
 Convert this file to README.md, only when emacs-revolution is installed.
 #+NAME: convert-org-to-md
-#+BEGIN_SRC emacs-lisp :lexical t
+#+BEGIN_SRC emacs-lisp :lexical t:results raw
 
-  (require 'auto-org-md)
+  (use-package auto-org-md)
   (auto-org-md-on)
   
 #+END_SRC
-
 #+RESULTS: convert-org-to-md
 : auto-org-md-mode is on.
 
-** Copyright
-   Copyright © 2026 Pierre Schebath (alias Glider)
+
+* Copyright
+   Copyright © 2026 Pierre Etienne Charles Schebath Cazoulat
 
    Cette œuvre est sous licence Creative Commons Attribution -
    Vous êtes libre de :
@@ -109,6 +111,7 @@ Convert this file to README.md, only when emacs-revolution is installed.
     - Adapter — remixer, transformer et créer à partir du matériel
 
    À condition que l'utilisation ne soit pas commerciale.
+   
 
-** Contact
+* Contact
    Email: contact@lugtech.fr

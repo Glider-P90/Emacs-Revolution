@@ -1,19 +1,24 @@
+#+TITLE: EMACS REVOLUTION
+#+AUTHOR: Pierre Etienne Charles Schebath Cazoulat akka Glider 
+#+DATE: <2026-07-30 jeu.>
+#+EMAIL: pierre.schebath@lilo.org
+
 * Emacs Revolution 
 :PROPERTIES:
 :project-name: Emacs Revolution
-:project-version: 0.7b
+:project-version: 1.0a
 :END:
 
 #+TAGS: N/A(u) OPEN(o) DONE(d) IN-PROGRESS(p) FAILED(f) CONCEPT(c)
 
        
 * Bonne pratiques de programmations:
-/* Tous les fichiers elisp doivent être généré depuis org à partir de init-revolution-mode.el . */
+/* Tous les fichiers elisp doivent être généré depuis org à partir du fichier init-revolution-mode.el . */
 
 * Versions:
-*** VERSION 1.0:
+** VERSION 1.0:
 
-**** TODO Créer un fichier installer.org pour installer le projet lui-même. [0/2] :OPEN:
+*** TODO Créer un fichier installer.org pour installer le projet lui-même. [0/2] :OPEN:
   Contenant une suites de widget simplifiant l'installation par étapes.
   - [ ] Radio: choisir le mode d'installation (Automatic|Customize) + newline: [0/1]
     + [ ] Customize, affiche les étapes suivante: [0/3]
@@ -44,7 +49,7 @@
            + [ ] UI:
              - [[https://github.com/nex3/perspective-el/tree/master#installation][Perspective]]
              - [[https://github.com/emacs-dashboard][Dashboard]]
-             - [[https://github.com/functionreturnfunction/dashboard-project-status][Dashboard Git Status]] dépends de [[Dashboard]]
+             - [[https://github.com/functionreturnfunction/dashboard-project-status][Dashboard Git Status]] dépends de [[https://github.com/emacs-dashboard][Dashboard]]
              - [[https://github.com/kcyarn/pretty-speedbar][Pretty-Speedbar]] dépends de [[https://github.com/FortAwesome/Font-Awesome/tree/master/otfs][Font-Awesome]]
            + [ ] fonts:
              - [[https://github.com/FortAwesome/Font-Awesome/tree/master/otfs][Font-Awesome]] or [[https://github.com/emacsmirror/nerd-icons][Nerd-Icons]]
@@ -54,11 +59,11 @@
              - [[https://github.com/dakra/ghostel][Ghostel]]
   - [ ]  Button [Install], onclick:
     - [ ] newline + progression bar (length=60;start=0%;end=100%) progressse suivant le nombre de package insstallé..
-**** TODO Ouverture d'emacs si la variable er-install-is-correct vaut nil, :OPEN:
+*** TODO Ouverture d'emacs si la variable er-install-is-correct vaut nil, :OPEN:
 lancer l'installation d'Emacs-Revolution [0/1].
   + [ ] Créer une fonction nommé emacs-revolution-installer qui vérifie la valeur er-install-is-correct
     et lance la fonction welcome-widget si nil sinon continue l'execution.
-**** TODO Charger le mode majeur adéquat suivant l'extension ou le header du fichier, mais aussi on-fly, :OPEN:
+*** TODO Charger le mode majeur adéquat suivant l'extension ou le header du fichier, mais aussi on-fly, :OPEN:
 suivant les langages qui permettent la conteneurisation.
 Liste des langages dont le mode majeur doit être fonctionnel [0/17]:
     + [ ] Texte
@@ -152,7 +157,7 @@ Liste des langages dont le mode majeur doit être fonctionnel [0/17]:
 
         Illustration d'un fichier .org où le markup Org (titres, listes, blocs de code, liens)
         est rendu côté client via un export HTML. Le CSS personnalisé (via un bloc #+BEGIN_HTML <style>)
-        s'applique au rendu final. Les liens Org [[url][text]] sont convertis en balises <a href> lors de l'export.
+        s'applique au rendu final. Les liens Org text sont convertis en balises <a href> lors de l'export.
 
           #+BEGIN_src org
 
@@ -186,7 +191,7 @@ Liste des langages dont le mode majeur doit être fonctionnel [0/17]:
 ***** TODO Bar de Message qui déroule une liste de tips, raccourcis clavier, fonctionnement d'Emacs Revolution, :OPEN:
   Faire un don, etc...
 
-*** VERSION 1.1 [1/6]
+** VERSION 1.1 [1/6]
 
 + [ ] Dans installer.org [0/1].
   * [ ] proposer l'utilisation entre différent packages via un arbre hierarchique des packages listé affichant
@@ -213,8 +218,7 @@ Liste des langages dont le mode majeur doit être fonctionnel [0/17]:
   * [ ] org-sidebar
   * [ ] all-the-icons
     
-
-*** VERSIONS 1.x [0/3]
+** VERSIONS 1.x [0/3]
 
 + [ ] le Header permet d'ajouter tous les utilisateurs ayant modifié le fichier.
 + [ ] Concevoir une interface pour utiliser le package "Emacs oauth2-auto"
@@ -226,6 +230,29 @@ Liste des langages dont le mode majeur doit être fonctionnel [0/17]:
   * [ ] le minibuffer doit afficher un titre lien remplaçant chaque code de bloc dans '#+BEGIN_SRC' '#+END_SRC',
     et lorsque le curseur est positionné sur le titre lien, un message s'affiche sous le curseur indiquant,
     le raccourci clavier pour sauter dans la première fenêtre à l'emplacement du début du bloc de code sélectionné.  
+* Org to Markdown
+Convert this file to README.md, only when emacs-revolution is installed.
+#+NAME: convert-org-to-md
+#+BEGIN_SRC emacs-lisp :lexical t:session *emacs-lisp*:results raw
+
+  (use-package auto-org-md)
+  (auto-org-md-on)
+  
+#+END_SRC
+#+RESULTS: convert-org-to-md
+: auto-org-md-mode is on.
+
+
+* Copyright
+   Copyright © 2026 Pierre Etienne Charles Schebath Cazoulat
+
+   Cette œuvre est sous licence Creative Commons Attribution -
+   Vous êtes libre de :
+    - Partager — copier et redistribuer ce projet sur tout support ou sous tout format
+    - Adapter — remixer, transformer et créer à partir du matériel
+
+   À condition que l'utilisation ne soit pas commerciale.
+   
 
 * Contact
    Email: contact@lugtech.fr
