@@ -15,7 +15,7 @@ mkdir -p $HOME/.emacs.d/
 
 echo "[2/4] Copie des extensions..."
 mkdir -p $HOME/.emacs.d/revolution
-cp -r $PWD/.emacs.d/revolution $HOME/.emacs.d/
+cp -fr $PWD/.emacs.d/revolution $HOME/.emacs.d/
 
 echo "[3/4] Copie du fichier de configuration..."
 cp $PWD/.emacs $HOME/

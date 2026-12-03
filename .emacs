@@ -33,4 +33,6 @@
 
 ;; Set Emacs Revolution
 (org-babel-load-file "~/.emacs.d/revolution/emacs-revolution.org")
+(org-babel-load-file "~/.emacs.d/revolution/UI.org")
+(org-babel-load-file "~/.emacs.d/revolution/Terminal.org")
 (org-babel-load-file "~/.emacs.d/revolution/installer.org")

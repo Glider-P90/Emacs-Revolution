@@ -1,10 +1,10 @@
 #+TITLE: emacs-revolution.el
 #+AUTHOR: Glider
 #+DESCRIPTION: Emacs Dev-tools.
-#+CREATED: <Mon Jan 26 02:49:53 2026>
-#+UPDATED: <Thu Apr 23 09:49:11 2026>
+#+FILE-CREATED: <2026-12-07 Mon 02:49>
+#+FILE-UPDATED: <2026-12-03 Thu 09:49>
 
-* Commentaire
+* Commentary:
 :PROPERTIES:
 :LICENSE: Copyright 2016-2026 Pierre Schebath
 :BRIEF: This file has been written by Pierre Etienne Charles Schebath Cazoulat.
@@ -17,12 +17,7 @@ duplicated in whole or in part to any third party without Pierre Schebath
 written prior permission.
 emacs-revolution.el for Emacs Revolution in /home/glider/.emacs.d/revolution/
 
-* Code
-
-
-* Emacs Revolution
-
-** En-tête
+* Header
 Initialise l'environnement Emacs Revolution : active l'indentation automatique
 (`indent-enabled`) et remet à zéro le compteur d'étapes d'installation
 (`install-revolution-steps`), utilisé par l'installateur pour suivre la progression.
@@ -44,7 +39,7 @@ Initialise l'environnement Emacs Revolution : active l'indentation automatique
   (setq install-revolution-steps 0)
 #+END_SRC
 
-** Configuration d'Emacs Revolution
+* Emacs Revolution Setup
 
 Déclare, via `defcustom`, les variables personnalisables du projet, rattachées au
 groupe `emacs-revolution` et éditables avec `M-x customize-group` :
@@ -71,6 +66,11 @@ groupe `emacs-revolution` et éditables avec `M-x customize-group` :
 
   (defcustom er-version "1.0.a"
     "This variable indicate the project version of Emacs Revolution."
+    :type 'string
+    :group 'emacs-revolution)
+
+  (defcustom er-install-is-correct nil
+    "This variable indicate the project Emacs Revolution is correclty installed."
     :type 'string
     :group 'emacs-revolution)
 
@@ -121,6 +121,11 @@ groupe `emacs-revolution` et éditables avec `M-x customize-group` :
     :type 'string
     :group 'emacs-revolution)
 
+  (defcustom er-packages-dependency '()
+    "List of all packages installed with his dependency."
+    :type 'list
+    :group 'emacs-revolution)
+
   (defcustom er-lsp-php-composer-dir "~/.emacs.d/revolution/composer"
     "Set directory for lsp  php composer."
     :type 'string
@@ -128,7 +133,7 @@ groupe `emacs-revolution` et éditables avec `M-x customize-group` :
 
 #+END_SRC
 
-** Gestion des modes majeurs
+* Managing Major Modes
 
 Définit les variables de suivi des major-modes, toutes en `defcustom` dans le groupe
 `emacs-revolution` :
@@ -176,7 +181,7 @@ pour détecter les transitions entre modes.
 
 #+END_SRC
 
-** Source et mise à jour des paquets
+* Packages source and update
 
 Initialise le système de gestion des paquets : `package.el`, `straight.el` (bootstrap
 + `el-patch`) et `use-package`. Configure `auto-package-update` pour rafraîchir et
@@ -221,7 +226,7 @@ mettre à jour les paquets selon l'intervalle et l'horaire définis par les vari
   (straight-use-package 'el-patch)
 #+END_SRC
 
-** Sécurité et débogage
+* Sécurité & debug
 
 Configure Emacs pour le débogage : interrompt l'exécution dès qu'une erreur est
 levée (`debug-on-error`) et limite l'affichage des avertissements au seul niveau
@@ -240,7 +245,7 @@ levée (`debug-on-error`) et limite l'affichage des avertissements au seul nivea
 
 #+END_SRC
 
-** En-têtes
+* Headers
 
 Définit `std-modes-alist` (`defcustom`, groupe `emacs-revolution`) : alist associant
 chaque major-mode à sa syntaxe de commentaire standard — début (`begin`), milieu
@@ -308,7 +313,7 @@ dans le format adapté au langage (C, PHP, HTML, Emacs Lisp, etc.).
 
 #+END_SRC
 
-** Extensions de fichiers
+* File extension
 
 Associe, dans `mode-associations` (`defcustom`, groupe `emacs-revolution`), des
 expressions régulières d'extensions de fichiers (`\.php`, `\.jsx?`, `\.el`…) aux
@@ -356,7 +361,7 @@ major-modes correspondants, pour activer automatiquement le bon mode à l'ouvert
     :group 'emacs-revolution)
 #+END_SRC
 
-** Noyau
+* Core
 
 Regroupe le cœur du projet. `revolution-load-org-config` (defun) charge l'ensemble
 des fichiers de configuration Org Babel (interface, major-modes, en-têtes, système,
@@ -366,7 +371,7 @@ d'Emacs Revolution ainsi que son temps de chargement.
 #+NAME: Core
 #+BEGIN_SRC emacs-lisp :lexical t
   (defun revolution-load-org-config()
-    "Charger les fichiers de configuration d'Emacs Revolution via Org Babel puis enregistrer le hook de démarrage."
+    "Load all Emacs Revolution configuration files via Org Babel and register the startup hook."
     (setq org-edit-src-content-indentation 0
   	org-src-tab-acts-natively t
   	org-src-preserve-indentation nil)
@@ -392,7 +397,7 @@ d'Emacs Revolution ainsi que son temps de chargement.
 
 #+END_SRC
 
-** Réglages mineurs
+* Minor Settings
 
 Règle le presse-papiers (partage avec les applications externes via
 `select-enable-primary` et `select-enable-clipboard`) et améliore l'affichage
@@ -400,43 +405,51 @@ Org-mode avec `org-modern`, `org-bullets` et `org-modern-indent` : masquage des
 étoiles, puces de listes stylisées et indentation visible des sections.
 #+NAME: Org Mode + Modern + indent
 #+BEGIN_SRC emacs-lisp :lexical t
-      (setq select-enable-primary t) ;; Cut and Paste with Other Window Applications
-      (setq select-enable-clipboard t) ;; Clipboard witch C-w &  M-w
+  (setq select-enable-primary t) ;; Cut and Paste with Other Window Applications
+  (setq select-enable-clipboard t) ;; Clipboard witch C-w &  M-w
 
-      (setq install-revolution-steps 2)
+  (setq install-revolution-steps 2)
 
-      (use-package org-modern
-        :ensure t
-        :custom
-        (org-modern-hide-stars nil) ;; adds extra indentation
-        (org-modern-table nil)
-        (org-modern-list 
-         '(;; (?- . "-")
-           (?* . "•")
-           (?+ . "‣")))
-        :hook
-        (org-mode . org-modern-mode)
-        (org-agenda-finalize . org-modern-agenda))
+  (use-package org
+    :ensure t
+    :hook (org-mode-hook . org-indent-mode))
 
-      (use-package org-bullets-mode
-        :ensure org-bullets
-        :config
-        :hook org-mode)
+  (use-package elfeed :ensure t)
+
+  (use-package elfeed-org
+    :ensure t
+    :init
+    (elfeed-org)
+    (setq rmh-elfeed-org-files (list "~/.config/elfeed.org")))
+
+
+  (use-package org-modern
+    :ensure t
+    :custom
+    (org-modern-hide-stars nil) ;; adds extra indentation
+    (org-modern-table nil)
+    (org-modern-list 
+     '(;; (?- . "-")
+       (?* . "•")
+       (?+ . "‣")))
+    :hook
+    (org-mode . org-modern-mode)
+    (org-agenda-finalize . org-modern-agenda))
+
+  (use-package org-bullets-mode
+    :ensure org-bullets
+    :config
+    :hook org-mode)
 
   (use-package org-modern-indent
     :straight (org-modern-indent :type git :host github :repo "jdtsmith/org-modern-indent"))
-    
-    ;;  (use-package org-modern-indent
-    ;;    :load-path "~/.emacs.d/github/org-modern-indent/"
-    ;;   :config
+
   (setq org-startup-indented t)
   (add-hook 'org-mode-hook #'org-modern-indent-mode 90)
 
 #+END_SRC
 
-** Fin du fichier
-
-Fournit la feature `emacs-revolution` et marque la fin du fichier.
+* End Of File
 
 #+NAME: EOF_emacs-revolution
 #+BEGIN_SRC emacs-lisp :lexical t
