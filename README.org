@@ -19,6 +19,11 @@ L'objectif, empiler les paquets Lisp officiels et tiers,
 les plus performants et adaptés pour s'approcher d'un environnement
 de développement intégré par terminal et/ou GUI le plus complet et optimisé.
 
+
+Ce n'est pas juste une configuration init.el personnel ou
+une simple agrégations de paquets, il permet de sauter d'un interpréteur de langage
+à un autre en toute fluidité avec tous les outils modernes actuels, sans action de votre part.
+
 Afin de permettre à ce projet d'évoluer, il faut une communauté entreprenante,
 c'est pourquoi Emacs R. est partitionné en blocs de code source via org mode,
 accompagnés de descriptions plus détaillées que le prototypage classique du code,
