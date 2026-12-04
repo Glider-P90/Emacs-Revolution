@@ -50,7 +50,7 @@ indentation désactivée et tabulation à 4 colonnes, le tout appliqué par
       :group 'emacs-revolution)
 
     (defcustom er-text-auto-fill t
-      "Non-nil to wrap `text-mode' lines automatically at `er-text-fill-column'."
+      "Activer le retour à la ligne automatique des lignes de `text-mode' à `er-text-fill-column'."
       :type 'boolean
       :group 'emacs-revolution)
 

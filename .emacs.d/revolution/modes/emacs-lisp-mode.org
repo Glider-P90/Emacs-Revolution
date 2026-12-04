@@ -50,7 +50,7 @@ Configurer le mode ~emacs-lisp-mode~ : indentation Lisp réglée par
       :group 'emacs-revolution)
 
     (defcustom er-emacs-lisp-mode-check-parens t
-      "Non-nil to check paren balance when saving an Emacs Lisp file."
+      "Vérifier l'équilibre des parenthèses à la sauvegarde d'un fichier Emacs Lisp."
       :type 'boolean
       :group 'emacs-revolution)
 

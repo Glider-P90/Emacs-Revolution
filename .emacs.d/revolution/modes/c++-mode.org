@@ -53,7 +53,7 @@ compte des constructions C++ (classes, templates, namespaces), activation de
       :group 'emacs-revolution)
 
     (defcustom er-c++-mode-indent-tabs-mode nil
-      "Non-nil to indent C++ code with tabs."
+      "Utiliser les tabulations pour l'indentation du code C++."
       :type 'boolean
       :group 'emacs-revolution)
 
