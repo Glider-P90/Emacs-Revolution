@@ -62,7 +62,7 @@ Chaque entrée est un plist :
 #+BEGIN_SRC emacs-lisp :lexical t :tangle yes
 
   (defcustom er-feeds-list nil
-    "List of RSS feeds for Emacs Revolution."
+    "Liste des flux RSS d'Emacs Revolution."
     :type '(repeat
   	  (plist
   	   :name (string :tag "Name")

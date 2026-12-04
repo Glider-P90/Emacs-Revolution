@@ -44,12 +44,12 @@ le tout appliqué par ~er-glsl-mode-config~.
     :mode ("\\\\.glsl\\\\'" . glsl-mode)
     :config
     (defcustom er-glsl-indent-level 4
-      "Indentation level used by Emacs Revolution for `glsl-mode'."
+      "Niveau d'indentation utilisé par Emacs Revolution pour `glsl-mode'."
       :type 'integer
       :group 'emacs-revolution)
 
     (defun er-glsl-mode-config ()
-      "Apply Emacs Revolution settings for `glsl-mode'."
+      "Applique les réglages Emacs Revolution pour `glsl-mode'."
       (setq-local tab-width er-glsl-indent-level)
       (setq-local indent-tabs-mode nil)
       (setq-local c-basic-offset er-glsl-indent-level)

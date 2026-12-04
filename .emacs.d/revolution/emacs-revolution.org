@@ -65,69 +65,69 @@ groupe `emacs-revolution` et éditables avec `M-x customize-group` :
     :group 'tools)
 
   (defcustom er-version "1.0.a"
-    "This variable indicate the project version of Emacs Revolution."
+    "Version actuelle du projet Emacs Revolution."
     :type 'string
     :group 'emacs-revolution)
 
   (defcustom er-install-is-correct nil
-    "This variable indicate the project Emacs Revolution is correclty installed."
+    "Indique si Emacs Revolution est correctement installé."
     :type 'string
     :group 'emacs-revolution)
 
   (defcustom er-buffer-name "*Bienvenue sur Emacs Revolution*"
-    "Buffer name of emacs-revolution installer."
+    "Nom du tampon de l'installateur Emacs Revolution."
     :type 'string
     :group 'emacs-revolution)
 
   (defcustom er-init-dir
     (expand-file-name "~/.emacs.d/")
-    "Root of the project Emacs-Revolution."
+    "Racine du projet Emacs-Revolution."
     :type 'directory
     :group 'emacs-revolution)
 
   (defcustom er-main-dir
     (expand-file-name (concat er-init-dir "/revolution/"))
-    "Root of the project Emacs-Revolution."
+    "Dossier principal du projet Emacs-Revolution."
     :type 'directory
     :group 'emacs-revolution)
 
   (defcustom er-lang-settings-dir (expand-file-name "revolution/modes/" user-emacs-directory)
-    "Folder containing the configuration files by major-mode."
+    "Dossier contenant les fichiers de configuration par major-mode."
     :type 'directory
     :group 'emacs-revolution)
 
   (defcustom er-update-is-enable nil
-    "The update can be set on with t ether nil disable updates."
+    "Active les mises à jour automatiques avec t, les désactive avec nil."
     :type 'boolean
     :group 'emacs-revolution)
 
   (defcustom er-auto-package-update-interval 7
-    "Set interval time to auto package update."
+    "Intervalle en jours entre deux mises à jour automatiques des paquets."
     :type 'integer
     :group 'emacs-revolution)
 
   (defcustom er-auto-package-update-prompt-before-update nil
-    "Ask to user by prompt to confirm auto update."
+    "Demande une confirmation à l'utilisateur avant chaque mise à jour automatique."
     :type 'boolean
     :group 'emacs-revolution)
 
   (defcustom er-auto-package-update-hide-results nil
-    "Hide/show auto package update result."
+    "Masque ou affiche les résultats de la mise à jour automatique des paquets."
     :type 'boolean
     :group 'emacs-revolution)
 
   (defcustom er-auto-package-update-at-time "09:00"
-    "Set Time to auto package update with following syntaxe 09:00."
+    "Horaire quotidien de mise à jour automatique, au format 09:00."
     :type 'string
     :group 'emacs-revolution)
 
   (defcustom er-packages-dependency '()
-    "List of all packages installed with his dependency."
+    "Liste de tous les paquets installés avec leurs dépendances."
     :type 'list
     :group 'emacs-revolution)
 
   (defcustom er-lsp-php-composer-dir "~/.emacs.d/revolution/composer"
-    "Set directory for lsp  php composer."
+    "Répertoire Composer utilisé par le LSP PHP."
     :type 'string
     :group 'emacs-revolution)
 
@@ -147,30 +147,30 @@ pour détecter les transitions entre modes.
 #+BEGIN_SRC emacs-lisp :lexical t
 
   (defcustom er-mode-found nil
-    "The variable er-mode-found permet de signaler un changement de mode."
+    "Signale un changement de major-mode."
     :type 'boolean
     :group 'emacs-revolution)
 
   (defcustom er-mode-src (symbol-name major-mode)
-    "The variable er-mode-src permet de reprendre le mode d'origine."
+    "Conserve le nom du major-mode d'origine."
     :type 'string
     :group 'emacs-revolution)
 
   (defcustom er-major-mode-origin major-mode
-    "Main Major mode from opened file used as origin when major-mode change."
+    "Major-mode d'origine du fichier ouvert, utilisé comme référence lors des changements de mode."
     :type 'symbol
     :group 'emacs-revolution)
 
   (defcustom set-er-major-mode-origin (lambda ()
     			     (setq er-major-mode-origin major-mode)
     			     (message "[E-R] Set Major Mode origin: %s." er-major-mode-origin))
-    "Get main major mode of the opened file."
+    "Enregistre le major-mode principal du fichier ouvert."
     :type 'function
     :group 'emacs-revolution)
   (fset 'set-er-major-mode-origin set-er-major-mode-origin)
 
   (defcustom emacs-revolution-major-mode-hook ()
-    "Hook: Emacs revolution setting up major mode."
+    "Hook de configuration du major-mode par Emacs Revolution."
     :type 'hook
     :group 'emacs-revolution)
 
@@ -388,20 +388,20 @@ situé dans `er-lang-settings-dir` (`~/.emacs.d/revolution/modes/`) :
     '(c-mode c++-mode emacs-lisp-mode python-mode php-mode js2-mode
       typescript-mode web-mode html-mode css-mode org-mode markdown-mode
       sh-mode yaml-mode json-mode nxml-mode csharp-mode glsl-mode text-mode)
-    "List of the major-modes supported by Emacs Revolution."
+    "Liste des major-modes pris en charge par Emacs Revolution."
     :type '(repeat (symbol :tag "Major mode"))
     :group 'emacs-revolution)
 
   (defvar er-modes-loaded '()
-    "List of the major-modes already loaded from `er-lang-settings-dir'.")
+    "Liste des major-modes déjà chargés depuis `er-lang-settings-dir'.")
 
   (defun er-mode-config-file (mode)
-    "Return the path of the Org configuration file of MODE."
+    "Retourne le chemin du fichier de configuration Org de MODE."
     (expand-file-name (format "%s.org" (symbol-name mode)) er-lang-settings-dir))
 
   (defun er-load-mode-config (&optional mode)
-    "Load the Org Babel configuration file associated with MODE.
-    MODE defaults to the current `major-mode'.  Each mode is loaded only once."
+    "Charge le fichier de configuration Org Babel associé à MODE.
+    MODE vaut par défaut le `major-mode' courant. Chaque mode n'est chargé qu'une fois."
     (let ((mode (or mode major-mode))
           (file (er-mode-config-file (or mode major-mode))))
       (when (and (not (member mode er-modes-loaded))
@@ -411,18 +411,18 @@ situé dans `er-lang-settings-dir` (`~/.emacs.d/revolution/modes/`) :
         (message "[E-R] Loaded mode configuration: %s." mode))))
 
   (defun er-load-all-mode-config ()
-    "Load every mode configuration file listed in `er-modes-list'."
+    "Charge tous les fichiers de configuration de mode listés dans `er-modes-list'."
     (interactive)
     (mapc #'er-load-mode-config er-modes-list))
 
   (defun er-apply-mode-associations ()
-    "Apply `mode-associations' to `auto-mode-alist'."
+    "Applique `mode-associations' à `auto-mode-alist'."
     (interactive)
     (dolist (assoc mode-associations)
       (add-to-list 'auto-mode-alist assoc)))
 
   (defun er-finalize-configuration-mode ()
-    "Apply file extension associations and register per-mode configuration loading."
+    "Applique les associations d'extensions de fichiers et enregistre le chargement de configuration par mode."
     (er-apply-mode-associations)
     (add-hook 'find-file-hook #'er-load-mode-config))
 #+END_SRC
@@ -440,9 +440,9 @@ elle poursuit normalement la initialisation.  Le hook est enregistré sur
   (require 'emacs-revolution-installer nil t)
 
   (defun emacs-revolution-installer ()
-    "Gate Emacs Revolution startup on the installation state.
-  When `er-install-is-correct' is nil, load the installer feature and display the
-  welcome screen; otherwise continue the normal startup."
+    "Conditionne le démarrage d'Emacs Revolution à l'état d'installation.
+  Si `er-install-is-correct' est nil, charge la feature installateur et affiche
+  l'écran d'accueil ; sinon poursuit le démarrage normal."
     (if er-install-is-correct
         (progn
           (require 'emacs-revolution-installer nil t)
@@ -469,7 +469,7 @@ d'Emacs Revolution ainsi que son temps de chargement.
 #+NAME: Core
 #+BEGIN_SRC emacs-lisp :lexical t
   (defun revolution-load-org-config()
-    "Load all Emacs Revolution configuration files via Org Babel and register the startup hook."
+    "Charge tous les fichiers de configuration Emacs Revolution via Org Babel et enregistre le hook de démarrage."
     (setq org-edit-src-content-indentation 0
   	org-src-tab-acts-natively t
   	org-src-preserve-indentation nil)

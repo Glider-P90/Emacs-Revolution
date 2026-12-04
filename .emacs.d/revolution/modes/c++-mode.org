@@ -44,7 +44,7 @@ compte des constructions C++ (classes, templates, namespaces), activation de
     :mode ("\\.\\(cpp\\|cc\\|cxx\\|hpp\\|hh\\)\\'" . c++-mode)
     :config
     (defcustom er-c++-mode-style 'gnu
-      "Indentation style used by Emacs Revolution for `c++-mode'."
+      "Style d'indentation utilisé par Emacs Revolution pour `c++-mode'."
       :type '(choice (const :tag "GNU" gnu)
                      (const :tag "K&R" k&r)
                      (const :tag "BSD" bsd)
@@ -58,7 +58,7 @@ compte des constructions C++ (classes, templates, namespaces), activation de
       :group 'emacs-revolution)
 
     (defun er-c++-mode-config ()
-      "Apply Emacs Revolution settings for `c++-mode'."
+      "Applique les réglages Emacs Revolution pour `c++-mode'."
       (c-set-style er-c++-mode-style)
       (setq-local tab-width 4)
       (setq-local indent-tabs-mode er-c++-mode-indent-tabs-mode)

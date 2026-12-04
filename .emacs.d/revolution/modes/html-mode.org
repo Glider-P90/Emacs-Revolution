@@ -43,12 +43,12 @@ le tout appliqué par ~er-html-mode-config~.
     :mode ("\\.html?\\'" . html-mode)
     :config
     (defcustom er-html-indent-level 2
-      "Indentation level used by Emacs Revolution for `html-mode'."
+      "Niveau d'indentation utilisé par Emacs Revolution pour `html-mode'."
       :type 'integer
       :group 'emacs-revolution)
 
     (defun er-html-mode-config ()
-      "Apply Emacs Revolution settings for `html-mode'."
+      "Applique les réglages Emacs Revolution pour `html-mode'."
       (setq-local tab-width er-html-indent-level)
       (setq-local indent-tabs-mode nil)
       (setq-local sgml-indent-step er-html-indent-level)

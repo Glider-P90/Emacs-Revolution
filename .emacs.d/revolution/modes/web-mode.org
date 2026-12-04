@@ -43,12 +43,12 @@ par ~er-web-mode-config~.
     :mode ("\\.html?\\'" . web-mode)
     :config
     (defcustom er-web-mode-indent-level 2
-      "Indentation level used by Emacs Revolution for `web-mode'."
+      "Niveau d'indentation utilisé par Emacs Revolution pour `web-mode'."
       :type 'integer
       :group 'emacs-revolution)
 
     (defun er-web-mode-config ()
-      "Apply Emacs Revolution settings for `web-mode'."
+      "Applique les réglages Emacs Revolution pour `web-mode'."
       (setq-local tab-width er-web-mode-indent-level)
       (setq-local indent-tabs-mode nil)
       (setq-local web-mode-markup-indent-offset er-web-mode-indent-level)

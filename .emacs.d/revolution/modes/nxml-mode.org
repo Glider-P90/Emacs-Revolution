@@ -43,12 +43,12 @@ le tout appliqué par ~er-nxml-mode-config~.
     :mode ("\\.\\(xml\\|xsd\\|xsl\\|svg\\|rss\\|atom\\)\\'" . nxml-mode)
     :config
     (defcustom er-nxml-indent-level 2
-      "Indentation level used by Emacs Revolution for `nxml-mode'."
+      "Niveau d'indentation utilisé par Emacs Revolution pour `nxml-mode'."
       :type 'integer
       :group 'emacs-revolution)
 
     (defun er-nxml-mode-config ()
-      "Apply Emacs Revolution settings for `nxml-mode'."
+      "Applique les réglages Emacs Revolution pour `nxml-mode'."
       (setq-local tab-width er-nxml-indent-level)
       (setq-local indent-tabs-mode nil)
       (setq-local nxml-slash-auto-complete-flag t)

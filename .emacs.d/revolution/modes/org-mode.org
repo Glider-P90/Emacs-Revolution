@@ -44,18 +44,18 @@ le tout appliqué par ~er-org-mode-config~.
     :mode ("\\.org\\'" . org-mode)
     :config
     (defcustom er-org-indent-level 2
-      "Indentation level used by Emacs Revolution for `org-mode'."
+      "Niveau d'indentation utilisé par Emacs Revolution pour `org-mode'."
       :type 'integer
       :group 'emacs-revolution)
 
     (defcustom er-org-babel-loaded-languages
       '(emacs-lisp shell python js typescript css html org)
-      "Languages enabled for Org Babel in Emacs Revolution."
+      "Langages activés pour Org Babel dans Emacs Revolution."
       :type '(repeat symbol)
       :group 'emacs-revolution)
 
     (defun er-org-mode-config ()
-      "Apply Emacs Revolution settings for `org-mode'."
+      "Applique les réglages Emacs Revolution pour `org-mode'."
       (setq-local tab-width er-org-indent-level)
       (setq-local indent-tabs-mode nil)
       (setq-local org-startup-indented t)

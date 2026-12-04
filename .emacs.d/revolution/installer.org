@@ -24,7 +24,7 @@ Déclare les dépendances de l'installateur (`widget`, `wid-edit`, `url`, `org`,
 - `e-r-install-step-marker` (`defvar`) : marqueur d'étape d'installation.
 - `e-r-welcome` (`defvar`) : nom du buffer de bienvenue.
 #+NAME: Installer
-#+BEGIN_SRC emacs-lisp :lexical t
+#+BEGIN_SRC emacs-lisp :lexical t :tangle yes
 
   ;;; emacs-revolution-installer.el --- -*- lexical-binding: t; -*-
   ;;; Commentary:-
@@ -60,32 +60,32 @@ espaces de travail et paquets retenus.  Tous ces réglages sont exposés
 dans le groupe `emacs-revolution` afin d'être éditables avec
 `customize-group`.
 #+NAME: Installer
-#+BEGIN_SRC emacs-lisp :lexical t
+#+BEGIN_SRC emacs-lisp :lexical t :tangle yes
 
   (defcustom er-installer-language "Francais"
-    "Language chosen during the Emacs Revolution installation."
+    "Langue choisie lors de l'installation d'Emacs Revolution."
     :type 'string
     :group 'emacs-revolution)
 
   (defcustom er-installer-region "France"
-    "Region chosen during the Emacs Revolution installation."
+    "Région choisie lors de l'installation d'Emacs Revolution."
     :type 'string
     :group 'emacs-revolution)
 
   (defcustom er-installer-encoding "utf-8-unix"
-    "Preferred coding system chosen during the Emacs Revolution installation."
+    "Système de codage préféré choisi lors de l'installation d'Emacs Revolution."
     :type 'string
     :group 'emacs-revolution)
 
   (defcustom er-update-delay 1
-    "Delay (in the unit given by `er-update-period') before an automatic update.
-Accepted range is 1 to 30."
+    "Délai (dans l'unité donnée par `er-update-period') avant une mise à jour automatique.
+Valeurs acceptées de 1 à 30."
     :type '(integer :tag "Delay (1-30)")
     :group 'emacs-revolution)
 
   (defcustom er-update-period "Quotidienne"
-    "Periodicity of the automatic package update.
-One of \"Horaire\", \"Quotidienne\", \"Hebdomadaire\" or \"Mensuelle\"."
+    "Périodicité de la mise à jour automatique des paquets.
+Une valeur parmi \"Horaire\", \"Quotidienne\", \"Hebdomadaire\" ou \"Mensuelle\"."
     :type '(choice (const :tag "Hourly" "Horaire")
                    (const :tag "Daily" "Quotidienne")
                    (const :tag "Weekly" "Hebdomadaire")
@@ -93,12 +93,12 @@ One of \"Horaire\", \"Quotidienne\", \"Hebdomadaire\" or \"Mensuelle\"."
     :group 'emacs-revolution)
 
   (defcustom er-installer-workspaces nil
-    "Workspaces (directories) declared by the user during the installation."
+    "Espaces de travail (répertoires) déclarés par l'utilisateur lors de l'installation."
     :type '(repeat (directory :tag "Workspace"))
     :group 'emacs-revolution)
 
   (defcustom er-installer-packages '("Pretty-Speedbar" "Font-Awesome" "Projectile" "Ghostel")
-    "Packages selected by the user during the installation."
+    "Paquets sélectionnés par l'utilisateur lors de l'installation."
     :type '(repeat (string :tag "Package"))
     :group 'emacs-revolution)
 
@@ -109,14 +109,14 @@ One of \"Horaire\", \"Quotidienne\", \"Hebdomadaire\" or \"Mensuelle\"."
 Déclare la liste des paquets proposés à l'étape #4 du formulaire ainsi que
 leur correspondance avec les paquets ELPA installables.
 #+NAME: Installer
-#+BEGIN_SRC emacs-lisp :lexical t
+#+BEGIN_SRC emacs-lisp :lexical t :tangle yes
 
   (defvar er-packages-list
     '(("Pretty-Speedbar" . pretty-mode)
       ("Font-Awesome" . all-the-icons)
       ("Projectile" . projectile)
       ("Ghostel" . ghostel))
-    "Alist (DISPLAY-NAME . PACKAGE-SYMBOL) proposed at Step #4 of the installer.")
+    "Alist (NOM-AFFICHÉ . SYMBOLE-PAQUET) proposée à l'étape #4 de l'installateur.")
 
 #+END_SRC
 
@@ -126,10 +126,10 @@ Définit `get-domain` (defun) : extrait le nom de domaine d'une URL de flux RSS
 (via `url-generic-parse-url` et `url-host`) pour générer automatiquement un nom
 d'entrée lorsque l'utilisateur n'en a pas fourni.
 #+NAME: Installer
-#+BEGIN_SRC emacs-lisp :lexical t
+#+BEGIN_SRC emacs-lisp :lexical t :tangle yes
 
   (defun get-domain (feed-url-string &rest ignore)
-    "Extract the domain name from FEED-URL-STRING, replacing dots with hyphens."
+    "Extrait le nom de domaine de FEED-URL-STRING, en remplaçant les points par des tirets."
     (when-let* ((feed-name (url-host (url-generic-parse-url (url-unhex-string feed-url-string)))))
       (progn (replace-regexp-in-string "\\." "-" feed-name)
   	   feed-name)))
@@ -141,11 +141,11 @@ d'entrée lorsque l'utilisateur n'en a pas fourni.
 Contient `append-to-Feeds` (defun) : stub affichant un message, à implémenter pour
 ajouter réellement une entrée de flux à la liste depuis l'interface widget.
 #+NAME: Installer
-#+BEGIN_SRC emacs-lisp :lexical t
+#+BEGIN_SRC emacs-lisp :lexical t :tangle yes
 
   ;;; a coder plus tard
   (defun append-to-Feeds ()
-    "Append Feed to Feeds List from WIDGET."
+    "Ajoute un flux à la liste des flux depuis le widget."
     (progn (message "Ajout d'un feed!")
   	   (t)))
 #+END_SRC
@@ -156,10 +156,10 @@ Définit `validate-url` (defun) : contrôle une chaîne d'URL, renvoyée uniquem
 non vide et démarrant par `http://` ou `https://`, sinon `nil`. Sert de filtre avant
 l'ajout d'un flux.
 #+NAME: Installer
-#+BEGIN_SRC emacs-lisp :lexical t
+#+BEGIN_SRC emacs-lisp :lexical t :tangle yes
 
   (defun validate-url (url-er &rest ignore)
-    "Validate url. Return URL only if http(s)://, else nil."
+    "Valide l'URL ; ne la renvoie que si elle démarre par http(s)://, sinon nil."
     (if (and (stringp url-er) (> (length url-er) 0)
   	   (string-match-p "https?://" url-er))
         url-er
@@ -171,7 +171,7 @@ l'ajout d'un flux.
 Réservée pour une implémentation future : suppression des entrées de flux inutiles
 dans la liste éditable.
 #+NAME: Installer
-#+BEGIN_SRC emacs-lisp :lexical t
+#+BEGIN_SRC emacs-lisp :lexical t :tangle yes
 
 
 #+END_SRC
@@ -183,7 +183,7 @@ Construit la structure widget de saisie d'un flux RSS :
 - `rss-editable-line` (`defvar`) : groupe widget composé de deux champs éditables,
   « Nom » et « URL », utilisé comme entrée de la liste éditable du formulaire.
 #+NAME: Installer
-#+BEGIN_SRC emacs-lisp :lexical t
+#+BEGIN_SRC emacs-lisp :lexical t :tangle yes
 
   (defvar rss-feeds
     (widget-create 'list))
@@ -213,10 +213,10 @@ de flux depuis la liste éditable. Valide l'URL, déduit le nom depuis le domain
 vide, consigne l'entrée dans `er-feeds-list`, réaffiche la liste avec un bouton
 « Retirer » et un lien cliquable. URL invalide → message d'avertissement + retrait.
 #+NAME: Installer
-#+BEGIN_SRC emacs-lisp :lexical t
+#+BEGIN_SRC emacs-lisp :lexical t :tangle yes
 
     (defun rss-form-filter (rss-form &rest ignore)
-      "Validate and add a new RSS feed entry submitted from the editable-list widget."
+      "Valide et ajoute une nouvelle entrée de flux RSS soumise depuis la liste éditable."
       (let* ((entries (widget-get rss-form :children))
     	 (new-entry (car (reverse entries)))
     	 (last-entry (car (cdr (reverse entries))))
@@ -268,19 +268,19 @@ Définit la barre de progression de l'installation :
 - `er-progress-bar-update` (defun) : réécrit la ligne de progression dans le
   buffer d'accueil, de 0% à 100%.
 #+NAME: Installer
-#+BEGIN_SRC emacs-lisp :lexical t
+#+BEGIN_SRC emacs-lisp :lexical t :tangle yes
 
   (defcustom er-progress-bar-length 60
-    "Length, in characters, of the installation progress bar."
+    "Longueur en caractères de la barre de progression de l'installation."
     :type 'integer
     :group 'emacs-revolution)
 
   (defvar er-progress-marker nil
-    "Marker pointing at the installation progress bar line.")
+    "Marqueur pointant sur la ligne de la barre de progression de l'installation.")
 
   (defun er-progress-bar-string (percent &optional length)
-    "Return a progress bar string filled to PERCENT over LENGTH characters.
-LENGTH defaults to `er-progress-bar-length'."
+    "Renvoie une barre de progression remplie jusqu'à PERCENT sur LENGTH caractères.
+LENGTH vaut par défaut `er-progress-bar-length'."
     (let* ((len (or length er-progress-bar-length))
            (pct (max 0 (min 100 percent)))
            (filled (round (/ (* pct len) 100.0))))
@@ -290,7 +290,7 @@ LENGTH defaults to `er-progress-bar-length'."
               pct)))
 
   (defun er-progress-bar-insert ()
-    "Insert the installation progress bar at the end of the welcome buffer."
+    "Insère la barre de progression de l'installation à la fin du tampon d'accueil."
     (save-excursion
       (let ((inhibit-read-only t))
         (goto-char (point-max))
@@ -302,7 +302,7 @@ LENGTH defaults to `er-progress-bar-length'."
         (widget-setup))))
 
   (defun er-progress-bar-update (percent)
-    "Redraw the installation progress bar at PERCENT (0 to 100)."
+    "Redessine la barre de progression de l'installation à PERCENT (0 à 100)."
     (when (and er-progress-marker
                (markerp er-progress-marker)
                (buffer-live-p (marker-buffer er-progress-marker)))
@@ -322,10 +322,10 @@ Définit `er-add-workspace` (defun) : ouvre un dialogue `read-directory-name`
 pour ajouter un espace de travail à `er-installer-workspaces` et affiche la
 liste courante dans le buffer d'accueil.
 #+NAME: Installer
-#+BEGIN_SRC emacs-lisp :lexical t
+#+BEGIN_SRC emacs-lisp :lexical t :tangle yes
 
   (defun er-add-workspace ()
-    "Prompt for a workspace directory and add it to `er-installer-workspaces'."
+    "Demande un répertoire d'espace de travail et l'ajoute à `er-installer-workspaces'."
     (interactive)
     (let ((dir (read-directory-name "Nouvel espace de travail : ")))
       (when (and dir (file-directory-p dir))
@@ -349,10 +349,10 @@ liste courante dans le buffer d'accueil.
 Définit `er-packages-widget` (defun) : crée pour chaque paquet de
 `er-packages-list` une case à cocher alimentant `er-installer-packages`.
 #+NAME: Installer
-#+BEGIN_SRC emacs-lisp :lexical t
+#+BEGIN_SRC emacs-lisp :lexical t :tangle yes
 
   (defun er-packages-widget ()
-    "Create one checkbox per package proposed by the installer."
+    "Crée une case à cocher par paquet proposé par l'installateur."
     (dolist (pkg er-packages-list)
       (let ((display (car pkg))
             (selected (member (car pkg) er-installer-packages)))
@@ -382,10 +382,10 @@ Définit `form-installer` (defun) : construit le formulaire interactif d'install
   Projectile, Ghostel).
 Inséré à l'emplacement marqué par `er-customize-marker`.
 #+NAME: Installer
-#+BEGIN_SRC emacs-lisp :lexical t
+#+BEGIN_SRC emacs-lisp :lexical t :tangle yes
 
   (defun form-installer ()
-    "Display the interactive installation configuration form."
+    "Affiche le formulaire interactif de configuration de l'installation."
     (save-excursion
       (goto-char er-customize-marker)
 
@@ -478,10 +478,10 @@ fait avancer la barre de progression de 0% à 100% puis pose
 `er-install-is-correct` à `t` pour que le prochain lancement ouvre directement
 Emacs Revolution.
 #+NAME: Installer
-#+BEGIN_SRC emacs-lisp :lexical t
+#+BEGIN_SRC emacs-lisp :lexical t :tangle yes
 
   (defun er-install-apply-settings ()
-    "Apply the language, region and encoding settings collected by the form."
+    "Applique les réglages de langue, région et encodage collectés par le formulaire."
     (when (and (stringp er-installer-encoding)
                (> (length er-installer-encoding) 0))
       (let ((coding (intern er-installer-encoding)))
@@ -496,7 +496,7 @@ Emacs Revolution.
       (setq er-update-delay 30)))
 
   (defun er-install-packages ()
-    "Install every package selected at Step #4 of the installer."
+    "Installe tous les paquets sélectionnés à l'étape #4 de l'installateur."
     (dolist (entry er-packages-list)
       (let ((display (car entry))
             (package (cdr entry)))
@@ -507,7 +507,7 @@ Emacs Revolution.
                             display (error-message-string err))))))))
 
   (defun install-emacs-revolution ()
-    "Install Emacs Revolution, animating the progress bar from 0%% to 100%%."
+    "Installe Emacs Revolution en animant la barre de progression de 0%% à 100%%."
     (interactive)
     (unless (and er-progress-marker (markerp er-progress-marker))
       (er-progress-bar-insert))
@@ -547,10 +547,10 @@ affiche les flux configurés. N'est plus accrochée à `after-init-hook` : c'est
 `emacs-revolution-installer` qui décide, dans `emacs-revolution.el`, d'afficher cet
 écran ou de poursuivre directement la initialisation.
 #+NAME: Installer
-#+BEGIN_SRC emacs-lisp :lexical t
+#+BEGIN_SRC emacs-lisp :lexical t :tangle yes
 
   (defun welcome-widget ()
-    "Display the Emacs Revolution welcome screen with installation options."
+    "Affiche l'écran d'accueil d'Emacs Revolution avec les options d'installation."
       (erase-buffer)
       (setq inhibit-startup-screen t)
       (setq inhibit-read-only nil)
@@ -599,7 +599,7 @@ affiche les flux configurés. N'est plus accrochée à `after-init-hook` : c'est
 Fournit la feature `emacs-revolution-installer` et marque la fin du fichier.
 
 #+NAME: Installer
-#+BEGIN_SRC emacs-lisp :lexical t
+#+BEGIN_SRC emacs-lisp :lexical t :tangle yes
   (provide 'emacs-revolution-installer)
   ;;; emacs-revolution-installer.el ends here
 #+END_SRC

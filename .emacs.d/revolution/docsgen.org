@@ -45,24 +45,24 @@ d'affichage ~er-docgen-buffer-name~.
 #+BEGIN_SRC emacs-lisp :lexical t
   (defcustom er-docs-dir
     (expand-file-name "revolution/docs/" user-emacs-directory)
-    "Directory where Emacs Revolution generates its documentation."
+    "Répertoire où Emacs Revolution génère sa documentation."
     :type 'directory
     :group 'emacs-revolution)
 
   (defcustom er-docgen-source-dir
     (expand-file-name "revolution/" user-emacs-directory)
-    "Directory scanned by `er-docgen' for Org source files."
+    "Répertoire analysé par `er-docgen' pour les fichiers Org sources."
     :type 'directory
     :group 'emacs-revolution)
 
   (defcustom er-docgen-excluded-directories
     '("modes" "docs" "assets")
-    "Sub-directory names skipped by `er-docgen'."
+    "Noms de sous-répertoires ignorés par `er-docgen'."
     :type '(repeat string)
     :group 'emacs-revolution)
 
   (defvar er-docgen-buffer-name "*E-R Documentation*"
-    "Name of the buffer used to display the generated documentation.")
+    "Nom du tampon utilisé pour afficher la documentation générée.")
 #+END_SRC
 
 * Fonctions
@@ -75,7 +75,7 @@ parcourt les fichiers Org et produit l'index de documentation.
 #+NAME: Docsgen functions
 #+BEGIN_SRC emacs-lisp :lexical t
   (defun er-docgen--collect-org-files (dir &optional excluded)
-    "Return the list of Org files under DIR, skipping EXCLUDED sub-directories."
+    "Retourne la liste des fichiers Org sous DIR, en ignorant les sous-répertoires EXCLUDED."
     (let ((files '()))
       (dolist (entry (directory-files-and-subdirs dir))
         (let ((name (car entry))
@@ -94,7 +94,7 @@ parcourt les fichiers Org et produit l'index de documentation.
       files))
 
   (defun er-docgen--file-title (file)
-    "Return the `#+TITLE:' of Org FILE, or its base name as fallback."
+    "Retourne le `#+TITLE:' du fichier Org FILE, ou son nom de base par défaut."
     (with-temp-buffer
       (insert-file-contents file)
       (goto-char (point-min))
@@ -103,7 +103,7 @@ parcourt les fichiers Org et produit l'index de documentation.
         (file-name-nondirectory file))))
 
   (defun er-docgen--extract-sections (file)
-    "Return an alist of (heading . body-lines) extracted from Org FILE."
+    "Retourne une liste associée (heading . body-lines) extraite du fichier Org FILE."
     (with-temp-buffer
       (insert-file-contents file)
       (let ((sections '())
@@ -126,7 +126,7 @@ parcourt les fichiers Org et produit l'index de documentation.
         (nreverse sections))))
 
   (defun er-docgen--format-file (file)
-    "Format the documentation of a single Org FILE as an Org string."
+    "Formate la documentation d'un fichier Org FILE unique sous forme de chaîne Org."
     (let* ((title (er-docgen--file-title file))
            (sections (er-docgen--extract-sections file))
            (out (list (format "#+TITLE: %s (documentation)" title)
@@ -141,8 +141,8 @@ parcourt les fichiers Org et produit l'index de documentation.
       (mapconcat #'identity (nreverse out) "\n")))
 
   (defun er-docgen (&optional interactive)
-    "Generate the Emacs Revolution documentation from its Org sources.
-With INTERACTIVE non-nil, display the generated index in a buffer."
+    "Génère la documentation Emacs Revolution à partir de ses sources Org.
+Avec INTERACTIVE non-nul, affiche l'index généré dans un tampon."
     (interactive "p")
     (make-directory er-docs-dir t)
     (let ((files (er-docgen--collect-org-files

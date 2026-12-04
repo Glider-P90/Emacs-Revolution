@@ -45,7 +45,7 @@ par ~er-csharp-mode-config~.
     :mode ("\\\\.cs\\\\'" . csharp-mode)
     :config
     (defcustom er-csharp-indent-level 4
-      "Indentation level used by Emacs Revolution for `csharp-mode'."
+      "Niveau d'indentation utilisé par Emacs Revolution pour `csharp-mode'."
       :type 'integer
       :group 'emacs-revolution)
 
@@ -55,7 +55,7 @@ par ~er-csharp-mode-config~.
       :group 'emacs-revolution)
 
     (defun er-csharp-mode-config ()
-      "Apply Emacs Revolution settings for `csharp-mode'."
+      "Applique les réglages Emacs Revolution pour `csharp-mode'."
       (setq-local tab-width er-csharp-indent-level)
       (setq-local indent-tabs-mode er-csharp-indent-tabs-mode)
       (setq-local c-basic-offset er-csharp-indent-level)

@@ -61,8 +61,7 @@ et ~ghostel-org~.
     :config
     (add-to-list 'ghostel-eval-cmds '("magit-status-setup-buffer" magit-status-setup-buffer))
     (defun my/ghostel-send-C-k-and-kill ()
-      "Send `C-k' to ghostel.
-  Like normal Emacs `C-k'.  Kill to end of line and put content in kill-ring."
+      "Envoie `C-k' à ghostel."
       (interactive)
       (kill-ring-save (point) (line-end-position))
       (ghostel-send-key "k" "ctrl"))

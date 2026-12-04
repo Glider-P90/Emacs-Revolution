@@ -45,7 +45,7 @@ indentation désactivée et tabulation à 4 colonnes, le tout appliqué par
     :mode ("\\\\.te?xt\\\\'" . text-mode)
     :config
     (defcustom er-text-fill-column 80
-      "Column at which Emacs Revolution fills text in `text-mode'."
+      "Colonne de remplissage du texte en `text-mode'."
       :type 'integer
       :group 'emacs-revolution)
 
@@ -55,7 +55,7 @@ indentation désactivée et tabulation à 4 colonnes, le tout appliqué par
       :group 'emacs-revolution)
 
     (defun er-text-mode-config ()
-      "Apply Emacs Revolution settings for `text-mode'."
+      "Applique les réglages Emacs Revolution pour `text-mode'."
       (setq-local tab-width 4)
       (setq-local indent-tabs-mode nil)
       (setq-local fill-column er-text-fill-column)

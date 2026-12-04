@@ -44,18 +44,18 @@ commande ~shellcheck~ définie par ~er-sh-shellcheck-command~, style bash,
     :mode ("\\.\\(ba\\)?sh\\'" . sh-mode)
     :config
     (defcustom er-sh-indent-level 2
-      "Indentation level used by Emacs Revolution for `sh-mode'."
+      "Niveau d'indentation utilisé par Emacs Revolution pour `sh-mode'."
       :type 'integer
       :group 'emacs-revolution)
 
     (defcustom er-sh-shellcheck-command
       (executable-find "shellcheck")
-      "Path to the `shellcheck' executable, when available."
+      "Chemin de l'exécutable `shellcheck', lorsqu'il est disponible."
       :type '(choice (string :tag "Executable") (const :tag "None" nil))
       :group 'emacs-revolution)
 
     (defun er-sh-mode-config ()
-      "Apply Emacs Revolution settings for `sh-mode'."
+      "Applique les réglages Emacs Revolution pour `sh-mode'."
       (setq-local tab-width er-sh-indent-level)
       (setq-local indent-tabs-mode nil)
       (setq-local sh-basic-offset er-sh-indent-level)

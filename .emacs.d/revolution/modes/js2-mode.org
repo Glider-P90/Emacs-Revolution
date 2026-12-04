@@ -43,12 +43,12 @@ mode strict, ~flymake~, activation du LSP JavaScript, le tout appliqué par
     :mode ("\\.js\\'" . js2-mode)
     :config
     (defcustom er-js2-indent-level 2
-      "Indentation level used by Emacs Revolution for `js2-mode'."
+      "Niveau d'indentation utilisé par Emacs Revolution pour `js2-mode'."
       :type 'integer
       :group 'emacs-revolution)
 
     (defun er-js2-mode-config ()
-      "Apply Emacs Revolution settings for `js2-mode'."
+      "Applique les réglages Emacs Revolution pour `js2-mode'."
       (setq-local tab-width er-js2-indent-level)
       (setq-local indent-tabs-mode nil)
       (setq-local js2-basic-offset er-js2-indent-level)

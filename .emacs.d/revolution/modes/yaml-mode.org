@@ -43,12 +43,12 @@ appliqué par ~er-yaml-mode-config~.
     :mode ("\\.ya?ml\\'" . yaml-mode)
     :config
     (defcustom er-yaml-indent-level 2
-      "Indentation level used by Emacs Revolution for `yaml-mode'."
+      "Niveau d'indentation utilisé par Emacs Revolution pour `yaml-mode'."
       :type 'integer
       :group 'emacs-revolution)
 
     (defun er-yaml-mode-config ()
-      "Apply Emacs Revolution settings for `yaml-mode'."
+      "Applique les réglages Emacs Revolution pour `yaml-mode'."
       (setq-local tab-width er-yaml-indent-level)
       (setq-local indent-tabs-mode nil)
       (setq-local yaml-indentation er-yaml-indent-level)

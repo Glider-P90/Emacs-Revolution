@@ -42,24 +42,24 @@ servi ~er-web-docs-root~, et l'état du serveur ~er-web-docs--running~.
 #+NAME: Web-docs configuration
 #+BEGIN_SRC emacs-lisp :lexical t
   (defcustom er-web-docs-port 8080
-    "TCP port used by the Emacs Revolution documentation server."
+    "Port TCP utilisé par le serveur de documentation Emacs Revolution."
     :type 'integer
     :group 'emacs-revolution)
 
   (defcustom er-web-docs-host "127.0.0.1"
-    "Interface the documentation server binds to.
-Never bind to 0.0.0.0: Emacs Revolution only serves local documentation."
+    "Interface sur laquelle le serveur de documentation se lie.
+Ne jamais binder sur 0.0.0.0 : Emacs Revolution ne sert que de la documentation locale."
     :type 'string
     :group 'emacs-revolution)
 
   (defcustom er-web-docs-root nil
-    "Directory served by the documentation server.
-When nil, `er-docs-dir' is used."
+    "Répertoire servi par le serveur de documentation.
+Quand nil, `er-docs-dir' est utilisé."
     :type '(choice (const :tag "Use er-docs-dir" nil) directory)
     :group 'emacs-revolution)
 
   (defvar er-web-docs--running nil
-    "Non-nil when the Emacs Revolution documentation server is running.")
+    "Non-nul lorsque le serveur de documentation Emacs Revolution est en cours d'exécution.")
 #+END_SRC
 
 * Fonctions
@@ -71,17 +71,17 @@ pour piloter ~simple-httpd~, et ~er-web-docs~ pour basculer entre les deux.
 #+NAME: Web-docs functions
 #+BEGIN_SRC emacs-lisp :lexical t
   (defun er-web-docs-root ()
-    "Return the directory served by the documentation server."
+    "Retourne le répertoire servi par le serveur de documentation."
     (or er-web-docs-root
         (and (boundp 'er-docs-dir) er-docs-dir)
         (expand-file-name "revolution/docs/" user-emacs-directory)))
 
   (defun er-web-docs-url ()
-    "Return the URL of the Emacs Revolution documentation."
+    "Retourne l'URL de la documentation Emacs Revolution."
     (format "http://%s:%d/" er-web-docs-host er-web-docs-port))
 
   (defun er-web-docs-start ()
-    "Start the local documentation server."
+    "Démarre le serveur de documentation local."
     (interactive)
     (require 'simple-httpd)
     (let ((root (er-web-docs-root)))
@@ -93,7 +93,7 @@ pour piloter ~simple-httpd~, et ~er-web-docs~ pour basculer entre les deux.
       (message "[E-R] Documentation available at %s" (er-web-docs-url))))
 
   (defun er-web-docs-stop ()
-    "Stop the local documentation server."
+    "Arrête le serveur de documentation local."
     (interactive)
     (when (and (fboundp #'httpd-stop) er-web-docs--running)
       (httpd-stop)
@@ -101,9 +101,9 @@ pour piloter ~simple-httpd~, et ~er-web-docs~ pour basculer entre les deux.
       (message "[E-R] Documentation server stopped.")))
 
   (defun er-web-docs ()
-    "Toggle the Emacs Revolution documentation server.
-When the server is running, stop it; otherwise start it and open the
-documentation in the browser."
+    "Bascule l'état du serveur de documentation Emacs Revolution.
+Quand le serveur est en cours d'exécution, l'arrête ; sinon le démarre et ouvre
+la documentation dans le navigateur."
     (interactive)
     (if er-web-docs--running
         (er-web-docs-stop)

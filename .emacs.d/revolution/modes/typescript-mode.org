@@ -43,12 +43,12 @@ Configurer le mode ~typescript-mode~ : indentation réglée par ~er-typescript-i
     :mode ("\\.tsx?\\'" . typescript-mode)
     :config
     (defcustom er-typescript-indent-level 2
-      "Indentation level used by Emacs Revolution for `typescript-mode'."
+      "Niveau d'indentation utilisé par Emacs Revolution pour `typescript-mode'."
       :type 'integer
       :group 'emacs-revolution)
 
     (defun er-typescript-mode-config ()
-      "Apply Emacs Revolution settings for `typescript-mode'."
+      "Applique les réglages Emacs Revolution pour `typescript-mode'."
       (setq-local tab-width er-typescript-indent-level)
       (setq-local indent-tabs-mode nil)
       (setq-local typescript-indent-level er-typescript-indent-level)

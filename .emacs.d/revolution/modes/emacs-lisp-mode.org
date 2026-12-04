@@ -45,7 +45,7 @@ Configurer le mode ~emacs-lisp-mode~ : indentation Lisp réglée par
     :mode ("\\.el\\'" . emacs-lisp-mode)
     :config
     (defcustom er-emacs-lisp-mode-indent-level 2
-      "Indentation level used by Emacs Revolution for `emacs-lisp-mode'."
+      "Niveau d'indentation utilisé par Emacs Revolution pour `emacs-lisp-mode'."
       :type 'integer
       :group 'emacs-revolution)
 
@@ -55,7 +55,7 @@ Configurer le mode ~emacs-lisp-mode~ : indentation Lisp réglée par
       :group 'emacs-revolution)
 
     (defun er-emacs-lisp-mode-config ()
-      "Apply Emacs Revolution settings for `emacs-lisp-mode'."
+      "Applique les réglages Emacs Revolution pour `emacs-lisp-mode'."
       (setq-local tab-width er-emacs-lisp-mode-indent-level)
       (setq-local indent-tabs-mode nil)
       (setq-local lisp-indent-function 'lisp-indent-function)

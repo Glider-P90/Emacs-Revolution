@@ -45,17 +45,17 @@ commande shell définie par ~er-python-shell-command~, PEP 8, ~flymake~,
     :interpreter ("python" . python-mode)
     :config
     (defcustom er-python-indent-level 4
-      "Indentation level used by Emacs Revolution for `python-mode'."
+      "Niveau d'indentation utilisé par Emacs Revolution pour `python-mode'."
       :type 'integer
       :group 'emacs-revolution)
 
     (defcustom er-python-shell-command "python3"
-      "Command used to run the interactive Python shell."
+      "Commande utilisée pour lancer le shell Python interactif."
       :type 'string
       :group 'emacs-revolution)
 
     (defun er-python-mode-config ()
-      "Apply Emacs Revolution settings for `python-mode'."
+      "Applique les réglages Emacs Revolution pour `python-mode'."
       (setq-local tab-width er-python-indent-level)
       (setq-local indent-tabs-mode nil)
       (setq-local python-indent-guess-indent-offset t)

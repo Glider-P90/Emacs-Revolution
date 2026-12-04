@@ -42,12 +42,12 @@ Configurer le mode ~css-mode~ : indentation réglée par ~er-css-indent-level~,
     :mode ("\\.css\\'" . css-mode)
     :config
     (defcustom er-css-indent-level 2
-      "Indentation level used by Emacs Revolution for `css-mode'."
+      "Niveau d'indentation utilisé par Emacs Revolution pour `css-mode'."
       :type 'integer
       :group 'emacs-revolution)
 
     (defun er-css-mode-config ()
-      "Apply Emacs Revolution settings for `css-mode'."
+      "Applique les réglages Emacs Revolution pour `css-mode'."
       (setq-local tab-width er-css-indent-level)
       (setq-local indent-tabs-mode nil)
       (setq-local css-indent-offset er-css-indent-level)

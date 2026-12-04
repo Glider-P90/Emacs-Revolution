@@ -53,17 +53,17 @@ Charger et configurer le package ~elfeed~ : base de données localisée dans
     :config
     (defcustom er-feeds-db-dir
       (expand-file-name "revolution/elfeed/" user-emacs-directory)
-      "Directory holding the `elfeed' database."
+      "Répertoire contenant la base de données `elfeed'."
       :type 'directory
       :group 'emacs-revolution)
 
     (defcustom er-feeds-unread-mode-line t
-      "When non-nil, display unread feed counts in the mode-line."
+      "Affiche le nombre de flux non lus dans le mode-line si non-nil."
       :type 'boolean
       :group 'emacs-revolution)
 
     (defcustom er-feeds-refresh-interval nil
-      "When non-nil, refresh feeds every number of seconds."
+      "Rafraîchit les flux toutes N secondes si non-nil."
       :type '(choice (const :tag "Manual only" nil) integer)
       :group 'emacs-revolution))
 #+END_SRC
@@ -78,10 +78,10 @@ de mise à jour ~er-feeds-update-unread-count~, ainsi que les commandes
 #+NAME: Elfeed mode-line
 #+BEGIN_SRC emacs-lisp :lexical t
   (defvar er-feeds-unread-count 0
-    "Number of unread entries known to the Emacs Revolution mode-line bar.")
+    "Nombre d'entrées non lues affiché par la barre du mode-line d'Emacs Revolution.")
 
   (defun er-feeds-update-unread-count ()
-    "Refresh `er-feeds-unread-count' from the elfeed database."
+    "Rafraîchit `er-feeds-unread-count' depuis la base de données elfeed."
     (setq er-feeds-unread-count
           (if (and (fboundp #'elfeed-db-get-all-tags)
                    (boundp 'elfeed-db))
@@ -98,13 +98,13 @@ de mise à jour ~er-feeds-update-unread-count~, ainsi que les commandes
     '(:eval
       (when (and er-feeds-unread-mode-line (> er-feeds-unread-count 0))
         (format " [E-R feeds: %d]" er-feeds-unread-count)))
-    "Mode-line fragment showing the number of unread Emacs Revolution feeds.")
+    "Fragment du mode-line indiquant le nombre de flux non lus d'Emacs Revolution.")
 
   (with-eval-after-load 'simple
     (add-to-list 'mode-line-misc-info #'er-feeds-mode-line-format))
 
   (defun er-feeds-add-feed (url)
-    "Add the feed URL to `er-feeds-list' and record it in `elfeed'."
+    "Ajoute l'URL du flux à `er-feeds-list' et l'enregistre dans `elfeed'."
     (interactive "sFeed URL: ")
     (require 'feeds-util)
     (add-to-list 'er-feeds-list url)
@@ -113,7 +113,7 @@ de mise à jour ~er-feeds-update-unread-count~, ainsi que les commandes
     (message "[E-R] Feed added: %s" url))
 
   (defun er-feeds-add-feed-form ()
-    "Display a widget form to add an RSS feed with Title and URL fields."
+    "Affiche un formulaire widget pour ajouter un flux RSS avec les champs Titre et URL."
     (interactive)
     (require 'feeds-util)
     (let ((buf (get-buffer-create "*E-R Add Feed*")))
@@ -172,7 +172,7 @@ de mise à jour ~er-feeds-update-unread-count~, ainsi que les commandes
 
 
   (defun er-feeds-mark-all-read ()
-    "Mark every entry in the `elfeed' database as read."
+    "Marque toutes les entrées de la base `elfeed' comme lues."
     (interactive)
     (require 'elfeed)
     (condition-case nil

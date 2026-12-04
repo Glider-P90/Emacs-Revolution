@@ -43,12 +43,12 @@ le tout appliqué par ~er-php-mode-config~.
     :mode ("\\.php\\'" . php-mode)
     :config
     (defcustom er-php-indent-level 4
-      "Indentation level used by Emacs Revolution for `php-mode'."
+      "Niveau d'indentation utilisé par Emacs Revolution pour `php-mode'."
       :type 'integer
       :group 'emacs-revolution)
 
     (defun er-php-mode-config ()
-      "Apply Emacs Revolution settings for `php-mode'."
+      "Applique les réglages Emacs Revolution pour `php-mode'."
       (setq-local tab-width er-php-indent-level)
       (setq-local indent-tabs-mode nil)
       (setq-local c-basic-offset er-php-indent-level)
