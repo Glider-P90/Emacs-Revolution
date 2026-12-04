@@ -180,7 +180,7 @@ Liste des langages dont le mode majeur doit être fonctionnel [0/17]:
   1. [X] elfeed	 ER-1.0-006
   2. [X] barre d'affichage en haut de la fenêtre.	 ER-1.0-006
   3. [X] shortkey pour afficher un formulaire pour ajouter un flux RSS.	 ER-1.0-006
-***** TODO Bar de Message qui déroule une liste de tips, raccourcis clavier, fonctionnement d'Emacs Revolution, :DONE:	 ER-1.0-007
+***** DONE Bar de Message qui déroule une liste de tips, raccourcis clavier, fonctionnement d'Emacs Revolution, :DONE:	 ER-1.0-007
   Faire un don, etc...
 
 *** VERSION 1.1 [1/6]

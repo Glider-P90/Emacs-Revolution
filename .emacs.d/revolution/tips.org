@@ -41,7 +41,7 @@ variables d'état ~er-tips-bar-timer~ et ~er-tips-bar-index~.
 #+NAME: Tips configuration
 #+BEGIN_SRC emacs-lisp :lexical t
   (defcustom er-tips-interval 10
-    "Number of seconds between two tips displayed by `er-tips-bar'."
+    "Nombre de secondes entre deux astuces affichées par `er-tips-bar'."
     :type 'integer
     :group 'emacs-revolution)
 
@@ -57,16 +57,18 @@ variables d'état ~er-tips-bar-timer~ et ~er-tips-bar-index~.
       "C-u M-x shell-command : passer l'argument universel à une commande."
       "M-x er-docgen : générer la documentation Emacs Revolution."
       "M-x er-web-docs : servir la documentation en local."
-      "C-h i : ouvrir le manuel GNU Emacs intégré.")
-    "List of tips displayed in the minibuffer by `er-tips-bar'."
+      "C-h i : ouvrir le manuel GNU Emacs intégré."
+      "M-x er-tips-bar : activer/désactiver la barre d'astuces (C-c t)."
+      "Faire un don pour soutenir Emacs Revolution : https://github.com/sponsors/Glider-P90")
+    "Liste des astuces affichées dans le minibuffer par `er-tips-bar'."
     :type '(repeat string)
     :group 'emacs-revolution)
 
   (defvar er-tips-bar-timer nil
-    "Timer used by `er-tips-bar'.")
+    "Timer utilisé par `er-tips-bar'.")
 
   (defvar er-tips-bar-index 0
-    "Index of the last tip displayed by `er-tips-bar'.")
+    "Index de la dernière astuce affichée par `er-tips-bar'.")
 #+END_SRC
 
 * Fonctions
@@ -78,14 +80,14 @@ l'arrête, et ~er-tips-bar~ bascule entre les deux états.
 #+NAME: Tips functions
 #+BEGIN_SRC emacs-lisp :lexical t
   (defun er-tips-bar-show ()
-    "Display the next tip in the minibuffer."
+    "Affiche l'astuce suivante dans le minibuffer."
     (when er-tips-list
       (let ((tip (nth (mod er-tips-bar-index (length er-tips-list)) er-tips-list)))
         (setq er-tips-bar-index (1+ er-tips-bar-index))
         (message "[E-R] %s" tip))))
 
   (defun er-tips-bar-start ()
-    "Start the Emacs Revolution tips bar."
+    "Démarre la barre d'astuces Emacs Revolution."
     (interactive)
     (when er-tips-bar-timer
       (cancel-timer er-tips-bar-timer))
@@ -94,7 +96,7 @@ l'arrête, et ~er-tips-bar~ bascule entre les deux états.
     (message "[E-R] Tips bar enabled."))
 
   (defun er-tips-bar-stop ()
-    "Stop the Emacs Revolution tips bar."
+    "Arrête la barre d'astuces Emacs Revolution."
     (interactive)
     (when er-tips-bar-timer
       (cancel-timer er-tips-bar-timer)
@@ -102,7 +104,7 @@ l'arrête, et ~er-tips-bar~ bascule entre les deux états.
     (message "[E-R] Tips bar disabled."))
 
   (defun er-tips-bar ()
-    "Toggle the Emacs Revolution tips bar."
+    "Bascule l'état de la barre d'astuces Emacs Revolution."
     (interactive)
     (if er-tips-bar-timer
         (er-tips-bar-stop)
