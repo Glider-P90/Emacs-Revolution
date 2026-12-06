@@ -14,6 +14,8 @@ Ce fichier est chargé par ~er-load-mode-config~ depuis ~er-lang-settings-dir~.
 Il applique les conventions YAML (2 colonnes, pas de tabulation), active
 ~electric-pair~, ~flymake~, et la reconnaissance des fichiers ~.yaml~ et ~.yml~.
 
+Préciser que ce fichier n'est pas destiné à être tangled directement et qu'il est chargé via ~org-babel-load-file~.
+
 #+BEGIN_SRC emacs-lisp :lexical t :tangle no
 ;; This file is not intended to be tangled directly.
 ;; It is loaded by Emacs Revolution via `org-babel-load-file'.

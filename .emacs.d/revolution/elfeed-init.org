@@ -20,6 +20,8 @@ Raccourcis clavier globaux :
 - ~C-c f f~ : ouvrir elfeed
 - ~C-c f u~ : marquer tous les flux comme lus
 
+Préciser que ce fichier n'est pas destiné à être tangled directement et qu'il est chargé via ~org-babel-load-file~.
+
 #+BEGIN_SRC emacs-lisp :lexical t :tangle no
 ;; This file is not intended to be tangled directly.
 ;; It is loaded by Emacs Revolution via `org-babel-load-file'.

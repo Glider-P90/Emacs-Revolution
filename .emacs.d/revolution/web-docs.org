@@ -17,6 +17,8 @@ la machine locale, conformément à la règle de sécurité du projet.
 
 Raccourci clavier global : ~C-c d w~.
 
+Préciser que ce fichier n'est pas destiné à être tangled directement et qu'il est chargé via ~org-babel-load-file~.
+
 #+BEGIN_SRC emacs-lisp :lexical t :tangle no
 ;; This file is not intended to be tangled directly.
 ;; It is loaded by Emacs Revolution via `org-babel-load-file'.

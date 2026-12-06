@@ -14,6 +14,8 @@ Ce fichier est chargé par ~er-load-mode-config~ depuis ~er-lang-settings-dir~.
 Il active ~elisp-mode~, ~flymake~, ~eldoc~, et les conventions de style Emacs
 (2 colonnes d'indentation, ~lisp-indent-function~, ~check-parens~).
 
+Préciser que ce fichier n'est pas destiné à être tangled directement et qu'il est chargé via ~org-babel-load-file~.
+
 #+BEGIN_SRC emacs-lisp :lexical t :tangle no
 ;; This file is not intended to be tangled directly.
 ;; It is loaded by Emacs Revolution via `org-babel-load-file'.

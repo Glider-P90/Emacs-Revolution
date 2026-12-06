@@ -14,6 +14,8 @@ Ce fichier est chargé par ~er-load-mode-config~ depuis ~er-lang-settings-dir~.
 Il applique les conventions TypeScript (2 colonnes), active ~flymake~,
 ~lsp-mode~ (tsserver), et la reconnaissance des fichiers ~.ts~ et ~.tsx~.
 
+Préciser que ce fichier n'est pas destiné à être tangled directement et qu'il est chargé via ~org-babel-load-file~.
+
 #+BEGIN_SRC emacs-lisp :lexical t :tangle no
 ;; This file is not intended to be tangled directly.
 ;; It is loaded by Emacs Revolution via `org-babel-load-file'.

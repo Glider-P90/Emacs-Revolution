@@ -15,6 +15,8 @@ Il applique les réglages de rédaction (fill-column, retour à la ligne
 automatique, césure des mots) pour les fichiers texte brut, et la
 reconnaissance des fichiers ~.txt~ et ~.text~.
 
+Préciser que ce fichier n'est pas destiné à être tangled directement et qu'il est chargé via ~org-babel-load-file~.
+
 #+BEGIN_SRC emacs-lisp :lexical t :tangle no
 ;; This file is not intended to be tangled directly.
 ;; It is loaded by Emacs Revolution via `org-babel-load-file'.
