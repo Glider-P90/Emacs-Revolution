@@ -340,7 +340,7 @@ liste courante dans le buffer d'accueil.
                 (widget-insert (format "\t+ Espace de travail ajoute : %s\n" dir))
                 (widget-setup))))
         (message "Espace de travail ajoute : %s" dir))
-      dir))
+      dir)))
 
 #+END_SRC
 

@@ -33,3 +33,6 @@ planning/
 RSS/
 vendor/
 .emacs.d/github/
+.emacs.d/straight/
+.emacs.d/.last-package-update-day
+.emacs.d/revolution/*.el
